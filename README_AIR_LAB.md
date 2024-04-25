@@ -1,21 +1,15 @@
 <!-- AIR:tour -->
 
-# BCM 10.24.03 Best Pracices Lab
+# BCM 10.24.03 Best Practices Lab
 
 The purpose of this AIR lab is to provide a BCM environment with cumulus switches and compute nodes attached to them and demonstrate powerful features of BCM. Therefore it is a self education enviroment as well as a demo enviroment. 
 
 The consists of the following topology:
 ![bcm-air-poc](bcm-air-poc.svg)  
 
-## BCM Versioning and builds
-| version     | package and build                                  | release date                         |                                                    |
-| ----------- | -------------------------------------------------- |------------------------------------- |--------------------------------------------------- |
-|10.23.09     | cmdaemon-10.0-156496_cm10.0_ab4640c657.x86_64.rpm  |  Thu 31 Aug 2023 10:18:36 PM CEST    |                                  |
-|10.23.10 +   | cmdaemon-10.0-156589_cm10.0_bb168b4afc.x86_64.rpm  |  Tue 10 Oct 2023 11:27:30 PM CEST    |                                  |
-|10.23.11     | cmdaemon-10.0-156713_cm10.0_14e56b67c0.x86_64.rpm  |  Tue 14 Nov 2023 09:05:48 PM CET     |                                  |
-|10.23.12 *+  | cmdaemon-10.0-156921_cm10.0_5d3db827b4.x86_64.rpm  |  Thu 07 Dec 2023 07:04:39 PM CET     |                                  |
-|10.24.03     | bcmh-rocky9u3-10.0-2.img.gz                        |                                      |                                  |  
+ 
 
+## List of Nodes
 
 | Node name     | interface | IP address        |  MAC address        |
 | ------------- | --------- |------------------ |-------------------- |
@@ -23,20 +17,69 @@ The consists of the following topology:
 | leaf02        | eth0      |  192.168.200.13   | 44:38:39:22:AA:03   |
 | compute0      | eth0      |  192.168.200.14   | 44:38:39:22:AA:04   |
 | compute1      | eth0      |  192.168.200.15   | 44:38:39:22:AA:05   |
+| compute2      | eth0      |  192.168.200.16   | 44:38:39:22:AA:06   |
 | BCM           | eth0      |  192.168.200.254  | random              |
 
+
+`cmsh` command line arguments to configure the nodes above. This step has already been performed.
+
+```
+device
+list
+device add switch leaf01 192.168.200.12
+set mac 44:38:39:22:AA:02
+set disablesnmp yes
+set hasclientdaemon yes
+ztpsettings 
+set enableapi yes
+commit
+```
+
+```
+device
+list
+device add switch leaf02 192.168.200.13
+set mac 44:38:39:22:AA:03
+set disablesnmp yes
+set hasclientdaemon yes
+ztpsettings 
+set enableapi yes
+commit
+```
+
+```
+device add PhysicalNode compute0 192.168.200.14
+set mac 44:38:39:22:AA:04
+commit
+```
+
+```
 device add PhysicalNode compute1 192.168.200.15
 set mac 44:38:39:22:AA:05
 commit
+```
 
+```
 device add PhysicalNode compute2 192.168.200.16
 set mac 44:38:39:22:AA:06
 commit
+```
 
 
 <!-- AIR:page -->
 
-## Installation and image configuration from scratch
+## Access credentials for nodes
+
+| Node name     | username  | Password          |
+| ------------- | --------- |------------------ |
+| leaf01        | cumulus   |  CumulusLinux!    |
+| leaf02        | cumulus   |  CumulusLinux!    |
+| compute0      | root      |  bcm-air-poc      |
+| compute1      | root      |  bcm-air-poc      |
+| compute2      | root      |  bcm-air-poc      |
+| ubuntu0       | ubuntu    |  nvidia           |
+| BCM           | root      |  bcm-air-poc      |  
+
 
 ### Download image
 Previous versions of BCM10  
