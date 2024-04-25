@@ -13,6 +13,7 @@ The consists of the following topology:
 
 | Node name     | interface | IP address        |  MAC address        |
 | ------------- | --------- |------------------ |-------------------- |
+| ubuntu0       | eth0      |  192.168.200.10   | 44:38:39:22:AA:01   |
 | leaf01        | eth0      |  192.168.200.12   | 44:38:39:22:AA:02   |
 | leaf02        | eth0      |  192.168.200.13   | 44:38:39:22:AA:03   |
 | compute0      | eth0      |  192.168.200.14   | 44:38:39:22:AA:04   |
@@ -65,6 +66,11 @@ set mac 44:38:39:22:AA:06
 commit
 ```
 
+```
+add genericdevice ubuntu0 192.168.200.14
+set mac 44:38:39:22:AA:01
+commit
+```
 
 <!-- AIR:page -->
 
