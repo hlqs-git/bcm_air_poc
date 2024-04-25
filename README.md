@@ -67,10 +67,13 @@ commit
 ```
 
 ```
-add genericdevice ubuntu0 192.168.200.14
+add genericdevice ubuntu0 192.168.200.10
 set mac 44:38:39:22:AA:01
 commit
 ```
+
+### NOTE : After starting lab simulation, if compute nodes do not come up, please RESET compute node VMs from AIR interface, under "Actions" dropdown.
+
 
 <!-- AIR:page -->
 

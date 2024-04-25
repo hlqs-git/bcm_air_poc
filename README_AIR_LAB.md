@@ -72,6 +72,8 @@ set mac 44:38:39:22:AA:01
 commit
 ```
 
+### NOTE : After starting lab simulation, if compute nodes do not come up, please RESET compute node VMs from AIR interface, under "Actions" dropdown.
+
 <!-- AIR:page -->
 
 ## Access credentials for nodes
