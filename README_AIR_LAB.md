@@ -86,6 +86,7 @@ BCM web console serves from default TCP port 8081 via https. However in AIR envi
 
 ![air_simulation](air_simulation.png)  
 
-
+```
 https://<worker_url>:<tcp_port>/userportal  
 https://<worker_url>:<tcp_port>/base-view  
+```
