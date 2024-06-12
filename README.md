@@ -4,7 +4,7 @@
 
 The purpose of this AIR lab is to provide a BCM environment with cumulus switches and compute nodes attached to them and demonstrate powerful features of BCM. Therefore it is a self education enviroment as well as a demo enviroment. 
 
-The consists of the following topology:
+The lab is based on the following topology:
 ![bcm-air-poc](bcm-air-poc.svg)  
 
  
