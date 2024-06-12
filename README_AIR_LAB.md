@@ -19,7 +19,7 @@ The lab is based on following topology:
 | compute1        | root      |  bcm-air-poc      |
 | compute2        | root      |  bcm-air-poc      |
 | ubuntu0         | ubuntu    |  nvidia           |
-| BCM             | root      |  bcm-air-poc      |  
+| bcm-headnode0   | root      |  bcm-air-poc      |  
 
 ## List of Nodes
 
@@ -31,7 +31,7 @@ The lab is based on following topology:
 | compute0      | eth0      |  192.168.200.14   | 44:38:39:22:AA:04   |
 | compute1      | eth0      |  192.168.200.15   | 44:38:39:22:AA:05   |
 | compute2      | eth0      |  192.168.200.16   | 44:38:39:22:AA:06   |
-| BCM           | eth0      |  192.168.200.254  | random              |
+| bcm-headnode0 | eth0      |  192.168.200.254  | random              |
 
 
 `cmsh` command line arguments to configure the nodes above. This step has already been performed.
