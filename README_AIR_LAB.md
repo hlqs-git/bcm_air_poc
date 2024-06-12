@@ -8,6 +8,18 @@ The lab is based on following topology:
 ![bcm-air-poc](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/main/bcm-air-poc.svg?ref_type=heads)  
 
  
+## Access credentials for nodes
+
+| Node name       | username  | Password          |
+| --------------- | --------- |------------------ |
+| oob-mgmt-server | ubuntu    |  bcm-air-poc      |
+| leaf01          | cumulus   |  CumulusLinux!    |
+| leaf02          | cumulus   |  CumulusLinux!    |
+| compute0        | root      |  bcm-air-poc      |
+| compute1        | root      |  bcm-air-poc      |
+| compute2        | root      |  bcm-air-poc      |
+| ubuntu0         | ubuntu    |  nvidia           |
+| BCM             | root      |  bcm-air-poc      |  
 
 ## List of Nodes
 
@@ -76,18 +88,6 @@ commit
 
 <!-- AIR:page -->
 
-## Access credentials for nodes
-
-| Node name       | username  | Password          |
-| --------------- | --------- |------------------ |
-| oob-mgmt-server | ubuntu    |  bcm-air-poc      |
-| leaf01          | cumulus   |  CumulusLinux!    |
-| leaf02          | cumulus   |  CumulusLinux!    |
-| compute0        | root      |  bcm-air-poc      |
-| compute1        | root      |  bcm-air-poc      |
-| compute2        | root      |  bcm-air-poc      |
-| ubuntu0         | ubuntu    |  nvidia           |
-| BCM             | root      |  bcm-air-poc      |  
 
 
 ### Connecting to BCM base-view web console
