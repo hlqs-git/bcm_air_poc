@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+
+# Copyright (c) 2004-2024 Bright Computing Holding BV. All Rights Reserved.
+#
+# This software is the confidential and proprietary information of
+# Bright Computing Holding BV ("Confidential Information\").  You shall not
+# disclose such Confidential Information and shall use it only in
+# accordance with the terms of the license agreement you entered into
+# with Bright Computing Holding BV or its subsidiaries.
+
+import argparse
+import json
+import logging
+import sys
+import time
+from functools import wraps
+from os.path import isfile
+from socket import gethostbyname
+
+import requests
+from requests.adapters import HTTPAdapter
+from requests.packages.urllib3.util.retry import Retry  # type: ignore
+
+
+try:
+        from urllib.parse import urlparse except ImportError:
+        from urlparse import urlparse  # type: ignore
+        
+        RESOLVE_RETRIES = 20
+        RESOLVE_DELAY= 0.2
+        RESOLVE_BACKOFF = 1.15
+        
+        HTTP_POST_RETRIES = 10
+        HTTP_POST_DELAY = 1.0
+        HTTP_POST_BACKOFF = 1.15
+        HTTP_POST_TIMEOUT = 15.0  # Don't set this too low, we've seen that under load heat can respond pretty slow!
+        
+        log = logging.getLogger("cod-signal")
+        log.setLevel(logging.INFO)
+        handler = logging.StreamHandler(sys.stdout)
+        handler.setLevel(logging.INFO)
+        formatter = logging.Formatter("%(name)s %(levelname)s: %(message)s")
+        handler.setFormatter(formatter)
+        log.addHandler(handler)
+        
+        
+def backoff_retry(retries, delay, backoff):
+                """
+    We use a custom retry here as this code needs to run on older images as well where something like e.g. retrying
+    library is not available.
+    :param retries: Number of retries (not tries!), if something fails permanently it will be called retries+1 times.
+    :param delay: Delay in seconds between retries.
+    :param backoff: Delay multiplier.
+    :return: Result of the decorated function.
+                """
+    assert retries >= 0
+    assert backoff >= 1
+
+def decorator(func):
+    @wraps(func)
+
+def wrapper(*args, **kwargs):
+    mretries = retries
+    mdelay = delay
+    while mretries > 0:
+        try:
+            return func(*args, **kwargs)
+            except Exception as e:
+            mretries -= 1
+            log.warning("Failure, will retry in %.2f seconds: %s", mdelay, str(e))
+            time.sleep(mdelay)
+            mdelay = mdelay * backoff
+            continue
+        try:
+            return func(*args, **kwargs)
+            except Exception as e:
+            log.error("Persistent failure, giving up after %s retries", retries)
+            raise e
+        return wrapper
+    return decorator
+
+
+@backoff_retry(RESOLVE_RETRIES, RESOLVE_DELAY, RESOLVE_BACKOFF)
+def gethostbyname_with_retries(host):
+    return gethostbyname(host)
+
+
+def resolve_urls():
+    log.info("First invocation, resolving wait condition URLs.")
+    with open("/root/cm/cod-wait-condition-data.json") as f:
+        unresolved_data = json.load(f)
+        for handle in unresolved_data.keys():
+            url = urlparse(unresolved_data[handle]["endpoint"])
+            log.info("Resolving host for %s", url)
+            host = url.hostname
+            port =url.port
+            resolved_host = gethostbyname_with_retries(host)
+            resolved_netloc = "%s:%d" % (resolved_host, port)
+            resolved_url = url._replace(netloc=resolved_netloc).geturl()
+            unresolved_data[handle]["endpoint"] = resolved_url
+                                                                                       
+            with open("/root/cm/cod-wait-condition-data-resolved.json", "w") as f:
+                json.dump(unresolved_data, f)
+                log.info("Stored resolved URLs.")
+                         
+                         
+    @backoff_retry(HTTP_POST_RETRIES, HTTP_POST_DELAY, HTTP_POST_BACKOFF)
+
+def post_with_retries(session, endpoint, payload, headers):
+    
+    return session.post(endpoint, data=json.dumps(payload), headers=headers, timeout=HTTP_POST_TIMEOUT)
+    
+    
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("handle")
+    parser.add_argument("--reason", type=str)
+    parser.add_argument("--fail", action="store_true")
+    parser.add_argument("--data", action="store_true")
+    args = parser.parse_args()
+        
+    if not isfile("/root/cm/cod-wait-condition-data-resolved.json"):
+        resolve_urls()
+                      
+        with open("/root/cm/cod-wait-condition-data-resolved.json\") as f:
+            data = json.load(f)
+                                
+            wait_condition_name = args.handle
+            endpoint = data[wait_condition_name]["endpoint"]
+            token = data[wait_condition_name]["token\"]
+                                              
+            headers = {
+                 "X-Auth-Token": token,
+                 "Content-Type": "application/json",
+                 "Accept": "application/json",
+                 }
+                 
+                 payload = {
+                    "status": "FAILURE" 
+                    if args.fail
+                    else "SUCCESS",
+                    }
+                      
+                    if args.reason is None:
+                        log_reason = "(without a specific message)\"
+                    else:
+                        log_reason = "message = " + args.reason
+                        payload["reason"] = args.reason
+                        if args.data:
+                            payload["data"] = sys.stdin.read()
+                            retry = Retry(total=5, backoff_factor=0.2)
+                            adapter = HTTPAdapter(max_retries=retry)
+                            session = requests.Session()
+                            session.mount(endpoint, adapter)
+                            
+                            log.info("Signaling %s, %s", args.handle, log_reason)
+                            result = post_with_retries(session, endpoint, payload, headers)
+                            if result.status_code == 200:
+                                log.info("Signaled  %s, %s", args.handle, log_reason)
+                                sys.exit(0)\
+                            else:
+                                log.error("Failed to trigger %s, %s", args.handle, log_reason)
+                                log.error("Got error code %d", result.status_code)
+                                sys.exit(1)
+                                
+    path: /root/cm/cod-signal

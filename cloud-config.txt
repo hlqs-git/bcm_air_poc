@@ -31,13 +31,9 @@ runcmd:
 - '  echo ''Old systemd, using different reload command.'''
 - '  systemctl reload-or-try-restart sshd'
 - fi
-- echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCxKHPwi4KeklZsaCi0X7Mfk8vfcMY4HZMBklrobbI+21coZqQ0CBi7j48Ht+vlK+OZh3tNgn6N0Dm6x9fWbmHnxhNawy0O6mg34D7u5IaTu5yrh2LoQrOAkHXPhNO1wzZWVatzq31nt9VeOWhTT/Q14gd7v3tbYQbMneq1GaYUb
-BoO9xVLWfAyHDdXAWIoN5c02VtS5VPCvqBSAtfP+l2MQd20CVCvXjX4pK0AZbWf3lLB2DEnVTGrh6GgJdB7dTtWMU3ANdjJtLF7ujNTk8h7tklew7l5IPA99HgpDGfruR7UAPJihchF/5pUFJ7Jx9212s62VACTIB2LxD4dkZ3D
-    root@krusty1and2' >> /root/.ssh/authorized_keys
-- '! grep -P ''^ *AdvancedConfig *='' "/cm/local/apps/cmd/etc/cmd.conf" && echo ''AdvancedConfig
-    = { "VirtualCluster=1" }'' >> "/cm/local/apps/cmd/etc/cmd.conf"'
-- '! grep -P ''^ *AdvancedConfig *='' "/cm/images/default-image/cm/local/apps/cmd/etc/cmd.conf"
-    && echo ''AdvancedConfig = { "VirtualCluster=1" }'' >> "/cm/images/default-image/cm/local/apps/cmd/etc/cmd.conf"'
+- echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCxKHPwi4KeklZsaCi0X7Mfk8vfcMY4HZMBklrobbI+21coZqQ0CBi7j48Ht+vlK+OZh3tNgn6N0Dm6x9fWbmHnxhNawy0O6mg34D7u5IaTu5yrh2LoQrOAkHXPhNO1wzZWVatzq31nt9VeOWhTT/Q14gd7v3tbYQbMneq1GaYUbBoO9xVLWfAyHDdXAWIoN5c02VtS5VPCvqBSAtfP+l2MQd20CVCvXjX4pK0AZbWf3lLB2DEnVTGrh6GgJdB7dTtWMU3ANdjJtLF7ujNTk8h7tklew7l5IPA99HgpDGfruR7UAPJihchF/5pUFJ7Jx9212s62VACTIB2LxD4dkZ3D root@krusty1and2' >> /root/.ssh/authorized_keys
+- '! grep -P ''^ *AdvancedConfig *='' "/cm/local/apps/cmd/etc/cmd.conf" && echo ''AdvancedConfig = { "VirtualCluster=1" }'' >> "/cm/local/apps/cmd/etc/cmd.conf"'
+- '! grep -P ''^ *AdvancedConfig *='' "/cm/images/default-image/cm/local/apps/cmd/etc/cmd.conf" && echo ''AdvancedConfig = { "VirtualCluster=1" }'' >> "/cm/images/default-image/cm/local/apps/cmd/etc/cmd.conf"'
 - chmod +x /cm/node-installer/pre-initialize-script
 - echo Loading modules
 - source /etc/profile.d/modules.sh
@@ -169,12 +165,7 @@ write_files:
         done\ndate\necho \"CMDaemon on `hostname` is ready.\"\n"
     path: /root/cm/cmd_ready
 -   content: <?xml version='1.0' encoding='ISO-8859-1'?><!-- This is the CoD default
-        --><!-- Just a single xfs partition --><diskSetup xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>  <device>    <blockdev>/dev/vdb</blockdev>    <blockdev>/dev/sda</blockdev>    <blockdev>/dev/nvme0n1</b
-lockdev>    <blockdev
-        mode="cloud">/dev/oracleoci/oraclevdb</blockdev>    <blockdev mode='cloud'>/dev/sdb</blockdev>    <blockdev
-        mode='cloud'>/dev/hdb</blockdev>    <blockdev mode='cloud'>/dev/vdb</blockdev>    <blockdev
-        mode='cloud'>/dev/xvdf</blockdev>    <partition id='a2'>      <size>max</size>      <type>linux</type>      <filesystem>xfs</filesystem>      <mountPoint>/</mountPoint>      <mountOptions>defaults,noatime,nodi
-ratime</mountOptions>    </partition>  </device></diskSetup>
+        --><!-- Just a single xfs partition --><diskSetup xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>  <device>    <blockdev>/dev/vdb</blockdev>    <blockdev>/dev/sda</blockdev>    <blockdev>/dev/nvme0n1</blockdev>    <blockdev mode="cloud">/dev/oracleoci/oraclevdb</blockdev>    <blockdev mode='cloud'>/dev/sdb</blockdev>    <blockdev mode='cloud'>/dev/hdb</blockdev>    <blockdev mode='cloud'>/dev/vdb</blockdev>    <blockdev mode='cloud'>/dev/xvdf</blockdev>    <partition id='a2'>      <size>max</size>      <type>linux</type>      <filesystem>xfs</filesystem>      <mountPoint>/</mountPoint>      <mountOptions>defaults,noatime,nodiratime</mountOptions>    </partition>  </device></diskSetup>
     path: /root/cm/node-disk-setup.xml
 -   content: "#!/bin/bash\n\n# This script is setup by the cluster-on-demand client.\
         \ It finds disks with a\n# single XFS partition (that's not the node-installer)\
@@ -208,16 +199,7 @@ ratime</mountOptions>    </partition>  </device></diskSetup>
         \  fi\n  else\n    echo \", contains ${nr_of_partitions} partitions, skipping\
         \ resize.\"\n  fi\ndone\n"
     path: /root/cm/category-initialize-script
--   content: bW9kdWxlczoKICBjeF9hd3M6CiAgICBhY2Nlc3Nfa2V5OiBBS0lBUzRGUzNSNE5VQk9JSkVVWgogICAgc2VjcmV0X2tleTogWGtabHBlclZsMENlZmdMVkRDRm1UeHNNRnJrcXlIZEttVUtLUlBMYQogICAgdXNlX2xhdGVzdF9zbmFwc2hvdDogdHJ1ZQogICAgZGlyZWN0
-b3Jfc2dfY2lkcjogODcuMjMzLjIxNS45Ny8zMgogIGN4X2F6dXJlOgogICAgc3Vic2NyaXB0aW9uX2lkOiAyYjhmYWQyYi1hYWYxLTQyNWEtYmY0NS0zNmNmZDQ5NTEwN2UKICAgIHRlbmFudF9pZDogIDhjYjg4ODQ5LTZlMTgtNDZkNi1iMGZhLTU1MWE0N2EzMTY4MQogICAgY2xpZW50X
-2lkOiAgYWZlMjM0NTYtMDZiOS00MjQxLTgwYTktMTdiYTcxY2NiOTExCiAgICBjbGllbnRfc2VjcmV0OiBNTkxKZS82Ymtvd0NxNDB6ZnNPOUp6N0hSd0w3cnZQRW1wa3VnVHI5SXVFPQogICAgbm9kZV9pbnN0YWxsZXJfaW1hZ2U6IGh0dHBzOi8vYnJpZ2h0aW1hZ2VzZGV2LmJsb2IuY2
-9yZS53aW5kb3dzLm5ldC9pbWFnZXMvCiAgICB1c2VfbGF0ZXN0X3NuYXBzaG90OiB0cnVlCiAgICBzbmFwc2hvdHNfcmVzb3VyY2VfZ3JvdXA6IGJyaWdodC1jb21wdXRpbmcKICBjeF9vczoKICAgIHVzZXJuYW1lOiAiYmVya2luayIKICAgIHBhc3N3b3JkOiAiWFRDVE5lcFdzckJPWVF
-KSCIKICAgIHByb2plY3RfbmFtZTogImJlcmtpbmstcHJvamVjdCIKICAgIHByb2plY3RfZG9tYWluX2lkOiAiZGVmYXVsdCIKICAgIHVzZXJfZG9tYWluX2lkOiAiZGVmYXVsdCIKICAgIGF1dGhfdXJsOiAiaHR0cDovL2tydXN0eTMtYXBpLmJyaWdodGNvbXB1dGluZy5jb206NTAwMC92
-MyIgICMgdXJsIGluIE9TX0FVVEhfVVJMIGVudiB2YXIgcG9pbnRzIHRvICdtYXN0ZXInLCB0aGF0J3Mgd2h5IHdlIG5lZWQgdG8gcG9pbnQgZXhwbGljaXRseSB0byBrcnVzdHkKICAgIGZsb2F0aW5nX2lwX25ldHdvcmtfaWQ6ICJicmlnaHQtZXh0ZXJuYWwtZmxhdC1leHRlcm5hbG5ld
-CIKICAgIGNsb3VkX25vZGVfZW5hYmxlX2V4dGVybmFsX25ldHdvcmtfY29ubmVjdGl2aXR5OiB0cnVlCiAgY3g6CiAgICBwcm92aWRlcl90YWdzOgogICAgLSBDT0RfUFJFRklYPWJlcmsKCiAgd2xtX3Bic3BybzoKICAgIGxpY2Vuc2U6IDYyMDBAcGJzcHJvLWxpY2Vuc2Utc2VydmVyCg
-ogIGRvY2tlcjoKICAgIHJlZ2lzdHJ5X21pcnJvcnM6CiAgICAtIGh0dHBzOi8vaGFyYm9yLXByb3h5LmJyaWdodGNvbXB1dGluZy5jb20KCiAgb3BlbnNoaWZ0OgogICAgc3Vic2NyaXB0aW9uX3VzZXJuYW1lOiBpbmZvQGJyaWdodGNvbXB1dGluZwogICAgc3Vic2NyaXB0aW9uX3Bhc3N
-3b3JkOiBlRFZrWldsNE5XUmxhUT09CgogIGt1YmVybmV0ZXM6CiAgICByZWdpc3RyeV9taXJyb3I6IGh0dHBzOi8vaGFyYm9yLXByb3h5LmJyaWdodGNvbXB1dGluZy5jb20KCiAgY2FwaToKICAgIHJlZ2lzdHJ5X21pcnJvcjogaHR0cHM6Ly9oYXJib3ItcHJveHkuYnJpZ2h0Y29tcHV0
-aW5nLmNvbQo=
+-   content: bW9kdWxlczoKICBjeF9hd3M6CiAgICBhY2Nlc3Nfa2V5OiBBS0lBUzRGUzNSNE5VQk9JSkVVWgogICAgc2VjcmV0X2tleTogWGtabHBlclZsMENlZmdMVkRDRm1UeHNNRnJrcXlIZEttVUtLUlBMYQogICAgdXNlX2xhdGVzdF9zbmFwc2hvdDogdHJ1ZQogICAgZGlyZWN0b3Jfc2dfY2lkcjogODcuMjMzLjIxNS45Ny8zMgogIGN4X2F6dXJlOgogICAgc3Vic2NyaXB0aW9uX2lkOiAyYjhmYWQyYi1hYWYxLTQyNWEtYmY0NS0zNmNmZDQ5NTEwN2UKICAgIHRlbmFudF9pZDogIDhjYjg4ODQ5LTZlMTgtNDZkNi1iMGZhLTU1MWE0N2EzMTY4MQogICAgY2xpZW50X2lkOiAgYWZlMjM0NTYtMDZiOS00MjQxLTgwYTktMTdiYTcxY2NiOTExCiAgICBjbGllbnRfc2VjcmV0OiBNTkxKZS82Ymtvd0NxNDB6ZnNPOUp6N0hSd0w3cnZQRW1wa3VnVHI5SXVFPQogICAgbm9kZV9pbnN0YWxsZXJfaW1hZ2U6IGh0dHBzOi8vYnJpZ2h0aW1hZ2VzZGV2LmJsb2IuY29yZS53aW5kb3dzLm5ldC9pbWFnZXMvCiAgICB1c2VfbGF0ZXN0X3NuYXBzaG90OiB0cnVlCiAgICBzbmFwc2hvdHNfcmVzb3VyY2VfZ3JvdXA6IGJyaWdodC1jb21wdXRpbmcKICBjeF9vczoKICAgIHVzZXJuYW1lOiAiYmVya2luayIKICAgIHBhc3N3b3JkOiAiWFRDVE5lcFdzckJPWVFKSCIKICAgIHByb2plY3RfbmFtZTogImJlcmtpbmstcHJvamVjdCIKICAgIHByb2plY3RfZG9tYWluX2lkOiAiZGVmYXVsdCIKICAgIHVzZXJfZG9tYWluX2lkOiAiZGVmYXVsdCIKICAgIGF1dGhfdXJsOiAiaHR0cDovL2tydXN0eTMtYXBpLmJyaWdodGNvbXB1dGluZy5jb206NTAwMC92MyIgICMgdXJsIGluIE9TX0FVVEhfVVJMIGVudiB2YXIgcG9pbnRzIHRvICdtYXN0ZXInLCB0aGF0J3Mgd2h5IHdlIG5lZWQgdG8gcG9pbnQgZXhwbGljaXRseSB0byBrcnVzdHkKICAgIGZsb2F0aW5nX2lwX25ldHdvcmtfaWQ6ICJicmlnaHQtZXh0ZXJuYWwtZmxhdC1leHRlcm5hbG5ldCIKICAgIGNsb3VkX25vZGVfZW5hYmxlX2V4dGVybmFsX25ldHdvcmtfY29ubmVjdGl2aXR5OiB0cnVlCiAgY3g6CiAgICBwcm92aWRlcl90YWdzOgogICAgLSBDT0RfUFJFRklYPWJlcmsKCiAgd2xtX3Bic3BybzoKICAgIGxpY2Vuc2U6IDYyMDBAcGJzcHJvLWxpY2Vuc2Utc2VydmVyCgogIGRvY2tlcjoKICAgIHJlZ2lzdHJ5X21pcnJvcnM6CiAgICAtIGh0dHBzOi8vaGFyYm9yLXByb3h5LmJyaWdodGNvbXB1dGluZy5jb20KCiAgb3BlbnNoaWZ0OgogICAgc3Vic2NyaXB0aW9uX3VzZXJuYW1lOiBpbmZvQGJyaWdodGNvbXB1dGluZwogICAgc3Vic2NyaXB0aW9uX3Bhc3N3b3JkOiBlRFZrWldsNE5XUmxhUT09CgogIGt1YmVybmV0ZXM6CiAgICByZWdpc3RyeV9taXJyb3I6IGh0dHBzOi8vaGFyYm9yLXByb3h5LmJyaWdodGNvbXB1dGluZy5jb20KCiAgY2FwaToKICAgIHJlZ2lzdHJ5X21pcnJvcjogaHR0cHM6Ly9oYXJib3ItcHJveHkuYnJpZ2h0Y29tcHV0aW5nLmNvbQo=
     encoding: base64
     path: /root/cm-setup.conf
 -   content: "modules:\n  brightsetup:\n    bright:\n      admin_email: berkink@nvidia.com\n\
