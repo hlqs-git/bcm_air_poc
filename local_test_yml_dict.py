@@ -4,7 +4,7 @@ import json
 import yaml
 
 #filePath = 'user-data.txt'
-filePath = 'cloud-config.txt'
+filePath = 'cloud-config-new.txt'
 
 #with open(filePath, "r+") as file:
 #   #read the file contents
