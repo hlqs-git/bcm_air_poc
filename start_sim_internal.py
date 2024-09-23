@@ -73,9 +73,6 @@ for config in air.user_configs.list():
 #        print(config)
         config.delete()
 
-# After running first time, it's stored under org_id and can be used again. Run following once and after it's stored, it can be commented out
-
-#with open(cloud_init_filePath, "r") as file_handler:
 with open(user_data_filePath, "r+") as yaml_file1:
     file_contents1 = yaml_file1.read()
     sim_node_shared_userdata = air.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
