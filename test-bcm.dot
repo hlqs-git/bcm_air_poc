@@ -2,7 +2,7 @@ graph "bcm-air-cloud-init" {
   "oob-mgmt-server"  [function="oob-server" cpu="2" memory="2048"]
   "oob-mgmt-switch"  [function="oob-switch" mgmt_ip="192.168.200.251"]
 
-  "bcm-headnode0" [memory="4096" cdrom="bcm-10.0-rocky9u3_iso" boot="cdrom" cpu="2" cpu_mode="host-model" storage="200" mgmt_ip="192.168.200.254"]
+  "bcm-headnode0" [function="server" cdrom="bcm-10.0-ubuntu2204-test.iso" os="generic/ubuntu2204" memory="4096" cpu="2" cpu_mode="host-model" storage="200" mgmt_ip="192.168.200.254"]
   "compute0" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="20" mgmt_ip="192.168.200.14"]
   "compute1" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="20" mgmt_ip="192.168.200.15"]
   "compute2" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="20" mgmt_ip="192.168.200.16"]
@@ -30,3 +30,6 @@ graph "bcm-air-cloud-init" {
   "compute2":"eth1" -- "leaf01":"swp4"
   "compute2":"eth2" -- "leaf02":"swp4"
 }
+
+ 
+ "bcm-headnode0" [function="server" os="bcmh-rocky9u3-10.0-2" memory="4096" cpu="2" cpu_mode="host-model" storage="200" mgmt_ip="192.168.200.254"]

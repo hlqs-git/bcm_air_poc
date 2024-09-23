@@ -2,22 +2,17 @@
 bootcmd: []
 disable_ec2_metadata: true
 runcmd:
-#- {
-#      echo "An error occurred in line $line of $file: exit code '$1' while running: '$2'" 
-#      exit 1
-#  }
-#  trap 'error_handler $? "$BASH_COMMAND"' ERR
 - 'echo ''Head node cloud-init: Started.'''
 - 'echo ''Head node cloud-init: Setting up eth0.'''
 - echo Set head node internal IP
 - ip link set up dev eth0
 - ip address flush dev eth0
-- ip addr add 10.141.255.254/255.255.0.0 dev eth0
+- ip addr add 192.168.200.254/255.255.255.0 dev eth0
 - 'echo ''Head node cloud-init: Setting up eth1.'''
 - echo Set head node external IP
 - ip link set up dev eth1
 - ip address flush dev eth1
-- dhclient eth1 -v 
+- ip addr add 10.10.10.1/255.255.255.0 dev eth1
 - echo 'root:3tango' | chpasswd
 - echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB2MlviiF4DuQYtbQc3hUuhTRxBGM7iYPu7FOa30zuFs berkink@nvidia.com' >> /root/.ssh/authorized_keys
 - '! grep -P ''^ *AdvancedConfig *='' "/cm/local/apps/cmd/etc/cmd.conf" &&
