@@ -52,7 +52,7 @@ user = 'berkink@nvidia.com'
 api_token = 'OTBjOTk1ODktZWMzNi00NDM0LTllOTUtNWUzMjgzZjkxY2M0'
 AIR_URL_PATH = 'https://air-inside.nvidia.com/api/'
 user_data_filePath = 'user-data-test.txt'
-meta_data_filePath = 'meta-data-test.txt'
+meta_data_filePath = 'meta-data-test2.txt'
 dot_file_path = 'test-bcm.dot'
 org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
 
