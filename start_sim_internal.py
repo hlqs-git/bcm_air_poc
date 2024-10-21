@@ -48,18 +48,25 @@ network:
 
 """
 
-user = 'berkink@nvidia.com'
-api_token = 'OTBjOTk1ODktZWMzNi00NDM0LTllOTUtNWUzMjgzZjkxY2M0'
-AIR_URL_PATH = 'https://air-inside.nvidia.com/api/'
+USER = 'berkink@nvidia.com'
+API_TOKEN_INT = 'OTBjOTk1ODktZWMzNi00NDM0LTllOTUtNWUzMjgzZjkxY2M0'
+API_TOKEN_EXT = 'OTIwMjYxODItYmNlZS00ZDIyLWJkZDQtYjEwZDI2NWE2MTE2'
+
+AIR_INT_URL_PATH = 'https://air-inside.nvidia.com/api/'
+AIR_EXT_URL_PATH = 'https://air.nvidia.com/api/'
 user_data_filePath = 'user-data-test.txt'
 meta_data_filePath = 'meta-data-test2.txt'
+#network_config_filePath = 'network-config.txt'
 dot_file_path = 'test-bcm.dot'
-org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
-
-air = AirApi(api_url=AIR_URL_PATH, username=user, password=api_token,)
+ORG_ID_INT = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
+ORG_ID_EXT = '1846b260-0612-4f58-a64e-3bc519b11866'
+org_id = ORG_ID_INT
+air = AirApi(api_url=AIR_INT_URL_PATH, username=USER, password=API_TOKEN_INT,)
+#air = AirApi(api_url=AIR_EXT_URL_PATH, username=USER, password=API_TOKEN_EXT,)
 air.client.default_read_timeout = 240
 
 simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, start=False)
+#simulation = air.simulations.create(topology_data=dot_file_path, organization=ORG_ID_EXT, start=False)
 bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
 
 #with open(cloud_init_filePath, "r+") as file:
@@ -75,15 +82,26 @@ for config in air.user_configs.list():
 
 with open(user_data_filePath, "r+") as yaml_file1:
     file_contents1 = yaml_file1.read()
+#    print(file_contents1)
     sim_node_shared_userdata = air.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
 
 with open(meta_data_filePath, "r+") as yaml_file2:
     file_contents2 = yaml_file2.read()
+#    print(file_contents2)
     sim_node_metadata = air.user_configs.create(name='cl-init-metadata', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
 
+#with open(network_config_filePath, "r+") as yaml_file2:
+#    file_contents2 = yaml_file2.read()
+##    print(file_contents2)
+#    sim_node_netconf = air.user_configs.create(name='cl-init-netconf', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+
+#print(sim_node_shared_userdata)
+#print(sim_node_metadata)
 bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'meta_data': sim_node_metadata})
+#bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'network_config': sim_node_netconf})
 
 simulation.start()
+print(f'Simulation.id : {simulation.id}')
 
 
 
