@@ -101,6 +101,12 @@ https://<worker_url>:<tcp_port>/base-view
 ```
 <!-- AIR:page -->
 
+### ANSIBLE based cdrom installation
+For ansible based cdrom installation of BCM headnode on Ubuntu2204, please follow the guideline from below link:
+```
+![bcm-ansible-based-cdrom-installation](https://gitlab-master.nvidia.com/moshele/bcm-air-installer/-/tree/main/playbooks/non-cloud?ref_type=heads)  
+
+```
 
 ### air gapped installation
 By default BCM provides a public (on internet) repository via the ZTP script it distributes to Cumulus Switches. Therefore the switch must have internet access from its out-of-band management network (mgmt VRF) in order to install cm-lite-daemon during ZTP based onboarding process.
