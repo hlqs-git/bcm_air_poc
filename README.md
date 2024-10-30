@@ -104,7 +104,7 @@ https://<worker_url>:<tcp_port>/base-view
 ### ANSIBLE based cdrom installation
 For ansible based cdrom installation of BCM headnode on Ubuntu2204, please follow the guideline from below link:
 ```
-![bcm-ansible-based-cdrom-installation](https://gitlab-master.nvidia.com/moshele/bcm-air-installer/-/tree/main/playbooks/non-cloud?ref_type=heads)  
+https://gitlab-master.nvidia.com/moshele/bcm-air-installer/-/tree/main/playbooks/non-cloud?ref_type=heads
 
 ```
 
