@@ -99,3 +99,17 @@ BCM web console serves from default TCP port 8081 via https. However in AIR envi
 https://<worker_url>:<tcp_port>/userportal  
 https://<worker_url>:<tcp_port>/base-view  
 ```
+<!-- AIR:page -->
+
+
+### air gapped installation
+By default BCM provides a public (on internet) repository via the ZTP script it distributes to Cumulus Switches. Therefore the switch must have internet access from its out-of-band management network (mgmt VRF) in order to install cm-lite-daemon during ZTP based onboarding process.
+In order to have an air gapped environment and use BCM headnode as package repository for cm-lite-daemon without internet access, following commands must be run on BCM headnode.
+
+```
+. /etc/profile.d/modules.sh
+module load cm-image
+mkdir -p /mnt/dvd
+mount /dev/sr1 /mnt/dvd                 # /mnt/dvd is where BCM installation iso image (cdrom) is mounted
+cm-lite-daemon-repo /mnt/dvd
+```
