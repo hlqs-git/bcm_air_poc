@@ -1,0 +1,45 @@
+#ansible:
+#  install_method: pip
+#  package_name: ansible
+#  run_user: ubuntu
+
+#  galaxy:
+#    actions:
+#      - ["ansible-galaxy", "collection", "install", "brightcomputing.installer100"]
+
+#  setup_controller:
+#    repositories:
+#      - path: /home/ubuntu/bcm-ansible-installer
+#        source: https://berkink%40nvidia.com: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@github.com/berkink-nvidia-com/bcm-ansible-installer.git
+
+#    run_ansible:
+#      - playbook_dir: /home/ubuntu/bcm-ansible-installer
+#        playbook_name: playbook.yml
+#        timeout: 120
+#        forks: 1
+#        inventory: hosts
+
+#ansible:
+#  install_method: pip
+#  run_user: ubuntu
+#  pull:
+#    url: "https://berkink%40nvidia.com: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@github.com/berkink-nvidia-com/bcm-ansible-installer.git"
+#    playbook_name: playbook.yml
+#  run_ansible:
+#    - playbook_dir: /home/ubuntu/bcm-ansible-installer
+#      playbook_name: playbook.yml
+#      timeout: 120
+#      forks: 1
+#      inventory: /home/ubuntu/bcm-ansible-installer/inventory/hosts
+
+#autoinstall:
+#- name: Install requirements
+#  pip: 
+#    requirements: /home/ubuntu/bcm-ansible-installer/requirements-control-node.txt
+#    virtualenv: /home/ubuntu/bcm-ansible-installer/venv
+#    virtualenv_python: python3.4
+#runcmd:
+#  late-commands:
+#    - [ python3, -m, pip, install, ansible ]
+#    - [ git, clone, https://berkink%40nvidia.com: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@github.com/berkink-nvidia-com/bcm-ansible-installer.git ]
+#    - [ /usr/bin/bash, install.sh ]
