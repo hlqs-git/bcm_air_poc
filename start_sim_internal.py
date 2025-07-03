@@ -56,6 +56,11 @@ AIR_INT_URL_PATH = 'https://air-inside.nvidia.com/api/'
 AIR_EXT_URL_PATH = 'https://air.nvidia.com/api/'
 user_data_filePath = 'user-data-test.txt'
 meta_data_filePath = 'meta-data-test2.txt'
+name_simulation = f"BCM AIR Simulation with cloud-init"
+expires = "false"
+sleep = "false"
+#expires_at = get_time_delta(48)
+ZTP_FILE = "cumulus-ztp.sh"
 #network_config_filePath = 'network-config.txt'
 dot_file_path = 'test-bcm.dot'
 ORG_ID_INT = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
@@ -63,10 +68,18 @@ ORG_ID_EXT = '1846b260-0612-4f58-a64e-3bc519b11866'
 org_id = ORG_ID_INT
 air = AirApi(api_url=AIR_INT_URL_PATH, username=USER, password=API_TOKEN_INT,)
 #air = AirApi(api_url=AIR_EXT_URL_PATH, username=USER, password=API_TOKEN_EXT,)
+DIAGRAM_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/bcm-air-poc.svg?token=GHSAT0AAAAAADCAII5PIM6ZB55GIJKZLFGWZ7YX2KQ"
+DOC_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/README_AIR_LAB.md?token=GHSAT0AAAAAADCAII5PRSMBVQOXL3WUZJI4Z7YXZKQ"
 air.client.default_read_timeout = 240
 
-simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, start=False)
-#simulation = air.simulations.create(topology_data=dot_file_path, organization=ORG_ID_EXT, start=False)
+with open(ZTP_FILE, "r+") as file:
+  ztp_contents = file.read()
+
+#simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
+simulation = air.simulations.create(topology_data=dot_file_path, name=name_simulation, start=False, sleep=sleep, expires=expires, title=name_simulation, organization=org_id, ztp_script=ztp_contents,)
+simulation.topology.update(diagram_url=DIAGRAM_URL, documentation=DOC_URL)
+simulation.topology.refresh()
+
 bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
 
 #with open(cloud_init_filePath, "r+") as file:

@@ -43,3 +43,6 @@
 #    - [ python3, -m, pip, install, ansible ]
 #    - [ git, clone, https://berkink%40nvidia.com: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@github.com/berkink-nvidia-com/bcm-ansible-installer.git ]
 #    - [ /usr/bin/bash, install.sh ]
+
+
+"bcm-headnode0" [function="server" cdrom="bcm-10.0-ubuntu2204_iso" os="generic/ubuntu2204-cloud-init-fix" memory="4096" cpu="2" cpu_mode="host-model" storage="200" mgmt_ip="192.168.200.254"]

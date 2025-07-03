@@ -1,6 +1,6 @@
 #cloud-config
 
-package_update: true
+package_update: false
 package_upgrade: false
  
 
@@ -29,7 +29,7 @@ runcmd:
   - mkdir -p /mnt/dvd
 
 mounts:
-- [ /dev/sr1, /mnt/dvd, auto, "defaults,nofail", "0", "0" ]
+- [ /dev/sr0, /mnt/dvd, auto, "defaults,nofail", "0", "0" ]
 
 write_files:
   - encoding: b64
@@ -45,7 +45,7 @@ write_files:
 
 write_files:
   - encoding: b64
-    path: /home/ubuntu/bcm_install.sh
+    path: /root/bcm_install.sh
     owner: ubuntu:ubuntu
     permissions: '0755'
     defer: true
@@ -53,29 +53,29 @@ write_files:
       IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCiNta2RpciAtcCAvbW50L2R2
       ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCmFwdC1nZXQgdXBkYXRlCgpleHBvcnQgREVCSUFO
       X0ZST05URU5EPW5vbmludGVyYWN0aXZlCmFwdCBpbnN0YWxsIC15IC0tbm8taW5zdGFsbC1yZWNv
-      bW1lbmRzIGxpYmxkYXAyLWRldiBsaWJzYXNsMi1kZXYgcHl0aG9uMy4xMC12ZW52IHB5dGhvbjMu
-      MTAtdmVudiBweXRob24zLXBpcCBhbnNpYmxlICBweXRob24zLWRldiBsaWJ4bWwyLWRldiBsaWJ4
-      c2x0MS1kZXYgemxpYjFnLWRldiBsaWJzYXNsMi1kZXYgbGlibGRhcDItZGV2IGJ1aWxkLWVzc2Vu
-      dGlhbCBsaWJzc2wtZGV2IGxpYmZmaS1kZXYgbGlibXlzcWxjbGllbnQtZGV2IGxpYmpwZWctZGV2
-      IGxpYnBxLWRldiBsaWJqcGVnOC1kZXYgbGlibGNtczItZGV2IGxpYmJsYXMtZGV2IGxpYmF0bGFz
-      LWJhc2UtZGV2CgphcHQgaW5zdGFsbCAteSBtYXJpYWRiLXNlcnZlci0xMC42CnBpcCBpbnN0YWxs
-      IC15IFB5TXlTUUwgcHl0aG9uLWxkYXAKbXlzcWxfc2VjdXJlX2luc3RhbGxhdGlvbiA8PEVPRgoK
-      bgp5Cm4KeQp5CkVPRgpnaXQgY2xvbmUgaHR0cHM6Ly9iZXJraW5rJTQwbnZpZGlhLmNvbTpnaHBf
-      Q0thZUt1c1lUNzJmUXM5QlF0RVpvZmhsSTRuMWdNMTFqTlR2QGdpdGh1Yi5jb20vYmVya2luay1u
-      dmlkaWEtY29tL2JjbS1hbnNpYmxlLWluc3RhbGxlci5naXQgL2hvbWUvdWJ1bnR1L2JjbS1hbnNp
-      YmxlLWluc3RhbGxlcgpjZCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFsbGVyCnB5dGhv
-      bjMgLW0gdmVudiB2ZW52CnNvdXJjZSB2ZW52L2Jpbi9hY3RpdmF0ZQpwaXAgaW5zdGFsbCAtciBy
-      ZXF1aXJlbWVudHMtY29udHJvbC1ub2RlLnR4dAphbnNpYmxlLWdhbGF4eSBjb2xsZWN0aW9uIGlu
-      c3RhbGwgLXIgcmVxdWlyZW1lbnRzLnltbAphbnNpYmxlLXBsYXlib29rIC1pIGludmVudG9yeS9o
-      b3N0cyBwbGF5Ym9vay55bWwKCnN5c3RlbWN0bCBlbmFibGUgdGZ0cGQuc29ja2V0CnN5c3RlbWN0
-      bCBzdGFydCB0ZnRwZC5zb2NrZXQKZXhwb3J0IE1PRFVMRVNfVVNFX0NPTVBBVF9WRVJTSU9OPTEK
-      ZXhwb3J0IE1PRFVMRVBBVEg9L2NtL2xvY2FsL21vZHVsZWZpbGVzOi9jbS9zaGFyZWQvbW9kdWxl
-      ZmlsZXMKc291cmNlIC9jbS9sb2NhbC9hcHBzL2Vudmlyb25tZW50LW1vZHVsZXMvY3VycmVudC9p
-      bml0L2Jhc2gKbW9kdWxlIGxvYWQgY21zaAptb2R1bGUgbG9hZCBjbS1pbWFnZQojbWtkaXIgLXAg
-      L21udC9kdmQKI21vdW50IC9kZXYvY2Ryb20gL21udC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8g
-      L21udC9kdmQK
-
+      bW1lbmRzIGxpYmxkYXAyLWRldiBsaWJzYXNsMi1kZXYgcHl0aG9uMy4xMC12ZW52IHB5dGhvbjMt
+      cGlwIGFuc2libGUgIHB5dGhvbjMtZGV2IGxpYnhtbDItZGV2IGxpYnhzbHQxLWRldiB6bGliMWct
+      ZGV2IGxpYnNhc2wyLWRldiBsaWJsZGFwMi1kZXYgYnVpbGQtZXNzZW50aWFsIGxpYnNzbC1kZXYg
+      bGliZmZpLWRldiBsaWJteXNxbGNsaWVudC1kZXYgbGlianBlZy1kZXYgbGlicHEtZGV2IGxpYmpw
+      ZWc4LWRldiBsaWJsY21zMi1kZXYgbGliYmxhcy1kZXYgbGliYXRsYXMtYmFzZS1kZXYKCiNhcHQg
+      aW5zdGFsbCAteSBtYXJpYWRiLXNlcnZlci0xMC42CmFwdCBpbnN0YWxsIC15IG1hcmlhZGItc2Vy
+      dmVyCnBpcCBpbnN0YWxsIFB5TXlTUUwgcHl0aG9uLWxkYXAKbXlzcWxfc2VjdXJlX2luc3RhbGxh
+      dGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkKeQpFT0YKCmdpdCBjbG9uZSBodHRw
+      czovL2JlcmtpbmslNDBudmlkaWEuY29tOmdocF9DS2FlS3VzWVQ3MmZRczlCUXRFWm9maGxJNG4x
+      Z00xMWpOVHZAZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1jb20vYmNtLWFuc2libGUtaW5zdGFs
+      bGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFsbGVyCmNkIC9ob21lL3VidW50
+      dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2ZW52IHZlbnYKc291cmNlIHZlbnYv
+      YmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy1jb250cm9sLW5vZGUudHh0
+      CmFuc2libGUtZ2FsYXh5IGNvbGxlY3Rpb24gaW5zdGFsbCAtciByZXF1aXJlbWVudHMueW1sCmFu
+      c2libGUtcGxheWJvb2sgLWkgaW52ZW50b3J5L2hvc3RzIHBsYXlib29rLnltbAoKc3lzdGVtY3Rs
+      IGVuYWJsZSB0ZnRwZC5zb2NrZXQKc3lzdGVtY3RsIHN0YXJ0IHRmdHBkLnNvY2tldApleHBvcnQg
+      TU9EVUxFU19VU0VfQ09NUEFUX1ZFUlNJT049MQpleHBvcnQgTU9EVUxFUEFUSD0vY20vbG9jYWwv
+      bW9kdWxlZmlsZXM6L2NtL3NoYXJlZC9tb2R1bGVmaWxlcwpzb3VyY2UgL2NtL2xvY2FsL2FwcHMv
+      ZW52aXJvbm1lbnQtbW9kdWxlcy9jdXJyZW50L2luaXQvYmFzaAptb2R1bGUgbG9hZCBjbXNoCm1v
+      ZHVsZSBsb2FkIGNtLWltYWdlCm1rZGlyIC1wIC9tbnQvZHZkCm1vdW50IC9kZXYvY2Ryb20gL21u
+      dC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8gL21udC9kdmQK
 
 #autoinstall:
 #  late-commands:
 #    - curtin in-target -- [su, ubuntu, -c, "/usr/bin/bash /home/ubuntu/bcm_install.sh"]
+#    - [ /usr/bin/bash, /root/bcm_install.sh ]
