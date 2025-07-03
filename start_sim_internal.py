@@ -49,8 +49,8 @@ network:
 """
 
 USER = 'berkink@nvidia.com'
-API_TOKEN_INT = 'OTBjOTk1ODktZWMzNi00NDM0LTllOTUtNWUzMjgzZjkxY2M0'
-API_TOKEN_EXT = 'OTIwMjYxODItYmNlZS00ZDIyLWJkZDQtYjEwZDI2NWE2MTE2'
+API_TOKEN_INT = 'NDI3NTlmMTQtMTAzOC00OGZmLTlhMzUtMzBlMzk1OWU5ZTUw'
+API_TOKEN_EXT = 'ZjVjNjBkMzEtMDk1Mi00YzAyLTk4NzUtOGFkODc2MzliYzE2'
 
 AIR_INT_URL_PATH = 'https://air-inside.nvidia.com/api/'
 AIR_EXT_URL_PATH = 'https://air.nvidia.com/api/'
