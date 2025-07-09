@@ -33,6 +33,7 @@ packages:
   - liblcms2-dev
   - libblas-dev
   - libatlas-base-dev
+  - mariadb-server
 
 
 users:
@@ -82,32 +83,32 @@ write_files:
     defer: true
     content: |
       IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCiNta2RpciAtcCAvbW50L2R2
-      ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCmFwdC1nZXQgdXBkYXRlCgpzeXN0ZW1jdGwgc3Rv
-      cCB1bmF0dGVuZGVkLXVwZ3JhZGVzCnN5c3RlbWN0bCBkaXNhYmxlIC0tbm93IHVuYXR0ZW5kZWQt
-      dXBncmFkZXMKc2VkIC1pICdzL1VuYXR0ZW5kZWQtVXBncmFkZSAiMSIvVW5hdHRlbmRlZC1VcGdy
-      YWRlICIwIi9nJyAvZXRjL2FwdC9hcHQuY29uZi5kLzIwYXV0by11cGdyYWRlcwoKZXhwb3J0IERF
-      QklBTl9GUk9OVEVORD1ub25pbnRlcmFjdGl2ZQojYXB0IGluc3RhbGwgLXkgLS1uby1pbnN0YWxs
-      LXJlY29tbWVuZHMgbGlibGRhcDItZGV2IGxpYnNhc2wyLWRldiBweXRob24zLXZlbnYgcHl0aG9u
-      My1weW15c3FsIHB5dGhvbjMtbGRhcCBweXRob24zLXBpcCBhbnNpYmxlIHB5dGhvbjMtZGV2IGxp
-      YnhtbDItZGV2IGxpYnhzbHQxLWRldiB6bGliMWctZGV2IGxpYnNhc2wyLWRldiBidWlsZC1lc3Nl
-      bnRpYWwgbGlic3NsLWRldiBsaWJmZmktZGV2IGxpYm15c3FsY2xpZW50LWRldiBsaWJqcGVnLWRl
-      diBsaWJwcS1kZXYgbGlianBlZzgtZGV2IGxpYmxjbXMyLWRldiBsaWJibGFzLWRldiBsaWJhdGxh
-      cy1iYXNlLWRldgoKI2FwdCBpbnN0YWxsIC15IG1hcmlhZGItc2VydmVyLTEwLjYKYXB0IGluc3Rh
-      bGwgLXkgbWFyaWFkYi1zZXJ2ZXIKcGlwIGluc3RhbGwgUHlNeVNRTCBweXRob24tbGRhcAoKbXlz
-      cWxfc2VjdXJlX2luc3RhbGxhdGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkKeQpF
-      T0YKCmdpdCBjbG9uZSBodHRwczovL2JlcmtpbmslNDBudmlkaWEuY29tOmdocF9DS2FlS3VzWVQ3
-      MmZRczlCUXRFWm9maGxJNG4xZ00xMWpOVHZAZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1jb20v
-      YmNtLWFuc2libGUtaW5zdGFsbGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFs
-      bGVyCmNkIC9ob21lL3VidW50dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2ZW52
-      IHZlbnYKc291cmNlIHZlbnYvYmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50
-      cy1jb250cm9sLW5vZGUudHh0CmFuc2libGUtZ2FsYXh5IGNvbGxlY3Rpb24gaW5zdGFsbCAtciBy
-      ZXF1aXJlbWVudHMueW1sCmFuc2libGUtcGxheWJvb2sgLWkgaW52ZW50b3J5L2hvc3RzIHBsYXli
-      b29rLnltbAoKc3lzdGVtY3RsIGVuYWJsZSB0ZnRwZC5zb2NrZXQKc3lzdGVtY3RsIHN0YXJ0IHRm
-      dHBkLnNvY2tldApleHBvcnQgTU9EVUxFU19VU0VfQ09NUEFUX1ZFUlNJT049MQpleHBvcnQgTU9E
-      VUxFUEFUSD0vY20vbG9jYWwvbW9kdWxlZmlsZXM6L2NtL3NoYXJlZC9tb2R1bGVmaWxlcwpzb3Vy
-      Y2UgL2NtL2xvY2FsL2FwcHMvZW52aXJvbm1lbnQtbW9kdWxlcy9jdXJyZW50L2luaXQvYmFzaApt
-      b2R1bGUgbG9hZCBjbXNoCm1vZHVsZSBsb2FkIGNtLWltYWdlCm1rZGlyIC1wIC9tbnQvZHZkCm1v
-      dW50IC9kZXYvY2Ryb20gL21udC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8gL21udC9kdmQK
+      ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCiNhcHQtZ2V0IHVwZGF0ZQoKc3lzdGVtY3RsIHN0
+      b3AgdW5hdHRlbmRlZC11cGdyYWRlcwpzeXN0ZW1jdGwgZGlzYWJsZSAtLW5vdyB1bmF0dGVuZGVk
+      LXVwZ3JhZGVzCnNlZCAtaSAncy9VbmF0dGVuZGVkLVVwZ3JhZGUgIjEiL1VuYXR0ZW5kZWQtVXBn
+      cmFkZSAiMCIvZycgL2V0Yy9hcHQvYXB0LmNvbmYuZC8yMGF1dG8tdXBncmFkZXMKCiNleHBvcnQg
+      REVCSUFOX0ZST05URU5EPW5vbmludGVyYWN0aXZlCiNhcHQgaW5zdGFsbCAteSAtLW5vLWluc3Rh
+      bGwtcmVjb21tZW5kcyBsaWJsZGFwMi1kZXYgbGlic2FzbDItZGV2IHB5dGhvbjMtdmVudiBweXRo
+      b24zLXB5bXlzcWwgcHl0aG9uMy1sZGFwIHB5dGhvbjMtcGlwIGFuc2libGUgcHl0aG9uMy1kZXYg
+      bGlieG1sMi1kZXYgbGlieHNsdDEtZGV2IHpsaWIxZy1kZXYgbGlic2FzbDItZGV2IGJ1aWxkLWVz
+      c2VudGlhbCBsaWJzc2wtZGV2IGxpYmZmaS1kZXYgbGlibXlzcWxjbGllbnQtZGV2IGxpYmpwZWct
+      ZGV2IGxpYnBxLWRldiBsaWJqcGVnOC1kZXYgbGlibGNtczItZGV2IGxpYmJsYXMtZGV2IGxpYmF0
+      bGFzLWJhc2UtZGV2CgojYXB0IGluc3RhbGwgLXkgbWFyaWFkYi1zZXJ2ZXItMTAuNgojYXB0IGlu
+      c3RhbGwgLXkgbWFyaWFkYi1zZXJ2ZXIKcGlwIGluc3RhbGwgUHlNeVNRTCBweXRob24tbGRhcAoK
+      bXlzcWxfc2VjdXJlX2luc3RhbGxhdGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkK
+      eQpFT0YKCmdpdCBjbG9uZSBodHRwczovL2JlcmtpbmslNDBudmlkaWEuY29tOmdocF9DS2FlS3Vz
+      WVQ3MmZRczlCUXRFWm9maGxJNG4xZ00xMWpOVHZAZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1j
+      b20vYmNtLWFuc2libGUtaW5zdGFsbGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5z
+      dGFsbGVyCmNkIC9ob21lL3VidW50dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2
+      ZW52IHZlbnYKc291cmNlIHZlbnYvYmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVt
+      ZW50cy1jb250cm9sLW5vZGUudHh0CmFuc2libGUtZ2FsYXh5IGNvbGxlY3Rpb24gaW5zdGFsbCAt
+      ciByZXF1aXJlbWVudHMueW1sCmFuc2libGUtcGxheWJvb2sgLWkgaW52ZW50b3J5L2hvc3RzIHBs
+      YXlib29rLnltbAoKc3lzdGVtY3RsIGVuYWJsZSB0ZnRwZC5zb2NrZXQKc3lzdGVtY3RsIHN0YXJ0
+      IHRmdHBkLnNvY2tldApleHBvcnQgTU9EVUxFU19VU0VfQ09NUEFUX1ZFUlNJT049MQpleHBvcnQg
+      TU9EVUxFUEFUSD0vY20vbG9jYWwvbW9kdWxlZmlsZXM6L2NtL3NoYXJlZC9tb2R1bGVmaWxlcwpz
+      b3VyY2UgL2NtL2xvY2FsL2FwcHMvZW52aXJvbm1lbnQtbW9kdWxlcy9jdXJyZW50L2luaXQvYmFz
+      aAptb2R1bGUgbG9hZCBjbXNoCm1vZHVsZSBsb2FkIGNtLWltYWdlCm1rZGlyIC1wIC9tbnQvZHZk
+      Cm1vdW50IC9kZXYvY2Ryb20gL21udC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8gL21udC9kdmQK
 
 #autoinstall:
 #  late-commands:
