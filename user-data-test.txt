@@ -1,8 +1,39 @@
 #cloud-config
 
-package_update: false
-package_upgrade: false
+package_update: true
+package_upgrade: true
+package_reboot_if_required: false
+
+runcmd:
+  - systemctl stop unattended-upgrades
+  - systemctl disable --now unattended-upgrades
+  - sed -i 's/Unattended-Upgrade "1"/Unattended-Upgrade "0"/g' /etc/apt/apt.conf.d/20auto-upgrades
+
  
+packages:
+  - libldap2-dev
+  - libsasl2-dev
+  - python3-venv
+  - python3-pymysql
+  - python3-ldap
+  - python3-pip
+  - ansible 
+  - python3-dev
+  - libxml2-dev
+  - libxslt1-dev
+  - zlib1g-dev
+  - libsasl2-dev
+  - build-essential
+  - libssl-dev
+  - libffi-dev
+  - libmysqlclient-dev
+  - libjpeg-dev
+  - libpq-dev
+  - libjpeg8-dev
+  - liblcms2-dev
+  - libblas-dev
+  - libatlas-base-dev
+
 
 users:
   - default
@@ -51,29 +82,32 @@ write_files:
     defer: true
     content: |
       IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCiNta2RpciAtcCAvbW50L2R2
-      ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCmFwdC1nZXQgdXBkYXRlCgpleHBvcnQgREVCSUFO
-      X0ZST05URU5EPW5vbmludGVyYWN0aXZlCmFwdCBpbnN0YWxsIC15IC0tbm8taW5zdGFsbC1yZWNv
-      bW1lbmRzIGxpYmxkYXAyLWRldiBsaWJzYXNsMi1kZXYgcHl0aG9uMy4xMC12ZW52IHB5dGhvbjMt
-      cGlwIGFuc2libGUgIHB5dGhvbjMtZGV2IGxpYnhtbDItZGV2IGxpYnhzbHQxLWRldiB6bGliMWct
-      ZGV2IGxpYnNhc2wyLWRldiBsaWJsZGFwMi1kZXYgYnVpbGQtZXNzZW50aWFsIGxpYnNzbC1kZXYg
-      bGliZmZpLWRldiBsaWJteXNxbGNsaWVudC1kZXYgbGlianBlZy1kZXYgbGlicHEtZGV2IGxpYmpw
-      ZWc4LWRldiBsaWJsY21zMi1kZXYgbGliYmxhcy1kZXYgbGliYXRsYXMtYmFzZS1kZXYKCiNhcHQg
-      aW5zdGFsbCAteSBtYXJpYWRiLXNlcnZlci0xMC42CmFwdCBpbnN0YWxsIC15IG1hcmlhZGItc2Vy
-      dmVyCnBpcCBpbnN0YWxsIFB5TXlTUUwgcHl0aG9uLWxkYXAKbXlzcWxfc2VjdXJlX2luc3RhbGxh
-      dGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkKeQpFT0YKCmdpdCBjbG9uZSBodHRw
-      czovL2JlcmtpbmslNDBudmlkaWEuY29tOmdocF9DS2FlS3VzWVQ3MmZRczlCUXRFWm9maGxJNG4x
-      Z00xMWpOVHZAZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1jb20vYmNtLWFuc2libGUtaW5zdGFs
-      bGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFsbGVyCmNkIC9ob21lL3VidW50
-      dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2ZW52IHZlbnYKc291cmNlIHZlbnYv
-      YmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy1jb250cm9sLW5vZGUudHh0
-      CmFuc2libGUtZ2FsYXh5IGNvbGxlY3Rpb24gaW5zdGFsbCAtciByZXF1aXJlbWVudHMueW1sCmFu
-      c2libGUtcGxheWJvb2sgLWkgaW52ZW50b3J5L2hvc3RzIHBsYXlib29rLnltbAoKc3lzdGVtY3Rs
-      IGVuYWJsZSB0ZnRwZC5zb2NrZXQKc3lzdGVtY3RsIHN0YXJ0IHRmdHBkLnNvY2tldApleHBvcnQg
-      TU9EVUxFU19VU0VfQ09NUEFUX1ZFUlNJT049MQpleHBvcnQgTU9EVUxFUEFUSD0vY20vbG9jYWwv
-      bW9kdWxlZmlsZXM6L2NtL3NoYXJlZC9tb2R1bGVmaWxlcwpzb3VyY2UgL2NtL2xvY2FsL2FwcHMv
-      ZW52aXJvbm1lbnQtbW9kdWxlcy9jdXJyZW50L2luaXQvYmFzaAptb2R1bGUgbG9hZCBjbXNoCm1v
-      ZHVsZSBsb2FkIGNtLWltYWdlCm1rZGlyIC1wIC9tbnQvZHZkCm1vdW50IC9kZXYvY2Ryb20gL21u
-      dC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8gL21udC9kdmQK
+      ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCmFwdC1nZXQgdXBkYXRlCgpzeXN0ZW1jdGwgc3Rv
+      cCB1bmF0dGVuZGVkLXVwZ3JhZGVzCnN5c3RlbWN0bCBkaXNhYmxlIC0tbm93IHVuYXR0ZW5kZWQt
+      dXBncmFkZXMKc2VkIC1pICdzL1VuYXR0ZW5kZWQtVXBncmFkZSAiMSIvVW5hdHRlbmRlZC1VcGdy
+      YWRlICIwIi9nJyAvZXRjL2FwdC9hcHQuY29uZi5kLzIwYXV0by11cGdyYWRlcwoKZXhwb3J0IERF
+      QklBTl9GUk9OVEVORD1ub25pbnRlcmFjdGl2ZQojYXB0IGluc3RhbGwgLXkgLS1uby1pbnN0YWxs
+      LXJlY29tbWVuZHMgbGlibGRhcDItZGV2IGxpYnNhc2wyLWRldiBweXRob24zLXZlbnYgcHl0aG9u
+      My1weW15c3FsIHB5dGhvbjMtbGRhcCBweXRob24zLXBpcCBhbnNpYmxlIHB5dGhvbjMtZGV2IGxp
+      YnhtbDItZGV2IGxpYnhzbHQxLWRldiB6bGliMWctZGV2IGxpYnNhc2wyLWRldiBidWlsZC1lc3Nl
+      bnRpYWwgbGlic3NsLWRldiBsaWJmZmktZGV2IGxpYm15c3FsY2xpZW50LWRldiBsaWJqcGVnLWRl
+      diBsaWJwcS1kZXYgbGlianBlZzgtZGV2IGxpYmxjbXMyLWRldiBsaWJibGFzLWRldiBsaWJhdGxh
+      cy1iYXNlLWRldgoKI2FwdCBpbnN0YWxsIC15IG1hcmlhZGItc2VydmVyLTEwLjYKYXB0IGluc3Rh
+      bGwgLXkgbWFyaWFkYi1zZXJ2ZXIKcGlwIGluc3RhbGwgUHlNeVNRTCBweXRob24tbGRhcAoKbXlz
+      cWxfc2VjdXJlX2luc3RhbGxhdGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkKeQpF
+      T0YKCmdpdCBjbG9uZSBodHRwczovL2JlcmtpbmslNDBudmlkaWEuY29tOmdocF9DS2FlS3VzWVQ3
+      MmZRczlCUXRFWm9maGxJNG4xZ00xMWpOVHZAZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1jb20v
+      YmNtLWFuc2libGUtaW5zdGFsbGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFs
+      bGVyCmNkIC9ob21lL3VidW50dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2ZW52
+      IHZlbnYKc291cmNlIHZlbnYvYmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50
+      cy1jb250cm9sLW5vZGUudHh0CmFuc2libGUtZ2FsYXh5IGNvbGxlY3Rpb24gaW5zdGFsbCAtciBy
+      ZXF1aXJlbWVudHMueW1sCmFuc2libGUtcGxheWJvb2sgLWkgaW52ZW50b3J5L2hvc3RzIHBsYXli
+      b29rLnltbAoKc3lzdGVtY3RsIGVuYWJsZSB0ZnRwZC5zb2NrZXQKc3lzdGVtY3RsIHN0YXJ0IHRm
+      dHBkLnNvY2tldApleHBvcnQgTU9EVUxFU19VU0VfQ09NUEFUX1ZFUlNJT049MQpleHBvcnQgTU9E
+      VUxFUEFUSD0vY20vbG9jYWwvbW9kdWxlZmlsZXM6L2NtL3NoYXJlZC9tb2R1bGVmaWxlcwpzb3Vy
+      Y2UgL2NtL2xvY2FsL2FwcHMvZW52aXJvbm1lbnQtbW9kdWxlcy9jdXJyZW50L2luaXQvYmFzaApt
+      b2R1bGUgbG9hZCBjbXNoCm1vZHVsZSBsb2FkIGNtLWltYWdlCm1rZGlyIC1wIC9tbnQvZHZkCm1v
+      dW50IC9kZXYvY2Ryb20gL21udC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8gL21udC9kdmQK
 
 #autoinstall:
 #  late-commands:
