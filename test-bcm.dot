@@ -6,9 +6,9 @@ graph "bcm-air-cloud-init" {
   "compute0" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.14"]
   "compute1" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.15"]
   "compute2" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.16"]
-  "ubuntu0" [function="server" memory="1024" os="generic/ubuntu2404" cpu="1" mgmt_ip="192.168.200.10"]
-  "leaf01" [function="leaf" memory="1024" os="cumulus-vx-5.14.0" cpu="1" mgmt_ip="192.168.200.12"]
-  "leaf02" [function="leaf" memory="1024" os="cumulus-vx-5.14.0" cpu="1" mgmt_ip="192.168.200.13"]
+  "ubuntu0" [function="server" memory="2048" os="generic/ubuntu2404" cpu="1" mgmt_ip="192.168.200.10"]
+  "leaf01" [function="leaf" memory="4096" os="cumulus-vx-5.14.0" cpu="4" mgmt_ip="192.168.200.12"]
+  "leaf02" [function="leaf" memory="4096" os="cumulus-vx-5.14.0" cpu="4" mgmt_ip="192.168.200.13"]
   "fake0" [function="fake" os="CumulusCommunity/cumulus-vx" version="5.7.0" mgmt_ip="192.168.200.11"]
 
   "bcm-headnode0":"eth1" -- "fake0":"outbound"

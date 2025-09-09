@@ -7,58 +7,10 @@ import time
 from air_sdk import AirApi
 from datetime import datetime, timedelta
 
-USER_DATA = """
-#cloud-config
-
-# Enable SSH password auth
-ssh_pwauth: true
-
-# Unlock 'ubuntu' user and set password
-
-  default_user:
-    name: ubuntu
-    gecos: Ubuntu
-    groups: [adm, audio, cdrom, dialout, dip, floppy, lxd, netdev, plugdev, sudo, video]
-    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
-    shell: /bin/bash
-    lock_passwd: false
-    ssh_authorized_keys: []
-    hashed_passwd: "$6$xkTvfngAA73POwwQ$04SHizc9ksz01adGPCbXlL0kHBiYBjyqb5F/UMW0EiDTf9WKGwFms/Q0MpUxfOo5.qkfsdjqweXWxUPhbXRyP0" # 'nvidia'
-
-  users:
-    name: test
-    hashed_passwd: "$6$kW4vfBM9kGgq4hr$TFtHW7.3jOECR9UCBuw9NrdSMJETzSVoNQGcVv2y.RqRUzWDEtYhYRkGvIpB6ml1fh/fZEVIgKbSXI9L1B6xF." # 'possible'
-    shell: /bin/bash
-    lock-passwd: false
-    chpasswd: { expire: False }
-    sudo: ALL=(ALL) NOPASSWD:ALL
-    groups: users, admin
-
-
-# Assign default netplan behavior to perform a DHCP request on 'eth0'
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    eth0:
-      dhcp4: true
-    eth1:
-      addresses:
-        - 10.10.10.1/24
-      routes:
-        - to: 172.0.0.0/8
-          via: 10.10.10.2
-
-"""
-
-
-#USER = os.getenv('GITLAB_MASTER_USER')
-#API_TOKEN_INT = os.getenv('GITLAB_MASTER_TOKEN')
-
 
 user_data_filePath = 'user-data-test.txt'
 meta_data_filePath = 'meta-data-test2.txt'
-name_simulation = f"BCM AIR Simulation with cloud-init"
+name_simulation = f"BCM11 AIR Simulation with cloud-init"
 expires = "false"
 sleep = "false"
 #expires_at = get_time_delta(48)
