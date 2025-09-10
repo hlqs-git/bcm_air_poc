@@ -56,10 +56,15 @@ def main():
   with open(ZTP_FILE, "r+") as file:
     ztp_contents = file.read()
 
-  #simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
-  simulation = air.simulations.create(topology_data=dot_file_path, name=name_simulation, start=False, sleep=sleep, expires=expires, title=name_simulation, organization=org_id, ztp_script=ztp_contents,)
-  simulation.topology.update(diagram_url=DIAGRAM_URL, documentation=DOC_URL)
-  simulation.topology.refresh()
+  try:
+    #simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
+    simulation = air.simulations.create(topology_data=dot_file_path, name=name_simulation, start=False, sleep=sleep, expires=expires, title=name_simulation, organization=org_id, ztp_script=ztp_contents,)
+    simulation.topology.update(diagram_url=DIAGRAM_URL, documentation=DOC_URL)
+    simulation.topology.refresh()
+
+  except:
+    print("Unexpected response trying to create a new simulation from the topology object")
+    raise
 
   bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
 
