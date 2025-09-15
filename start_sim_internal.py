@@ -16,7 +16,7 @@ sleep = "false"
 #expires_at = get_time_delta(48)
 ZTP_FILE = "cumulus-ztp.sh"
 #network_config_filePath = 'network-config.txt'
-dot_file_path = 'test-bcm.dot'
+#dot_file_path = 'test-bcm.dot'
 
 
 
@@ -32,6 +32,7 @@ def main():
   parser.add_argument('--username', type=str, help='Enter username')
   parser.add_argument('--api_key', type=str, help="Enter API key")
   parser.add_argument('--air_env', type=str, help="INTERNAL or EXTERNAL AIR environment")
+  parser.add_argument('--dot_file', type=str, help="dot file to create the topology")
   args = parser.parse_args()
 
   if args.username:
@@ -40,6 +41,8 @@ def main():
         API_TOKEN = args.api_key
   if args.air_env:
         AIR_ENV = args.air_env
+  if args.dot_file:
+        dot_file_path = args.dot_file
 
   if (AIR_ENV == "EXTERNAL") or (AIR_ENV == "INTERNAL"):
       if AIR_ENV == "EXTERNAL":
