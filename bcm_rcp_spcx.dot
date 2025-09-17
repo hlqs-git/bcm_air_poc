@@ -3,68 +3,52 @@ graph "BCM RCP SPC-X 1.3" {
 "oob-mgmt-switch" [function="oob-switch" os="oob-mgmt-switch"]
 
 "bcm-headnode0" [function="server" cdrom="bcm-11.0-ubuntu2404.iso" os="generic/ubuntu2404" memory="16384" cpu="4" cpu_mode="host-model" storage="250" mgmt_ip="192.168.200.254"]
-"compute0" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.10"]
-"compute1" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.11"]
-"compute2" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.12"]
-"compute3" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.13"]
-"leaf-su00-r0" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su00-r1" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su00-r2" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su00-r3" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su01-r0" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su01-r1" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su01-r2" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"leaf-su01-r3" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf"]
-"spine-s00" [os="cumulus-vx-5.14.0" model="SN5600" role="spine"]
-"spine-s01" [os="cumulus-vx-5.14.0" model="SN5600" role="spine"]
-"spine-s02" [os="cumulus-vx-5.14.0" model="SN5600" role="spine"]
-"spine-s03" [os="cumulus-vx-5.14.0" model="SN5600" role="spine"]
-"hgx-su00-h00" [os="generic/ubuntu2204" role="host" mgmt_ip="192.168.200.14"]
-"hgx-su00-h01" [os="generic/ubuntu2204" role="host" mgmt_ip="192.168.200.15"]
-"hgx-su00-h02" [os="generic/ubuntu2204" role="host" mgmt_ip="192.168.200.16"]
-"hgx-su01-h00" [os="generic/ubuntu2204" role="host" mgmt_ip="192.168.200.17"]
-"hgx-su01-h01" [os="generic/ubuntu2204" role="host" mgmt_ip="192.168.200.18"]
-"hgx-su01-h02" [os="generic/ubuntu2204" role="host" mgmt_ip="192.168.200.19"]
+"leaf-su00-r0" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.20"]
+"leaf-su00-r1" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.21"]
+"leaf-su00-r2" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.22"]
+"leaf-su00-r3" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.23"]
+"leaf-su01-r0" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.24"]
+"leaf-su01-r1" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.25"]
+"leaf-su01-r2" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.26"]
+"leaf-su01-r3" [os="cumulus-vx-5.14.0" model="SN5600" role="leaf" mgmt_ip="192.168.200.27"]
+"spine-s00" [os="cumulus-vx-5.14.0" model="SN5600" role="spine" mgmt_ip="192.168.200.28"]
+"spine-s01" [os="cumulus-vx-5.14.0" model="SN5600" role="spine" mgmt_ip="192.168.200.29"]
+"spine-s02" [os="cumulus-vx-5.14.0" model="SN5600" role="spine" mgmt_ip="192.168.200.30"]
+"spine-s03" [os="cumulus-vx-5.14.0" model="SN5600" role="spine" mgmt_ip="192.168.200.31"]
+"hgx-su00-h00" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.14"]
+"hgx-su00-h01" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.15"]
+"hgx-su00-h02" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.16"]
+"hgx-su01-h00" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.17"]
+"hgx-su01-h01" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.18"]
+"hgx-su01-h02" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.19"]
+"run.ai-master" [function="server" memory="2048" os="pxe" cpu="2" boot="network" cpu_mode="host-model" storage="50" mgmt_ip="192.168.200.3"]
 "air-internal" [function="fake"]
 "netq-ts" [os="netq-ts-cloud-4.15.0"]
 
 "bcm-headnode0":"eth1" -- "air-internal":"outbound"
+"oob-mgmt-server":"eth1" -- "oob-mgmt-switch":"swp1"
+"bcm-headnode0":"eth0" -- "oob-mgmt-switch":"swp2" [left_mac="44:38:39:22:AA:10"]
+"netq-ts":"eth0" -- "oob-mgmt-switch":"swp3"
+"hgx-su00-h00":"eth0" -- "oob-mgmt-switch":"swp4" [left_mac="44:38:39:22:AA:20"]
+"hgx-su00-h01":"eth0" -- "oob-mgmt-switch":"swp5" [left_mac="44:38:39:22:AA:21"]
+"hgx-su00-h02":"eth0" -- "oob-mgmt-switch":"swp6" [left_mac="44:38:39:22:AA:22"]
+"hgx-su01-h00":"eth0" -- "oob-mgmt-switch":"swp7" [left_mac="44:38:39:22:AA:23"]
+"hgx-su01-h01":"eth0" -- "oob-mgmt-switch":"swp8" [left_mac="44:38:39:22:AA:24"]
+"hgx-su01-h02":"eth0" -- "oob-mgmt-switch":"swp9" [left_mac="44:38:39:22:AA:25"]
+"run.ai-master":"eth0" -- "oob-mgmt-switch":"swp10" [left_mac="44:38:39:22:AA:26"]
+"leaf-su00-r0":"eth0" -- "oob-mgmt-switch":"swp14" [left_mac="44:38:39:22:AA:40"]
+"leaf-su00-r1":"eth0" -- "oob-mgmt-switch":"swp15" [left_mac="44:38:39:22:AA:41"]
+"leaf-su00-r2":"eth0" -- "oob-mgmt-switch":"swp16" [left_mac="44:38:39:22:AA:42"]
+"leaf-su00-r3":"eth0" -- "oob-mgmt-switch":"swp17" [left_mac="44:38:39:22:AA:43"]
+"leaf-su01-r0":"eth0" -- "oob-mgmt-switch":"swp18" [left_mac="44:38:39:22:AA:44"]
+"leaf-su01-r1":"eth0" -- "oob-mgmt-switch":"swp19" [left_mac="44:38:39:22:AA:45"]
+"leaf-su01-r2":"eth0" -- "oob-mgmt-switch":"swp20" [left_mac="44:38:39:22:AA:46"]
+"leaf-su01-r3":"eth0" -- "oob-mgmt-switch":"swp21" [left_mac="44:38:39:22:AA:47"]
+"spine-s00":"eth0" -- "oob-mgmt-switch":"swp22" [left_mac="44:38:39:22:AA:48"]
+"spine-s01":"eth0" -- "oob-mgmt-switch":"swp23" [left_mac="44:38:39:22:AA:49"]
+"spine-s02":"eth0" -- "oob-mgmt-switch":"swp24" [left_mac="44:38:39:22:AA:4A"]
+"spine-s03":"eth0" -- "oob-mgmt-switch":"swp25" [left_mac="44:38:39:22:AA:4B"]
 
-"compute0":"eth1" -- "leaf-su00-r0":"swp4s0"
-"compute0":"eth2" -- "leaf-su00-r0":"swp4s1"
-"compute0":"eth3" -- "leaf-su00-r1":"swp4s0"
-"compute0":"eth4" -- "leaf-su00-r1":"swp4s1"
-"compute0":"eth5" -- "leaf-su00-r2":"swp4s0"
-"compute0":"eth6" -- "leaf-su00-r2":"swp4s1"
-"compute0":"eth7" -- "leaf-su00-r3":"swp4s0"
-"compute0":"eth8" -- "leaf-su00-r3":"swp4s1"
-
-"compute1":"eth1" -- "leaf-su00-r0":"swp5s0"
-"compute1":"eth2" -- "leaf-su00-r0":"swp5s1"
-"compute1":"eth3" -- "leaf-su00-r1":"swp5s0"
-"compute1":"eth4" -- "leaf-su00-r1":"swp5s1"
-"compute1":"eth5" -- "leaf-su00-r2":"swp5s0"
-"compute1":"eth6" -- "leaf-su00-r2":"swp5s1"
-"compute1":"eth7" -- "leaf-su00-r3":"swp5s0"
-"compute1":"eth8" -- "leaf-su00-r3":"swp5s1"
-
-"compute2":"eth1" -- "leaf-su01-r0":"swp4s0"
-"compute2":"eth2" -- "leaf-su01-r0":"swp4s1"
-"compute2":"eth3" -- "leaf-su01-r1":"swp4s0"
-"compute2":"eth4" -- "leaf-su01-r1":"swp4s1"
-"compute2":"eth5" -- "leaf-su01-r2":"swp4s0"
-"compute2":"eth6" -- "leaf-su01-r2":"swp4s1"
-"compute2":"eth7" -- "leaf-su01-r3":"swp4s0"
-"compute2":"eth8" -- "leaf-su01-r3":"swp4s1"
-
-"compute3":"eth1" -- "leaf-su01-r0":"swp5s0"
-"compute3":"eth2" -- "leaf-su01-r0":"swp5s1"
-"compute3":"eth3" -- "leaf-su01-r1":"swp5s0"
-"compute3":"eth4" -- "leaf-su01-r1":"swp5s1"
-"compute3":"eth5" -- "leaf-su01-r2":"swp5s0"
-"compute3":"eth6" -- "leaf-su01-r2":"swp5s1"
-"compute3":"eth7" -- "leaf-su01-r3":"swp5s0"
-"compute3":"eth8" -- "leaf-su01-r3":"swp5s1"
 
 "hgx-su00-h00":"enp26s0f0np0"--"leaf-su00-r0":"swp1s0"
 "hgx-su00-h00":"enp156s0f0np0"--"leaf-su00-r0":"swp1s1"
@@ -82,7 +66,6 @@ graph "BCM RCP SPC-X 1.3" {
 "hgx-su00-h01":"enp204s0f0np0"--"leaf-su00-r2":"swp2s1"
 "hgx-su00-h01":"enp94s0f0np0"--"leaf-su00-r3":"swp2s0"
 "hgx-su00-h01":"enp220s0f0np0"--"leaf-su00-r3":"swp2s1"
-
 "hgx-su00-h02":"enp26s0f0np0"--"leaf-su00-r0":"swp3s0"
 "hgx-su00-h02":"enp156s0f0np0"--"leaf-su00-r0":"swp3s1"
 "hgx-su00-h02":"enp60s0f0np0"--"leaf-su00-r1":"swp3s0"
@@ -92,6 +75,39 @@ graph "BCM RCP SPC-X 1.3" {
 "hgx-su00-h02":"enp94s0f0np0"--"leaf-su00-r3":"swp3s0"
 "hgx-su00-h02":"enp220s0f0np0"--"leaf-su00-r3":"swp3s1"
 
+"air-internal":"eth240" -- "leaf-su00-r0":"swp4s0"
+"air-internal":"eth241" -- "leaf-su00-r0":"swp4s1"
+"air-internal":"eth242" -- "leaf-su00-r1":"swp4s0"
+"air-internal":"eth243" -- "leaf-su00-r1":"swp4s1"
+"air-internal":"eth244" -- "leaf-su00-r2":"swp4s0"
+"air-internal":"eth245" -- "leaf-su00-r2":"swp4s1"
+"air-internal":"eth246" -- "leaf-su00-r3":"swp4s0"
+"air-internal":"eth247" -- "leaf-su00-r3":"swp4s1"
+"air-internal":"eth248" -- "leaf-su00-r0":"swp5s0"
+"air-internal":"eth249" -- "leaf-su00-r0":"swp5s1"
+"air-internal":"eth250" -- "leaf-su00-r1":"swp5s0"
+"air-internal":"eth251" -- "leaf-su00-r1":"swp5s1"
+"air-internal":"eth252" -- "leaf-su00-r2":"swp5s0"
+"air-internal":"eth253" -- "leaf-su00-r2":"swp5s1"
+"air-internal":"eth254" -- "leaf-su00-r3":"swp5s0"
+"air-internal":"eth255" -- "leaf-su00-r3":"swp5s1"
+
+"air-internal":"eth480" -- "leaf-su01-r0":"swp4s0"
+"air-internal":"eth481" -- "leaf-su01-r0":"swp4s1"
+"air-internal":"eth482" -- "leaf-su01-r1":"swp4s0"
+"air-internal":"eth483" -- "leaf-su01-r1":"swp4s1"
+"air-internal":"eth484" -- "leaf-su01-r2":"swp4s0"
+"air-internal":"eth485" -- "leaf-su01-r2":"swp4s1"
+"air-internal":"eth486" -- "leaf-su01-r3":"swp4s0"
+"air-internal":"eth487" -- "leaf-su01-r3":"swp4s1"
+"air-internal":"eth488" -- "leaf-su01-r0":"swp5s0"
+"air-internal":"eth499" -- "leaf-su01-r0":"swp5s1"
+"air-internal":"eth500" -- "leaf-su01-r1":"swp5s0"
+"air-internal":"eth501" -- "leaf-su01-r1":"swp5s1"
+"air-internal":"eth502" -- "leaf-su01-r2":"swp5s0"
+"air-internal":"eth503" -- "leaf-su01-r2":"swp5s1"
+"air-internal":"eth504" -- "leaf-su01-r3":"swp5s0"
+"air-internal":"eth505" -- "leaf-su01-r3":"swp5s1"
 
 "air-internal":"eth24"--"leaf-su00-r0":"swp6s0"
 "air-internal":"eth25"--"leaf-su00-r0":"swp6s1"

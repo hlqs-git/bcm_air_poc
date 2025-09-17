@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 
 user_data_filePath = 'user-data-test.txt'
 meta_data_filePath = 'meta-data-test2.txt'
-name_simulation = f"BCM11 AIR Simulation with cloud-init"
+name_simulation = f"BCM RCP SPC-X 1.3"
 expires = "false"
 sleep = "false"
 #expires_at = get_time_delta(48)
