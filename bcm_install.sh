@@ -46,14 +46,20 @@ mkdir -p /mnt/dvd
 mount /dev/cdrom /mnt/dvd/
 cm-lite-daemon-repo /mnt/dvd
 
-cm-change-passwd<<EOF
+/cm/local/apps/cmd/sbin/cm-change-passwd <<EOF
+y
+3tango
+3tango
+y
+3tango
+3tango
+y
+3tango
+3tango
+y
 
-y
-y
 3tango
 3tango
-y
-n
-y
-y
+3tango
 EOF
+

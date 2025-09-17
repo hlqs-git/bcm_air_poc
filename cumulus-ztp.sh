@@ -14,23 +14,12 @@ SSH_URL="http://192.168.200.1/authorized_keys"
 mkdir -p /home/cumulus/.ssh
 wget -qO /home/cumulus/.ssh/authorized_keys $SSH_URL
 
-CUMULUS_CURRENT_RELEASE=$(cat /etc/lsb-release  | grep RELEASE | cut -d "=" -f2)
-CUMULUS_CURRENT_RELEASE_minor=$(cat /etc/lsb-release  | grep RELEASE | cut -d "=" -f2 | cut -d "." -f2) 
-# Use old command to change 'cumulus' account password and enable NTP service for older releases from CL 5.10
-if [ "$CUMULUS_CURRENT_RELEASE_minor" -le 10 ]; then
-    passwd -x 99999 cumulus
-    echo 'cumulus:Cumu1usLinux!' | chpasswd
-    # Uncomment to allow NTP to make large steps at service restart
-    echo "tinker panic 0" >> /etc/ntp.conf
-    systemctl enable ntp@mgmt
-fi
-# Use new nvue command to change 'cumulus' account password and enable NTP service for new releases from CL 5.11
-if [ "$CUMULUS_CURRENT_RELEASE_minor" -ge 11 ]; then
-    echo "changing password"
-    nv set system aaa user cumulus password 'Cumu1usLinux!'
-    nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
-    nv config apply -y
-fi
+
+echo "changing password"
+nv set system aaa user cumulus password 'Cumu1usLinux!'
+nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
+nv config apply -y
+
 
  # Uncomment to make user cumulus passwordless sudo
 echo "cumulus ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/10_cumulus
