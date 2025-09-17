@@ -1,59 +1,116 @@
-#!/usr/bin/env  -S  bash -xuo pipefail
+#cloud-config
 
-#mkdir -p /mnt/dvd
-#mount /dev/sr1 /mnt/dvd/
-#apt-get update
+package_update: true
+package_upgrade: true
+package_reboot_if_required: false
 
-systemctl stop unattended-upgrades
-systemctl disable --now unattended-upgrades
-sed -i 's/Unattended-Upgrade "1"/Unattended-Upgrade "0"/g' /etc/apt/apt.conf.d/20auto-upgrades
+runcmd:
+  - systemctl stop unattended-upgrades
+  - systemctl disable --now unattended-upgrades
+  - sed -i 's/Unattended-Upgrade "1"/Unattended-Upgrade "0"/g' /etc/apt/apt.conf.d/20auto-upgrades
 
-#export DEBIAN_FRONTEND=noninteractive
-#apt install -y --no-install-recommends libldap2-dev libsasl2-dev python3-venv python3-pymysql python3-ldap python3-pip ansible python3-dev libxml2-dev libxslt1-dev zlib1g-dev libsasl2-dev build-essential libssl-dev libffi-dev libmysqlclient-dev libjpeg-dev libpq-dev libjpeg8-dev liblcms2-dev libblas-dev libatlas-base-dev
+ 
+packages:
+  - libldap2-dev
+  - libsasl2-dev
+  - python3-venv
+  - python3-pymysql
+  - python3-ldap
+  - python3-pip
+  - ansible 
+  - python3-dev
+  - libxml2-dev
+  - libxslt1-dev
+  - zlib1g-dev
+  - libsasl2-dev
+  - build-essential
+  - libssl-dev
+  - libffi-dev
+  - libmysqlclient-dev
+  - libjpeg-dev
+  - libpq-dev
+  - libjpeg8-dev
+  - liblcms2-dev
+  - libblas-dev
+  - libatlas-base-dev
+  - mariadb-server
 
-#apt install -y mariadb-server-10.6
-#apt install -y mariadb-server
-pip install PyMySQL python-ldap
 
-mysql_secure_installation <<EOF
+users:
+  - default
+  - name: ubuntu
+    gecos: Ubuntu
+    groups: adm, audio, cdrom, dialout, dip, floppy, lxd, netdev, plugdev, sudo, video
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: $6$xkTvfngAA73POwwQ$04SHizc9ksz01adGPCbXlL0kHBiYBjyqb5F/UMW0EiDTf9WKGwFms/Q0MpUxfOo5.qkfsdjqweXWxUPhbXRyP0 # 'nvidia'
+  - name: test
+    passwd: $6$kW4vfBM9kGgq4hr$TFtHW7.3jOECR9UCBuw9NrdSMJETzSVoNQGcVv2y.RqRUzWDEtYhYRkGvIpB6ml1fh/fZEVIgKbSXI9L1B6xF. # 'possible'
+    shell: /bin/bash
+    lock-passwd: false
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+  - name: ansible
+    gecos: Ansible User
+    shell: /bin/bash
+    groups: users,admin,lxd
+    sudo: ALL=(ALL) NOPASSWD:ALL
 
-y
-y
-3tango
-3tango
-y
-n
-y
-y
-EOF
+runcmd:
+  - mkdir -p /mnt/dvd
 
-git clone https://github.com/berkink-nvidia-com/bcm-ansible-installer.git /home/ubuntu/bcm-ansible-installer
-cd /home/ubuntu/bcm-ansible-installer
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements-control-node.txt
-ansible-galaxy collection install -r requirements.yml
-ansible-playbook -i inventory/hosts playbook.yml
+mounts:
+- [ /dev/sr0, /mnt/dvd, auto, "defaults,nofail", "0", "0" ]
 
-systemctl enable tftpd.socket
-systemctl start tftpd.socket
-export MODULES_USE_COMPAT_VERSION=1
-export MODULEPATH=/cm/local/modulefiles:/cm/shared/modulefiles
-source /cm/local/apps/environment-modules/current/init/bash
-module load cmsh
-module load cm-image
-mkdir -p /mnt/dvd
-mount /dev/cdrom /mnt/dvd/
-cm-lite-daemon-repo /mnt/dvd
+write_files:
+  - encoding: b64
+    path: /home/ubuntu/network_config.txt
+    owner: ubuntu:ubuntu
+    permissions: '0644'
+    defer: true
+    content: |
+      bmV0d29yay1pbnRlcmZhY2VzOiB8CiBpZmFjZSBldGgwIGluZXQgc3RhdGljCiBhZGRyZXNzIDE5
+      Mi4xNjguMjAwLjI1NAogbmV0d29yayAxOTIuMTY4LjIwMC4wCiBuZXRtYXNrIDI1NS4yNTUuMjU1
+      LjAKIGJyb2FkY2FzdCAxOTIuMTY4LjIwMC4yNTUKIGdhdGV3YXkgMC4wLjAuMAogaWZhY2UgZXRo
+      MSBpbmV0IGRoY3AK
 
-cm-change-passwd<<EOF
+write_files:
+  - encoding: b64
+    path: /root/bcm_install.sh
+    owner: ubuntu:ubuntu
+    permissions: '0755'
+    defer: true
+    content: |
+      IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCiNta2RpciAtcCAvbW50L2R2
+      ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCiNhcHQtZ2V0IHVwZGF0ZQoKc3lzdGVtY3RsIHN0
+      b3AgdW5hdHRlbmRlZC11cGdyYWRlcwpzeXN0ZW1jdGwgZGlzYWJsZSAtLW5vdyB1bmF0dGVuZGVk
+      LXVwZ3JhZGVzCnNlZCAtaSAncy9VbmF0dGVuZGVkLVVwZ3JhZGUgIjEiL1VuYXR0ZW5kZWQtVXBn
+      cmFkZSAiMCIvZycgL2V0Yy9hcHQvYXB0LmNvbmYuZC8yMGF1dG8tdXBncmFkZXMKCiNleHBvcnQg
+      REVCSUFOX0ZST05URU5EPW5vbmludGVyYWN0aXZlCiNhcHQgaW5zdGFsbCAteSAtLW5vLWluc3Rh
+      bGwtcmVjb21tZW5kcyBsaWJsZGFwMi1kZXYgbGlic2FzbDItZGV2IHB5dGhvbjMtdmVudiBweXRo
+      b24zLXB5bXlzcWwgcHl0aG9uMy1sZGFwIHB5dGhvbjMtcGlwIGFuc2libGUgcHl0aG9uMy1kZXYg
+      bGlieG1sMi1kZXYgbGlieHNsdDEtZGV2IHpsaWIxZy1kZXYgbGlic2FzbDItZGV2IGJ1aWxkLWVz
+      c2VudGlhbCBsaWJzc2wtZGV2IGxpYmZmaS1kZXYgbGlibXlzcWxjbGllbnQtZGV2IGxpYmpwZWct
+      ZGV2IGxpYnBxLWRldiBsaWJqcGVnOC1kZXYgbGlibGNtczItZGV2IGxpYmJsYXMtZGV2IGxpYmF0
+      bGFzLWJhc2UtZGV2CgojYXB0IGluc3RhbGwgLXkgbWFyaWFkYi1zZXJ2ZXItMTAuNgojYXB0IGlu
+      c3RhbGwgLXkgbWFyaWFkYi1zZXJ2ZXIKcGlwIGluc3RhbGwgUHlNeVNRTCBweXRob24tbGRhcAoK
+      bXlzcWxfc2VjdXJlX2luc3RhbGxhdGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkK
+      eQpFT0YKCmdpdCBjbG9uZSBodHRwczovL2JlcmtpbmslNDBudmlkaWEuY29tOmdocF9DS2FlS3Vz
+      WVQ3MmZRczlCUXRFWm9maGxJNG4xZ00xMWpOVHZAZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1j
+      b20vYmNtLWFuc2libGUtaW5zdGFsbGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5z
+      dGFsbGVyCmNkIC9ob21lL3VidW50dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2
+      ZW52IHZlbnYKc291cmNlIHZlbnYvYmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVt
+      ZW50cy1jb250cm9sLW5vZGUudHh0CmFuc2libGUtZ2FsYXh5IGNvbGxlY3Rpb24gaW5zdGFsbCAt
+      ciByZXF1aXJlbWVudHMueW1sCmFuc2libGUtcGxheWJvb2sgLWkgaW52ZW50b3J5L2hvc3RzIHBs
+      YXlib29rLnltbAoKc3lzdGVtY3RsIGVuYWJsZSB0ZnRwZC5zb2NrZXQKc3lzdGVtY3RsIHN0YXJ0
+      IHRmdHBkLnNvY2tldApleHBvcnQgTU9EVUxFU19VU0VfQ09NUEFUX1ZFUlNJT049MQpleHBvcnQg
+      TU9EVUxFUEFUSD0vY20vbG9jYWwvbW9kdWxlZmlsZXM6L2NtL3NoYXJlZC9tb2R1bGVmaWxlcwpz
+      b3VyY2UgL2NtL2xvY2FsL2FwcHMvZW52aXJvbm1lbnQtbW9kdWxlcy9jdXJyZW50L2luaXQvYmFz
+      aAptb2R1bGUgbG9hZCBjbXNoCm1vZHVsZSBsb2FkIGNtLWltYWdlCm1rZGlyIC1wIC9tbnQvZHZk
+      Cm1vdW50IC9kZXYvY2Ryb20gL21udC9kdmQvCmNtLWxpdGUtZGFlbW9uLXJlcG8gL21udC9kdmQK
 
-y
-y
-3tango
-3tango
-y
-n
-y
-y
-EOF
+#autoinstall:
+#  late-commands:
+#    - curtin in-target -- [su, ubuntu, -c, "/usr/bin/bash /home/ubuntu/bcm_install.sh"]
+#    - [ /usr/bin/bash, /root/bcm_install.sh ]

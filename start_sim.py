@@ -8,8 +8,8 @@ from air_sdk import AirApi
 from datetime import datetime, timedelta
 
 
-user_data_filePath = 'user-data-test.txt'
-meta_data_filePath = 'meta-data-test2.txt'
+user_data_filePath = 'user-data.txt'
+meta_data_filePath = 'meta-data.txt'
 name_simulation = f"BCM RCP SPC-X 1.3"
 expires = "false"
 sleep = "false"
