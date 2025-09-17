@@ -63,3 +63,4 @@ y
 3tango
 EOF
 
+/cm/local/apps/cmd/bin/cmsh -f bcm_config.sh -x

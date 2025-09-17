@@ -71,6 +71,11 @@ def main():
 
   bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
 
+  OOB_NODE = get_simulation_node(air, simulation.id, "oob-mgmt-server")
+  drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
+
+ 
+
   #with open(cloud_init_filePath, "r+") as file:
   #    file_contents = file.read()
   ##    dict = yaml.load_all(file_contents)
@@ -111,5 +116,44 @@ if __name__ == '__main__':
 
 
 
+def drop_file_with_file_executor(node, src_filename, target_filename, post_cmd):
+    data = {}
+
+    fd = open(src_filename, "r")
+    if fd.mode == 'r':
+        file_str = fd.read()
+
+    data[target_filename] = file_str
+    data["post_cmd"] = post_cmd
+
+    # debugging
+    print(f'{src_filename} instruction data is:')
+    print(data)
+
+    send_file_executor_instruction(node, data)
+
+# don't call this one
+def send_file_executor_instruction(node, data):
+    try:
+        node.create_instructions(data=json.dumps(data), executor='file')
+        print(f'created instruction for: {node}')
+    except:
+        print(f'Error while creating instruction for: {node}')
+        raise
+
+# pass in air api object, simlation id string, string of the node name
+def get_simulation_node(air, sim_id, nodestr):
+    try: # get simulation node
+        simulation_node = air.simulation_nodes.list(simulation=sim_id, name=nodestr)
+        if len(simulation_node) > 1:
+            print (f'More than one simulation node returned by sim_id and name {nodestr}')
+            sys.exit(1)
+        print(simulation_node)
+        simulation_node = simulation_node[0]
+    except:
+        print(f'Unexpected error while getting the simulation-node for {simulation_node}')
+        raise
+
+    return simulation_node
 
 
