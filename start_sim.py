@@ -112,8 +112,8 @@ def main():
 
   bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
 
-  OOB_NODE = get_simulation_node(air, simulation.id, "oob-mgmt-server")
-  drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
+#  OOB_NODE = get_simulation_node(air, simulation.id, "oob-mgmt-server")
+#  drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
 
  
 
