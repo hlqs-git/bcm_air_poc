@@ -18,6 +18,18 @@ wget -qO /home/cumulus/.ssh/authorized_keys $SSH_URL
 echo "changing password"
 nv set system aaa user cumulus password 'Cumu1usLinux!'
 nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
+
+MAC_ADDR=$(cat /sys/class/net/eth0/address)
+leafsu00r0=44\:38\:39\:22\:aa\:45
+if [ $MAC_ADDR = $leafsu00r0 ]; then
+echo "true"
+else
+echo "false"
+fi
+
+
+
+
 nv config apply -y
 
 

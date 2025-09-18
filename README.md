@@ -119,3 +119,7 @@ mkdir -p /mnt/dvd
 mount /dev/sr1 /mnt/dvd                 # /mnt/dvd is where BCM installation iso image (cdrom) is mounted
 cm-lite-daemon-repo /mnt/dvd
 ```
+
+# Cloud-init branch, execute start_lab script:
+
+python3 start_sim.py --username <AIR_user_name> --api_key <AIR_API_KEY> --air_env INTERNAL --dot_file <DOTFILE_NAME>

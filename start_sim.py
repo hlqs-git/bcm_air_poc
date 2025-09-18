@@ -25,6 +25,47 @@ ZTP_FILE = "cumulus-ztp.sh"
 DIAGRAM_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/bcm-air-poc.svg?token=GHSAT0AAAAAADCAII5PIM6ZB55GIJKZLFGWZ7YX2KQ"
 DOC_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/README_AIR_LAB.md?token=GHSAT0AAAAAADCAII5PRSMBVQOXL3WUZJI4Z7YXZKQ"
 
+def drop_file_with_file_executor(node, src_filename, target_filename, post_cmd):
+    data = {}
+
+    fd = open(src_filename, "r")
+    if fd.mode == 'r':
+        file_str = fd.read()
+
+    data[target_filename] = file_str
+    data["post_cmd"] = post_cmd
+
+    # debugging
+    print(f'{src_filename} instruction data is:')
+    print(data)
+
+    send_file_executor_instruction(node, data)
+
+# don't call this one
+def send_file_executor_instruction(node, data):
+    try:
+        node.create_instructions(data=json.dumps(data), executor='file')
+        print(f'created instruction for: {node}')
+    except:
+        print(f'Error while creating instruction for: {node}')
+        raise
+
+# pass in air api object, simlation id string, string of the node name
+def get_simulation_node(air, sim_id, nodestr):
+    try: # get simulation node
+        simulation_node = air.simulation_nodes.list(simulation=sim_id, name=nodestr)
+        if len(simulation_node) > 1:
+            print (f'More than one simulation node returned by sim_id and name {nodestr}')
+            sys.exit(1)
+        print(simulation_node)
+        simulation_node = simulation_node[0]
+    except:
+        print(f'Unexpected error while getting the simulation-node for {simulation_node}')
+        raise
+
+    return simulation_node
+
+
 
 def main():
 
@@ -114,46 +155,5 @@ if __name__ == '__main__':
     main()
 
 
-
-
-def drop_file_with_file_executor(node, src_filename, target_filename, post_cmd):
-    data = {}
-
-    fd = open(src_filename, "r")
-    if fd.mode == 'r':
-        file_str = fd.read()
-
-    data[target_filename] = file_str
-    data["post_cmd"] = post_cmd
-
-    # debugging
-    print(f'{src_filename} instruction data is:')
-    print(data)
-
-    send_file_executor_instruction(node, data)
-
-# don't call this one
-def send_file_executor_instruction(node, data):
-    try:
-        node.create_instructions(data=json.dumps(data), executor='file')
-        print(f'created instruction for: {node}')
-    except:
-        print(f'Error while creating instruction for: {node}')
-        raise
-
-# pass in air api object, simlation id string, string of the node name
-def get_simulation_node(air, sim_id, nodestr):
-    try: # get simulation node
-        simulation_node = air.simulation_nodes.list(simulation=sim_id, name=nodestr)
-        if len(simulation_node) > 1:
-            print (f'More than one simulation node returned by sim_id and name {nodestr}')
-            sys.exit(1)
-        print(simulation_node)
-        simulation_node = simulation_node[0]
-    except:
-        print(f'Unexpected error while getting the simulation-node for {simulation_node}')
-        raise
-
-    return simulation_node
 
 
