@@ -14,7 +14,7 @@ name_simulation = f"BCM RCP SPC-X 1.3"
 expires = "false"
 sleep = "false"
 #expires_at = get_time_delta(48)
-ZTP_FILE = "cumulus-ztp.sh"
+ZTP_FILE = "ztp_generated.sh"
 #network_config_filePath = 'network-config.txt'
 #dot_file_path = 'test-bcm.dot'
 
@@ -36,8 +36,8 @@ def drop_file_with_file_executor(node, src_filename, target_filename, post_cmd):
     data["post_cmd"] = post_cmd
 
     # debugging
-    print(f'{src_filename} instruction data is:')
-    print(data)
+    #print(f'{src_filename} instruction data is:')
+    #print(data)
 
     send_file_executor_instruction(node, data)
 
@@ -45,7 +45,7 @@ def drop_file_with_file_executor(node, src_filename, target_filename, post_cmd):
 def send_file_executor_instruction(node, data):
     try:
         node.create_instructions(data=json.dumps(data), executor='file')
-        print(f'created instruction for: {node}')
+        #print(f'created instruction for: {node}')
     except:
         print(f'Error while creating instruction for: {node}')
         raise
@@ -57,7 +57,7 @@ def get_simulation_node(air, sim_id, nodestr):
         if len(simulation_node) > 1:
             print (f'More than one simulation node returned by sim_id and name {nodestr}')
             sys.exit(1)
-        print(simulation_node)
+        #print(simulation_node)
         simulation_node = simulation_node[0]
     except:
         print(f'Unexpected error while getting the simulation-node for {simulation_node}')
@@ -112,8 +112,8 @@ def main():
 
   bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
 
-#  OOB_NODE = get_simulation_node(air, simulation.id, "oob-mgmt-server")
-#  drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
+  OOB_NODE = get_simulation_node(air, simulation.id, "oob-mgmt-server")
+  #drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
 
  
 
@@ -150,6 +150,8 @@ def main():
 
   simulation.start()
   print(f'Simulation.id : {simulation.id}')
+  drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
+
 
 if __name__ == '__main__':
     main()

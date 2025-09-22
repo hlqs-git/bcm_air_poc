@@ -65,7 +65,7 @@ mounts:
 
 write_files:
   - encoding: b64
-    path: /home/ubuntu/network_config.txt
+    path: /root/network_config.txt
     owner: ubuntu:ubuntu
     permissions: '0644'
     defer: true
@@ -75,7 +75,6 @@ write_files:
       LjAKIGJyb2FkY2FzdCAxOTIuMTY4LjIwMC4yNTUKIGdhdGV3YXkgMC4wLjAuMAogaWZhY2UgZXRo
       MSBpbmV0IGRoY3AK
 
-write_files:
   - encoding: b64
     path: /root/bcm_install.sh
     owner: ubuntu:ubuntu
@@ -107,146 +106,62 @@ write_files:
       RVBBVEg9L2NtL2xvY2FsL21vZHVsZWZpbGVzOi9jbS9zaGFyZWQvbW9kdWxlZmlsZXMKc291cmNl
       IC9jbS9sb2NhbC9hcHBzL2Vudmlyb25tZW50LW1vZHVsZXMvY3VycmVudC9pbml0L2Jhc2gKbW9k
       dWxlIGxvYWQgY21zaAptb2R1bGUgbG9hZCBjbS1pbWFnZQpta2RpciAtcCAvbW50L2R2ZAptb3Vu
-      dCAvZGV2L2Nkcm9tIC9tbnQvZHZkLwpjbS1saXRlLWRhZW1vbi1yZXBvIC9tbnQvZHZkCgovY20v
-      bG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkIDw8RU9GCgp5CnkKM3RhbmdvCjN0
-      YW5nbwp5Cm4KeQp5CkVPRg==
+      dCAvZGV2L2Nkcm9tIC9tbnQvZHZkLwpjbS1saXRlLWRhZW1vbi1yZXBvIC9tbnQvZHZkCnByaW50
+      ZiAnXG55XG4zdGFuZ29cbjN0YW5nb1xueVxuM3RhbmdvXG4zdGFuZ29cbnlcbjN0YW5nb1xuM3Rh
+      bmdvXG5uJyB8IC9jbS9sb2NhbC9hcHBzL2NtZC9zYmluL2NtLWNoYW5nZS1wYXNzd2QKL2NtL2xv
+      Y2FsL2FwcHMvY21kL2Jpbi9jbXNoIC1mIGJjbV9kZXZpY2UuY29uZiAteCA+IGNvbmZpZy5sb2c=
 
-write_files:
-  - path: /root/bcm_config.sh
-    owner: root:root
+  - encoding: b64
+    path: /root/bcm_device.conf
+    owner: ubuntu:ubuntu
     permissions: '0755'
+    defer: true
     content: |
-      network
-      use internalnet
-      set gateway 192.168.200.1
-      commit
-
-      device add switch leaf-su00-r0 192.168.200.20
-      set mac 44:38:39:22:AA:40
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su00-r1 192.168.200.21
-      set mac 44:38:39:22:AA:41
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su00-r2 192.168.200.22
-      set mac 44:38:39:22:AA:42
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su00-r3 192.168.200.23
-      set mac 44:38:39:22:AA:43
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su01-r0 192.168.200.24
-      set mac 44:38:39:22:AA:44
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su01-r1 192.168.200.25
-      set mac 44:38:39:22:AA:45
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su01-r2 192.168.200.26
-      set mac 44:38:39:22:AA:46
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch leaf-su01-r3 192.168.200.27
-      set mac 44:38:39:22:AA:47
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch spine-s00 192.168.200.28
-      set mac 44:38:39:22:AA:48
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch spine-s01 192.168.200.29
-      set mac 44:38:39:22:AA:49
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch spine-s02 192.168.200.30
-      set mac 44:38:39:22:AA:4A
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add switch spine-s03 192.168.200.31
-      set mac 44:38:39:22:AA:4B
-      set disablesnmp yes
-      set hasclientdaemon yes
-      ztpsettings 
-      set enableapi yes
-      commit
-
-      device add PhysicalNode hgx-su00-h00 192.168.200.14
-      set mac 44:38:39:22:AA:20
-      commit
-
-      device add PhysicalNode hgx-su00-h01 192.168.200.15
-      set mac 44:38:39:22:AA:21
-      commit
-
-      device add PhysicalNode hgx-su00-h02 192.168.200.16
-      set mac 44:38:39:22:AA:22
-      commit
-
-      device add PhysicalNode hgx-su01-h00 192.168.200.17
-      set mac 44:38:39:22:AA:23
-      commit
-
-      device add PhysicalNode hgx-su01-h01 192.168.200.18
-      set mac 44:38:39:22:AA:24
-      commit
-
-      device add PhysicalNode hgx-su01-h02 192.168.200.19
-      set mac 44:38:39:22:AA:25
-      commit
-
-      device add PhysicalNode run-ai-master 192.168.200.3
-      set mac 44:38:39:22:AA:26
-      commit
-
-      device
-      list
+      bmV0d29yawp1c2UgaW50ZXJuYWxuZXQKc2V0IGdhdGV3YXkgMTkyLjE2OC4yMDAuMQpjb21taXQK
+      ZGV2aWNlIGFkZCBzd2l0Y2ggbGVhZi1zdTAwLXIwIDE5Mi4xNjguMjAwLjIwCnNldCBtYWMgNDQ6
+      Mzg6Mzk6MjI6QUE6NDAKc2V0IGRpc2FibGVzbm1wIHllcwpzZXQgaGFzY2xpZW50ZGFlbW9uIHll
+      cwp6dHBzZXR0aW5ncyAKc2V0IGVuYWJsZWFwaSB5ZXMKY29tbWl0CmRldmljZSBhZGQgc3dpdGNo
+      IGxlYWYtc3UwMC1yMSAxOTIuMTY4LjIwMC4yMQpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjQxCnNl
+      dCBkaXNhYmxlc25tcCB5ZXMKc2V0IGhhc2NsaWVudGRhZW1vbiB5ZXMKenRwc2V0dGluZ3MgCnNl
+      dCBlbmFibGVhcGkgeWVzCmNvbW1pdApkZXZpY2UgYWRkIHN3aXRjaCBsZWFmLXN1MDAtcjIgMTky
+      LjE2OC4yMDAuMjIKc2V0IG1hYyA0NDozODozOToyMjpBQTo0MgpzZXQgZGlzYWJsZXNubXAgeWVz
+      CnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpj
+      b21taXQKZGV2aWNlIGFkZCBzd2l0Y2ggbGVhZi1zdTAwLXIzIDE5Mi4xNjguMjAwLjIzCnNldCBt
+      YWMgNDQ6Mzg6Mzk6MjI6QUE6NDMKc2V0IGRpc2FibGVzbm1wIHllcwpzZXQgaGFzY2xpZW50ZGFl
+      bW9uIHllcwp6dHBzZXR0aW5ncyAKc2V0IGVuYWJsZWFwaSB5ZXMKY29tbWl0CmRldmljZSBhZGQg
+      c3dpdGNoIGxlYWYtc3UwMS1yMCAxOTIuMTY4LjIwMC4yNApzZXQgbWFjIDQ0OjM4OjM5OjIyOkFB
+      OjQ0CnNldCBkaXNhYmxlc25tcCB5ZXMKc2V0IGhhc2NsaWVudGRhZW1vbiB5ZXMKenRwc2V0dGlu
+      Z3MgCnNldCBlbmFibGVhcGkgeWVzCmNvbW1pdApkZXZpY2UgYWRkIHN3aXRjaCBsZWFmLXN1MDEt
+      cjEgMTkyLjE2OC4yMDAuMjUKc2V0IG1hYyA0NDozODozOToyMjpBQTo0NQpzZXQgZGlzYWJsZXNu
+      bXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBp
+      IHllcwpjb21taXQKZGV2aWNlIGFkZCBzd2l0Y2ggbGVhZi1zdTAxLXIyIDE5Mi4xNjguMjAwLjI2
+      CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6NDYKc2V0IGRpc2FibGVzbm1wIHllcwpzZXQgaGFzY2xp
+      ZW50ZGFlbW9uIHllcwp6dHBzZXR0aW5ncyAKc2V0IGVuYWJsZWFwaSB5ZXMKY29tbWl0CmRldmlj
+      ZSBhZGQgc3dpdGNoIGxlYWYtc3UwMS1yMyAxOTIuMTY4LjIwMC4yNwpzZXQgbWFjIDQ0OjM4OjM5
+      OjIyOkFBOjQ3CnNldCBkaXNhYmxlc25tcCB5ZXMKc2V0IGhhc2NsaWVudGRhZW1vbiB5ZXMKenRw
+      c2V0dGluZ3MgCnNldCBlbmFibGVhcGkgeWVzCmNvbW1pdApkZXZpY2UgYWRkIHN3aXRjaCBzcGlu
+      ZS1zMDAgMTkyLjE2OC4yMDAuMjgKc2V0IG1hYyA0NDozODozOToyMjpBQTo0OApzZXQgZGlzYWJs
+      ZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxl
+      YXBpIHllcwpjb21taXQKZGV2aWNlIGFkZCBzd2l0Y2ggc3BpbmUtczAxIDE5Mi4xNjguMjAwLjI5
+      CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6NDkKc2V0IGRpc2FibGVzbm1wIHllcwpzZXQgaGFzY2xp
+      ZW50ZGFlbW9uIHllcwp6dHBzZXR0aW5ncyAKc2V0IGVuYWJsZWFwaSB5ZXMKY29tbWl0CmRldmlj
+      ZSBhZGQgc3dpdGNoIHNwaW5lLXMwMiAxOTIuMTY4LjIwMC4zMApzZXQgbWFjIDQ0OjM4OjM5OjIy
+      OkFBOjRBCnNldCBkaXNhYmxlc25tcCB5ZXMKc2V0IGhhc2NsaWVudGRhZW1vbiB5ZXMKenRwc2V0
+      dGluZ3MgCnNldCBlbmFibGVhcGkgeWVzCmNvbW1pdApkZXZpY2UgYWRkIHN3aXRjaCBzcGluZS1z
+      MDMgMTkyLjE2OC4yMDAuMzEKc2V0IG1hYyA0NDozODozOToyMjpBQTo0QgpzZXQgZGlzYWJsZXNu
+      bXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBp
+      IHllcwpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNhbE5vZGUgaGd4LXN1MDAtaDAwIDE5Mi4xNjgu
+      MjAwLjE0CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6MjAKY29tbWl0CmRldmljZSBhZGQgUGh5c2lj
+      YWxOb2RlIGhneC1zdTAwLWgwMSAxOTIuMTY4LjIwMC4xNQpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFB
+      OjIxCmNvbW1pdApkZXZpY2UgYWRkIFBoeXNpY2FsTm9kZSBoZ3gtc3UwMC1oMDIgMTkyLjE2OC4y
+      MDAuMTYKc2V0IG1hYyA0NDozODozOToyMjpBQToyMgpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNh
+      bE5vZGUgaGd4LXN1MDEtaDAwIDE5Mi4xNjguMjAwLjE3CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6
+      MjMKY29tbWl0CmRldmljZSBhZGQgUGh5c2ljYWxOb2RlIGhneC1zdTAxLWgwMSAxOTIuMTY4LjIw
+      MC4xOApzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjI0CmNvbW1pdApkZXZpY2UgYWRkIFBoeXNpY2Fs
+      Tm9kZSBoZ3gtc3UwMS1oMDIgMTkyLjE2OC4yMDAuMTkKc2V0IG1hYyA0NDozODozOToyMjpBQToy
+      NQpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNhbE5vZGUgcnVuLWFpLW1hc3RlciAxOTIuMTY4LjIw
+      MC4zCnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6MjYKY29tbWl0CmRldmljZQpsaXN0
+      
 
 
 #autoinstall:
