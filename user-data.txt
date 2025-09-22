@@ -167,7 +167,7 @@ write_files:
       Tm9kZSBoZ3gtc3UwMS1oMDIgMTkyLjE2OC4yMDAuMTkKc2V0IG1hYyA0NDozODozOToyMjpBQToy
       NQpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNhbE5vZGUgcnVuLWFpLW1hc3RlciAxOTIuMTY4LjIw
       MC4zCnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6MjYKY29tbWl0CmRldmljZQpsaXN0
-    - encoding: b64
+  - encoding: b64
     path: /root/ztp_generated.sh
     owner: ubuntu:ubuntu
     permissions: '0644'
