@@ -46,4 +46,4 @@ mkdir -p /mnt/dvd
 mount /dev/cdrom /mnt/dvd/
 cm-lite-daemon-repo /mnt/dvd
 printf '\ny\n3tango\n3tango\ny\n3tango\n3tango\ny\n3tango\n3tango\nn' | /cm/local/apps/cmd/sbin/cm-change-passwd
-/cm/local/apps/cmd/bin/cmsh -f bcm_device.conf -x > config.log
+/cm/local/apps/cmd/bin/cmsh -f /root/bcm_device.conf -x > /root/config.log

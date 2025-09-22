@@ -109,7 +109,8 @@ write_files:
       dCAvZGV2L2Nkcm9tIC9tbnQvZHZkLwpjbS1saXRlLWRhZW1vbi1yZXBvIC9tbnQvZHZkCnByaW50
       ZiAnXG55XG4zdGFuZ29cbjN0YW5nb1xueVxuM3RhbmdvXG4zdGFuZ29cbnlcbjN0YW5nb1xuM3Rh
       bmdvXG5uJyB8IC9jbS9sb2NhbC9hcHBzL2NtZC9zYmluL2NtLWNoYW5nZS1wYXNzd2QKL2NtL2xv
-      Y2FsL2FwcHMvY21kL2Jpbi9jbXNoIC1mIGJjbV9kZXZpY2UuY29uZiAteCA+IGNvbmZpZy5sb2c=
+      Y2FsL2FwcHMvY21kL2Jpbi9jbXNoIC1mIC9yb290L2JjbV9kZXZpY2UuY29uZiAteCA+IC9yb290
+      L2NvbmZpZy5sb2c=
 
   - encoding: b64
     path: /root/bcm_device.conf
