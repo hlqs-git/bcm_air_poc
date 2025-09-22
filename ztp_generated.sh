@@ -79,7 +79,5 @@ EOT
 cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
 
-#reboot
-exit 0
-#CUMULUS-AUTOPROVISIONING
+# CUMULUS-AUTOPROVISIONING
 
