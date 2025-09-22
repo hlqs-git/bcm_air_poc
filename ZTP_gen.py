@@ -109,18 +109,20 @@ nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
         out_to_script = re.sub('-', '_', out_to_script)
         shell_format_hostname = re.sub('-', '_', hostname)
         list_of_hostnames.append(shell_format_hostname)
-        out_to_script = re.sub(':', '\\:', out_to_script)
+#        out_to_script = re.sub(':', '\\:', out_to_script)
         print(out_to_script)
     
     for item in list_of_hostnames:
         if counter == 0:
             print(f"if [[ \"$MAC_ADDR\" = \"${item}\" ]]; then")
-            print(f"    nv set system hostname \"{hostname}\";")
-            print(f"    echo \"{hostname}\";")
+            hostname = re.sub('_', '-', item)
+            print(f"    nv set system hostname {hostname}")
+            print(f"    echo \"{hostname}\"")
         if counter > 0:
             print(f"elif [[ \"$MAC_ADDR\" = \"${item}\" ]]; then")
-            print(f"    nv set system hostname \"{hostname}\";")
-            print(f"    echo \"{hostname}\";")
+            hostname = re.sub('_', '-', item)
+            print(f"    nv set system hostname {hostname}")
+            print(f"    echo \"{hostname}\"")
         counter += 1
     print("fi")
 
