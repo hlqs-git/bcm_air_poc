@@ -45,8 +45,6 @@ module load cm-image
 mkdir -p /mnt/dvd
 mount /dev/cdrom /mnt/dvd/
 cm-lite-daemon-repo /mnt/dvd
-# Set BCM GUI and image root passwords
-printf '\ny\n3tango\n3tango\ny\n3tango\n3tango\ny\n3tango\n3tango\nn' | /cm/local/apps/cmd/sbin/cm-change-passwd
 
 # Add Cumulus ZTP script into BCM ztp scipt
 sed -i '/# CUMULUS-AUTOPROVISIONING/{
@@ -56,3 +54,6 @@ sed -i '/# CUMULUS-AUTOPROVISIONING/{
 
 # Preconfigure BCM with the hosts
 /cm/local/apps/cmd/bin/cmsh -f /root/bcm_device.conf -x > /root/config.log
+
+# Set BCM GUI and image root passwords
+(sleep 1; echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1; echo n) | /cm/local/apps/cmd/sbin/cm-change-passwd
