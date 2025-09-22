@@ -92,7 +92,7 @@ nv set system aaa user cumulus password 'Cumu1usLinux!'
 nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
 ''')    
     
-    
+
     search_str = "role=\"spine\""
     find_hostname_from_role(arg_dot_file, search_str)
     search_str = "role=\"leaf\""
@@ -147,7 +147,7 @@ EOT
 cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
 
-reboot
+#reboot
 exit 0
 #CUMULUS-AUTOPROVISIONING
 ''')
