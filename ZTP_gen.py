@@ -114,27 +114,29 @@ nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
     
     for item in list_of_hostnames:
         if counter == 0:
-            print(f"if [ $MAC_ADDR = ${item} ]; then")
-            print(f"nv set system hostname \"{item}\"")
+            print(f"if [[ \"$MAC_ADDR\" = \"${item}\" ]]; then")
+            print(f"    nv set system hostname \"{hostname}\";")
+            print(f"    echo \"{hostname}\";")
         if counter > 0:
-            print(f"elif [ $MAC_ADDR = ${item} ]; then")
-            print(f"nv set system hostname \"{item}\"")
+            print(f"elif [[ \"$MAC_ADDR\" = \"${item}\" ]]; then")
+            print(f"    nv set system hostname \"{hostname}\";")
+            print(f"    echo \"{hostname}\";")
         counter += 1
     print("fi")
 
 
     print('''
-nv config diff
+
 nv config apply -y
 
 # Uncomment to make user cumulus passwordless sudo
 echo "cumulus ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/10_cumulus
 
 # Uncomment to enable all debian sources & netq apps3 repo
-sed -i 's/#deb/deb/g' /etc/apt/sources.list
-wget -qO pubkey https://apps3.cumulusnetworks.com/setup/cumulus-apps-deb.pubkey
-apt-key add pubkey
-rm pubkey
+#sed -i 's/#deb/deb/g' /etc/apt/sources.list
+#wget -qO pubkey https://apps3.cumulusnetworks.com/setup/cumulus-apps-deb.pubkey
+#apt-key add pubkey
+#rm pubkey
 
 # Pre-login banner
 cat <<EOT > /etc/issue
