@@ -49,7 +49,7 @@ cm-lite-daemon-repo /mnt/dvd
 # Add Cumulus ZTP script into BCM ztp scipt
 sed -i '/# CUMULUS-AUTOPROVISIONING/{
     s/# CUMULUS-AUTOPROVISIONING//g
-    r ztp_generated.sh
+    r /root/ztp_generated.sh
 }' /cm/local/apps/cmd/etc/htdocs/switch/template/cumulus-ztp.sh
 
 # Preconfigure BCM with the hosts
