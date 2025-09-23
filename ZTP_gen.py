@@ -127,10 +127,8 @@ nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
             print(f"    echo \"{hostname}\"")
         counter += 1
     print("fi")
-
-
+    
     print('''
-
 nv config apply -y
 
 # Uncomment to make user cumulus passwordless sudo
@@ -152,7 +150,7 @@ cat <<EOT > /etc/issue
 EOT
 cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
-          
+
 ### Netq ###
 # Netq CLI config:
 /usr/bin/netq config add cli server api.air.netq.nvidia.com access-key f65289a8dbffbf4174659cdbf13c1115558a21f9930ddddabda95bd02e563a56 secret-key gwqDbhcztgTzVPJhkGXx2lbhDAK75EPW5gHeaGe88Cw= prem CITC vrf mgmt port 443
@@ -161,7 +159,6 @@ chmod 755 /etc/issue /etc/issue.net
 /usr/bin/netq config add agent server 192.168.200.250 port 31980 vrf mgmt
 /usr/bin/netq config restart agent
 /usr/bin/netq config restart cli
-          
 
 # CUMULUS-AUTOPROVISIONING
 ''')

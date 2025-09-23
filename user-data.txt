@@ -64,49 +64,46 @@ mounts:
 - [ /dev/sr0, /mnt/dvd, auto, "defaults,nofail", "0", "0" ]
 
 write_files:
+  - path: /root/TEST
+    owner: ubuntu:ubuntu
+    permissions: '0644'
+    defer: true
+    content: |
+      TEST
   - encoding: b64
     path: /root/bcm_install.sh
     owner: ubuntu:ubuntu
     permissions: '0755'
     defer: true
     content: |
-      IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCiNta2RpciAtcCAvbW50L2R2
-      ZAojbW91bnQgL2Rldi9zcjEgL21udC9kdmQvCiNhcHQtZ2V0IHVwZGF0ZQoKc3lzdGVtY3RsIHN0
-      b3AgdW5hdHRlbmRlZC11cGdyYWRlcwpzeXN0ZW1jdGwgZGlzYWJsZSAtLW5vdyB1bmF0dGVuZGVk
-      LXVwZ3JhZGVzCnNlZCAtaSAncy9VbmF0dGVuZGVkLVVwZ3JhZGUgIjEiL1VuYXR0ZW5kZWQtVXBn
-      cmFkZSAiMCIvZycgL2V0Yy9hcHQvYXB0LmNvbmYuZC8yMGF1dG8tdXBncmFkZXMKCiNleHBvcnQg
-      REVCSUFOX0ZST05URU5EPW5vbmludGVyYWN0aXZlCiNhcHQgaW5zdGFsbCAteSAtLW5vLWluc3Rh
-      bGwtcmVjb21tZW5kcyBsaWJsZGFwMi1kZXYgbGlic2FzbDItZGV2IHB5dGhvbjMtdmVudiBweXRo
-      b24zLXB5bXlzcWwgcHl0aG9uMy1sZGFwIHB5dGhvbjMtcGlwIGFuc2libGUgcHl0aG9uMy1kZXYg
-      bGlieG1sMi1kZXYgbGlieHNsdDEtZGV2IHpsaWIxZy1kZXYgbGlic2FzbDItZGV2IGJ1aWxkLWVz
-      c2VudGlhbCBsaWJzc2wtZGV2IGxpYmZmaS1kZXYgbGlibXlzcWxjbGllbnQtZGV2IGxpYmpwZWct
-      ZGV2IGxpYnBxLWRldiBsaWJqcGVnOC1kZXYgbGlibGNtczItZGV2IGxpYmJsYXMtZGV2IGxpYmF0
-      bGFzLWJhc2UtZGV2CgojYXB0IGluc3RhbGwgLXkgbWFyaWFkYi1zZXJ2ZXItMTAuNgojYXB0IGlu
-      c3RhbGwgLXkgbWFyaWFkYi1zZXJ2ZXIKcGlwIGluc3RhbGwgUHlNeVNRTCBweXRob24tbGRhcAoK
-      bXlzcWxfc2VjdXJlX2luc3RhbGxhdGlvbiA8PEVPRgoKeQp5CjN0YW5nbwozdGFuZ28KeQpuCnkK
-      eQpFT0YKCmdpdCBjbG9uZSBodHRwczovL2dpdGh1Yi5jb20vYmVya2luay1udmlkaWEtY29tL2Jj
-      bS1hbnNpYmxlLWluc3RhbGxlci5naXQgL2hvbWUvdWJ1bnR1L2JjbS1hbnNpYmxlLWluc3RhbGxl
-      cgpjZCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFsbGVyCnB5dGhvbjMgLW0gdmVudiB2
-      ZW52CnNvdXJjZSB2ZW52L2Jpbi9hY3RpdmF0ZQpwaXAgaW5zdGFsbCAtciByZXF1aXJlbWVudHMt
-      Y29udHJvbC1ub2RlLnR4dAphbnNpYmxlLWdhbGF4eSBjb2xsZWN0aW9uIGluc3RhbGwgLXIgcmVx
-      dWlyZW1lbnRzLnltbAphbnNpYmxlLXBsYXlib29rIC1pIGludmVudG9yeS9ob3N0cyBwbGF5Ym9v
-      ay55bWwKCnN5c3RlbWN0bCBlbmFibGUgdGZ0cGQuc29ja2V0CnN5c3RlbWN0bCBzdGFydCB0ZnRw
-      ZC5zb2NrZXQKZXhwb3J0IE1PRFVMRVNfVVNFX0NPTVBBVF9WRVJTSU9OPTEKZXhwb3J0IE1PRFVM
-      RVBBVEg9L2NtL2xvY2FsL21vZHVsZWZpbGVzOi9jbS9zaGFyZWQvbW9kdWxlZmlsZXMKc291cmNl
-      IC9jbS9sb2NhbC9hcHBzL2Vudmlyb25tZW50LW1vZHVsZXMvY3VycmVudC9pbml0L2Jhc2gKbW9k
-      dWxlIGxvYWQgY21zaAptb2R1bGUgbG9hZCBjbS1pbWFnZQpta2RpciAtcCAvbW50L2R2ZAptb3Vu
-      dCAvZGV2L2Nkcm9tIC9tbnQvZHZkLwpjbS1saXRlLWRhZW1vbi1yZXBvIC9tbnQvZHZkCgojIEFk
-      ZCBDdW11bHVzIFpUUCBzY3JpcHQgaW50byBCQ00genRwIHNjaXB0CnNlZCAtaSAnLyMgQ1VNVUxV
-      Uy1BVVRPUFJPVklTSU9OSU5HL3sKICAgIHMvIyBDVU1VTFVTLUFVVE9QUk9WSVNJT05JTkcvL2cK
-      ICAgIHIgL3Jvb3QvenRwX2dlbmVyYXRlZC5zaAp9JyAvY20vbG9jYWwvYXBwcy9jbWQvZXRjL2h0
-      ZG9jcy9zd2l0Y2gvdGVtcGxhdGUvY3VtdWx1cy16dHAuc2gKCiMgUHJlY29uZmlndXJlIEJDTSB3
-      aXRoIHRoZSBob3N0cwovY20vbG9jYWwvYXBwcy9jbWQvYmluL2Ntc2ggLWYgL3Jvb3QvYmNtX2Rl
-      dmljZS5jb25mIC14ID4gL3Jvb3QvY29uZmlnLmxvZwoKIyBTZXQgQkNNIEdVSSBhbmQgaW1hZ2Ug
-      cm9vdCBwYXNzd29yZHMKKHNsZWVwIDE7IGVjaG8geTsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNs
-      ZWVwIDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyAgZWNobyB5OyBzbGVlcCAxOyBlY2hvIDN0YW5n
-      bzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7ICBlY2hvIHk7IHNsZWVwIDE7IGVjaG8g
-      M3RhbmdvOyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgZWNobyBuKSB8IC9jbS9sb2Nh
-      bC9hcHBzL2NtZC9zYmluL2NtLWNoYW5nZS1wYXNzd2Q
+      IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCnN5c3RlbWN0bCBzdG9wIHVu
+      YXR0ZW5kZWQtdXBncmFkZXMKc3lzdGVtY3RsIGRpc2FibGUgLS1ub3cgdW5hdHRlbmRlZC11cGdy
+      YWRlcwpzZWQgLWkgJ3MvVW5hdHRlbmRlZC1VcGdyYWRlICIxIi9VbmF0dGVuZGVkLVVwZ3JhZGUg
+      IjAiL2cnIC9ldGMvYXB0L2FwdC5jb25mLmQvMjBhdXRvLXVwZ3JhZGVzCgpwaXAgaW5zdGFsbCBQ
+      eU15U1FMIHB5dGhvbi1sZGFwCm15c3FsX3NlY3VyZV9pbnN0YWxsYXRpb24gPDxFT0YKCnkKeQoz
+      dGFuZ28KM3RhbmdvCnkKbgp5CnkKRU9GCgpnaXQgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL2Jl
+      cmtpbmstbnZpZGlhLWNvbS9iY20tYW5zaWJsZS1pbnN0YWxsZXIuZ2l0IC9ob21lL3VidW50dS9i
+      Y20tYW5zaWJsZS1pbnN0YWxsZXIKY2QgL2hvbWUvdWJ1bnR1L2JjbS1hbnNpYmxlLWluc3RhbGxl
+      cgpweXRob24zIC1tIHZlbnYgdmVudgpzb3VyY2UgdmVudi9iaW4vYWN0aXZhdGUKcGlwIGluc3Rh
+      bGwgLXIgcmVxdWlyZW1lbnRzLWNvbnRyb2wtbm9kZS50eHQKYW5zaWJsZS1nYWxheHkgY29sbGVj
+      dGlvbiBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy55bWwKYW5zaWJsZS1wbGF5Ym9vayAtaSBpbnZl
+      bnRvcnkvaG9zdHMgcGxheWJvb2sueW1sCgpzeXN0ZW1jdGwgZW5hYmxlIHRmdHBkLnNvY2tldApz
+      eXN0ZW1jdGwgc3RhcnQgdGZ0cGQuc29ja2V0CmV4cG9ydCBNT0RVTEVTX1VTRV9DT01QQVRfVkVS
+      U0lPTj0xCmV4cG9ydCBNT0RVTEVQQVRIPS9jbS9sb2NhbC9tb2R1bGVmaWxlczovY20vc2hhcmVk
+      L21vZHVsZWZpbGVzCnNvdXJjZSAvY20vbG9jYWwvYXBwcy9lbnZpcm9ubWVudC1tb2R1bGVzL2N1
+      cnJlbnQvaW5pdC9iYXNoCm1vZHVsZSBsb2FkIGNtc2gKbW9kdWxlIGxvYWQgY20taW1hZ2UKbWtk
+      aXIgLXAgL21udC9kdmQKbW91bnQgL2Rldi9jZHJvbSAvbW50L2R2ZC8KY20tbGl0ZS1kYWVtb24t
+      cmVwbyAvbW50L2R2ZAoKIyBBZGQgQ3VtdWx1cyBaVFAgc2NyaXB0IGludG8gQkNNIHp0cCBzY2lw
+      dApzZWQgLWkgJy8jIENVTVVMVVMtQVVUT1BST1ZJU0lPTklORy97CiAgICBzLyMgQ1VNVUxVUy1B
+      VVRPUFJPVklTSU9OSU5HLy9nCiAgICByIC9yb290L3p0cF9nZW5lcmF0ZWQuc2gKfScgL2NtL2xv
+      Y2FsL2FwcHMvY21kL2V0Yy9odGRvY3Mvc3dpdGNoL3RlbXBsYXRlL2N1bXVsdXMtenRwLnNoCgoj
+      IFByZWNvbmZpZ3VyZSBCQ00gd2l0aCB0aGUgaG9zdHMKL2NtL2xvY2FsL2FwcHMvY21kL2Jpbi9j
+      bXNoIC1mIC9yb290L2JjbV9kZXZpY2UuY29uZiAteCA+IC9yb290L2NvbmZpZy5sb2cKCiMgU2V0
+      IEJDTSBHVUkgYW5kIGltYWdlIHJvb3QgcGFzc3dvcmRzCihzbGVlcCAxOyBlY2hvIHk7IHNsZWVw
+      IDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgIGVjaG8geTsg
+      c2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyAgZWNo
+      byB5OyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7
+      IGVjaG8gbikgfCAvY20vbG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkCg=
 
   - encoding: b64
     path: /root/bcm_device.conf
@@ -161,7 +158,7 @@ write_files:
       MC4xOQpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjI1CmNvbW1pdApkZXZpY2UgYWRkIFBoeXNpY2Fs
       Tm9kZSBydW4tYWktbWFzdGVyIDE5Mi4xNjguMjAwLjMKc2V0IG1hYyA0NDozODozOToyMjpBQToy
       Ngpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNhbE5vZGUgbmV0cS10cyAxOTIuMTY4LjIwMC4yNTAK
-      c2V0IG1hYyA0NDozODozOToyMjpBQToxMQpjb21taXQKZGV2aWNlCmxpc3Q=
+      c2V0IG1hYyA0NDozODozOToyMjpBQToxMQpjb21taXQ=
     
   - encoding: b64
     path: /root/ztp_generated.sh
