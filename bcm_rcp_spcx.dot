@@ -28,7 +28,7 @@ graph "BCM RCP SPC-X 1.3" {
 "bcm-headnode0":"eth1" -- "air-internal":"outbound"
 "oob-mgmt-server":"eth1" -- "oob-mgmt-switch":"swp1"
 "bcm-headnode0":"eth0" -- "oob-mgmt-switch":"swp2" [left_mac="44:38:39:22:aa:10"]
-"netq-ts":"eth0" -- "oob-mgmt-switch":"swp3"
+"netq-ts":"eth0" -- "oob-mgmt-switch":"swp3" [left_mac="44:38:39:22:aa:11"]
 "hgx-su00-h00":"eth0" -- "oob-mgmt-switch":"swp4" [left_mac="44:38:39:22:aa:20"]
 "hgx-su00-h01":"eth0" -- "oob-mgmt-switch":"swp5" [left_mac="44:38:39:22:aa:21"]
 "hgx-su00-h02":"eth0" -- "oob-mgmt-switch":"swp6" [left_mac="44:38:39:22:aa:22"]
