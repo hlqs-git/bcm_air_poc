@@ -87,8 +87,8 @@ SSH_URL="http://192.168.200.1/authorized_keys"
 mkdir -p /home/cumulus/.ssh
 wget -qO /home/cumulus/.ssh/authorized_keys $SSH_URL
 
-echo "override DNS from BCM"
-nv set service dns mgmt server 192.168.200.1  
+#echo "override DNS from BCM"
+#nv set service dns mgmt server 192.168.200.1  
 echo "changing password"
 nv set system aaa user cumulus password 'Cumu1usLinux!'
 nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
@@ -127,7 +127,7 @@ nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
             print(f"    echo \"{hostname}\"")
         counter += 1
     print("fi")
-    
+
     print('''
 nv config apply -y
 

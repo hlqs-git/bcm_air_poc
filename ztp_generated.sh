@@ -12,8 +12,8 @@ SSH_URL="http://192.168.200.1/authorized_keys"
 mkdir -p /home/cumulus/.ssh
 wget -qO /home/cumulus/.ssh/authorized_keys $SSH_URL
 
-echo "override DNS from BCM"
-nv set service dns mgmt server 192.168.200.1  
+#echo "override DNS from BCM"
+#nv set service dns mgmt server 192.168.200.1  
 echo "changing password"
 nv set system aaa user cumulus password 'Cumu1usLinux!'
 nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
@@ -69,7 +69,6 @@ elif [[ "$MAC_ADDR" = "$leaf_su01_r3" ]]; then
     echo "leaf-su01-r3"
 fi
 
-
 nv config apply -y
 
 # Uncomment to make user cumulus passwordless sudo
@@ -92,7 +91,7 @@ cat <<EOT > /etc/issue
 EOT
 cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
-          
+
 ### Netq ###
 # Netq CLI config:
 /usr/bin/netq config add cli server api.air.netq.nvidia.com access-key f65289a8dbffbf4174659cdbf13c1115558a21f9930ddddabda95bd02e563a56 secret-key gwqDbhcztgTzVPJhkGXx2lbhDAK75EPW5gHeaGe88Cw= prem CITC vrf mgmt port 443
@@ -101,7 +100,6 @@ chmod 755 /etc/issue /etc/issue.net
 /usr/bin/netq config add agent server 192.168.200.250 port 31980 vrf mgmt
 /usr/bin/netq config restart agent
 /usr/bin/netq config restart cli
-          
 
 # CUMULUS-AUTOPROVISIONING
 
