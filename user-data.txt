@@ -45,12 +45,6 @@ users:
     shell: /bin/bash
     lock_passwd: false
     passwd: $6$xkTvfngAA73POwwQ$04SHizc9ksz01adGPCbXlL0kHBiYBjyqb5F/UMW0EiDTf9WKGwFms/Q0MpUxfOo5.qkfsdjqweXWxUPhbXRyP0 # 'nvidia'
-  - name: test
-    passwd: $6$kW4vfBM9kGgq4hr$TFtHW7.3jOECR9UCBuw9NrdSMJETzSVoNQGcVv2y.RqRUzWDEtYhYRkGvIpB6ml1fh/fZEVIgKbSXI9L1B6xF. # 'possible'
-    shell: /bin/bash
-    lock-passwd: false
-    sudo: ALL=(ALL) NOPASSWD:ALL
-    groups: users, admin
   - name: ansible
     gecos: Ansible User
     shell: /bin/bash
@@ -67,49 +61,12 @@ write_files:
   - path: /root/TEST
     owner: ubuntu:ubuntu
     permissions: '0644'
-    defer: true
     content: |
       TEST
-  - encoding: b64
-    path: /root/bcm_install.sh
-    owner: ubuntu:ubuntu
-    permissions: '0755'
-    defer: true
-    content: |
-      IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCnN5c3RlbWN0bCBzdG9wIHVu
-      YXR0ZW5kZWQtdXBncmFkZXMKc3lzdGVtY3RsIGRpc2FibGUgLS1ub3cgdW5hdHRlbmRlZC11cGdy
-      YWRlcwpzZWQgLWkgJ3MvVW5hdHRlbmRlZC1VcGdyYWRlICIxIi9VbmF0dGVuZGVkLVVwZ3JhZGUg
-      IjAiL2cnIC9ldGMvYXB0L2FwdC5jb25mLmQvMjBhdXRvLXVwZ3JhZGVzCgpwaXAgaW5zdGFsbCBQ
-      eU15U1FMIHB5dGhvbi1sZGFwCm15c3FsX3NlY3VyZV9pbnN0YWxsYXRpb24gPDxFT0YKCnkKeQoz
-      dGFuZ28KM3RhbmdvCnkKbgp5CnkKRU9GCgpnaXQgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL2Jl
-      cmtpbmstbnZpZGlhLWNvbS9iY20tYW5zaWJsZS1pbnN0YWxsZXIuZ2l0IC9ob21lL3VidW50dS9i
-      Y20tYW5zaWJsZS1pbnN0YWxsZXIKY2QgL2hvbWUvdWJ1bnR1L2JjbS1hbnNpYmxlLWluc3RhbGxl
-      cgpweXRob24zIC1tIHZlbnYgdmVudgpzb3VyY2UgdmVudi9iaW4vYWN0aXZhdGUKcGlwIGluc3Rh
-      bGwgLXIgcmVxdWlyZW1lbnRzLWNvbnRyb2wtbm9kZS50eHQKYW5zaWJsZS1nYWxheHkgY29sbGVj
-      dGlvbiBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy55bWwKYW5zaWJsZS1wbGF5Ym9vayAtaSBpbnZl
-      bnRvcnkvaG9zdHMgcGxheWJvb2sueW1sCgpzeXN0ZW1jdGwgZW5hYmxlIHRmdHBkLnNvY2tldApz
-      eXN0ZW1jdGwgc3RhcnQgdGZ0cGQuc29ja2V0CmV4cG9ydCBNT0RVTEVTX1VTRV9DT01QQVRfVkVS
-      U0lPTj0xCmV4cG9ydCBNT0RVTEVQQVRIPS9jbS9sb2NhbC9tb2R1bGVmaWxlczovY20vc2hhcmVk
-      L21vZHVsZWZpbGVzCnNvdXJjZSAvY20vbG9jYWwvYXBwcy9lbnZpcm9ubWVudC1tb2R1bGVzL2N1
-      cnJlbnQvaW5pdC9iYXNoCm1vZHVsZSBsb2FkIGNtc2gKbW9kdWxlIGxvYWQgY20taW1hZ2UKbWtk
-      aXIgLXAgL21udC9kdmQKbW91bnQgL2Rldi9jZHJvbSAvbW50L2R2ZC8KY20tbGl0ZS1kYWVtb24t
-      cmVwbyAvbW50L2R2ZAoKIyBBZGQgQ3VtdWx1cyBaVFAgc2NyaXB0IGludG8gQkNNIHp0cCBzY2lw
-      dApzZWQgLWkgJy8jIENVTVVMVVMtQVVUT1BST1ZJU0lPTklORy97CiAgICBzLyMgQ1VNVUxVUy1B
-      VVRPUFJPVklTSU9OSU5HLy9nCiAgICByIC9yb290L3p0cF9nZW5lcmF0ZWQuc2gKfScgL2NtL2xv
-      Y2FsL2FwcHMvY21kL2V0Yy9odGRvY3Mvc3dpdGNoL3RlbXBsYXRlL2N1bXVsdXMtenRwLnNoCgoj
-      IFByZWNvbmZpZ3VyZSBCQ00gd2l0aCB0aGUgaG9zdHMKL2NtL2xvY2FsL2FwcHMvY21kL2Jpbi9j
-      bXNoIC1mIC9yb290L2JjbV9kZXZpY2UuY29uZiAteCA+IC9yb290L2NvbmZpZy5sb2cKCiMgU2V0
-      IEJDTSBHVUkgYW5kIGltYWdlIHJvb3QgcGFzc3dvcmRzCihzbGVlcCAxOyBlY2hvIHk7IHNsZWVw
-      IDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgIGVjaG8geTsg
-      c2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyAgZWNo
-      byB5OyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7
-      IGVjaG8gbikgfCAvY20vbG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkCg=
-
   - encoding: b64
     path: /root/bcm_device.conf
     owner: ubuntu:ubuntu
     permissions: '0644'
-    defer: true
     content: |
       bmV0d29yawp1c2UgaW50ZXJuYWxuZXQKc2V0IGdhdGV3YXkgMTkyLjE2OC4yMDAuMQpzZXQgZG9t
       YWlubmFtZSBzaW11bGF0aW9uCmNvbW1pdApwYXJ0aXRpb24KdXNlIGJhc2UKc2V0IG5hbWVzZXJ2
@@ -146,25 +103,24 @@ write_files:
       ZXQgaGFzY2xpZW50ZGFlbW9uIHllcwp6dHBzZXR0aW5ncyAKc2V0IGVuYWJsZWFwaSB5ZXMKY29t
       bWl0CmRldmljZSBhZGQgc3dpdGNoIHNwaW5lLXMwMyAxOTIuMTY4LjIwMC4zMQpzZXQgbWFjIDQ0
       OjM4OjM5OjIyOkFBOjRCCnNldCBkaXNhYmxlc25tcCB5ZXMKc2V0IGhhc2NsaWVudGRhZW1vbiB5
-      ZXMKenRwc2V0dGluZ3MgCnNldCBlbmFibGVhcGkgeWVzCmNvbW1pdApkZXZpY2UgYWRkIFBoeXNp
-      Y2FsTm9kZSBoZ3gtc3UwMC1oMDAgMTkyLjE2OC4yMDAuMTQKc2V0IG1hYyA0NDozODozOToyMjpB
-      QToyMApjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNhbE5vZGUgaGd4LXN1MDAtaDAxIDE5Mi4xNjgu
-      MjAwLjE1CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6MjEKY29tbWl0CmRldmljZSBhZGQgUGh5c2lj
-      YWxOb2RlIGhneC1zdTAwLWgwMiAxOTIuMTY4LjIwMC4xNgpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFB
-      OjIyCmNvbW1pdApkZXZpY2UgYWRkIFBoeXNpY2FsTm9kZSBoZ3gtc3UwMS1oMDAgMTkyLjE2OC4y
-      MDAuMTcKc2V0IG1hYyA0NDozODozOToyMjpBQToyMwpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNh
-      bE5vZGUgaGd4LXN1MDEtaDAxIDE5Mi4xNjguMjAwLjE4CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6
-      MjQKY29tbWl0CmRldmljZSBhZGQgUGh5c2ljYWxOb2RlIGhneC1zdTAxLWgwMiAxOTIuMTY4LjIw
-      MC4xOQpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjI1CmNvbW1pdApkZXZpY2UgYWRkIFBoeXNpY2Fs
-      Tm9kZSBydW4tYWktbWFzdGVyIDE5Mi4xNjguMjAwLjMKc2V0IG1hYyA0NDozODozOToyMjpBQToy
-      Ngpjb21taXQKZGV2aWNlIGFkZCBQaHlzaWNhbE5vZGUgbmV0cS10cyAxOTIuMTY4LjIwMC4yNTAK
-      c2V0IG1hYyA0NDozODozOToyMjpBQToxMQpjb21taXQ=
-    
+      ZXMKenRwc2V0dGluZ3MgCnNldCBlbmFibGVhcGkgeWVzCmNvbW1pdAogZGV2aWNlIGFkZCBnZW5l
+      cmljZGV2aWNlIGhneC1zdTAwLWgwMCAxOTIuMTY4LjIwMC4xNApzZXQgbWFjIDQ0OjM4OjM5OjIy
+      OkFBOjIwCmNvbW1pdAogZGV2aWNlIGFkZCBnZW5lcmljZGV2aWNlIGhneC1zdTAwLWgwMSAxOTIu
+      MTY4LjIwMC4xNQpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjIxCmNvbW1pdAogZGV2aWNlIGFkZCBn
+      ZW5lcmljZGV2aWNlIGhneC1zdTAwLWgwMiAxOTIuMTY4LjIwMC4xNgpzZXQgbWFjIDQ0OjM4OjM5
+      OjIyOkFBOjIyCmNvbW1pdAogZGV2aWNlIGFkZCBnZW5lcmljZGV2aWNlIGhneC1zdTAxLWgwMCAx
+      OTIuMTY4LjIwMC4xNwpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjIzCmNvbW1pdAogZGV2aWNlIGFk
+      ZCBnZW5lcmljZGV2aWNlIGhneC1zdTAxLWgwMSAxOTIuMTY4LjIwMC4xOApzZXQgbWFjIDQ0OjM4
+      OjM5OjIyOkFBOjI0CmNvbW1pdAogZGV2aWNlIGFkZCBnZW5lcmljZGV2aWNlIGhneC1zdTAxLWgw
+      MiAxOTIuMTY4LjIwMC4xOQpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjI1CmNvbW1pdAogZGV2aWNl
+      IGFkZCBnZW5lcmljZGV2aWNlIHJ1bi1haS1tYXN0ZXIgMTkyLjE2OC4yMDAuMwpzZXQgbWFjIDQ0
+      OjM4OjM5OjIyOkFBOjI2CmNvbW1pdAogZGV2aWNlIGFkZCBnZW5lcmljZGV2aWNlIG5ldHEtdHMg
+      MTkyLjE2OC4yMDAuMjUwCnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6MTEKY29tbWl0Cg==
+
   - encoding: b64
     path: /root/ztp_generated.sh
     owner: ubuntu:ubuntu
     permissions: '0644'
-    defer: true
     content: |
       CiMhL2Jpbi9iYXNoCiMKIyBaVFAgU2NyaXB0CmZ1bmN0aW9uIGVycm9yKCkgewogZWNobyAtZSAi
       ZVswOzMzbUVSUk9SOiBUaGUgWmVybyBUb3VjaCBQcm92aXNpb25pbmcgc2NyaXB0IGZhaWxlZCB3
@@ -228,8 +184,36 @@ write_files:
       MCB2cmYgbWdtdAovdXNyL2Jpbi9uZXRxIGNvbmZpZyByZXN0YXJ0IGFnZW50Ci91c3IvYmluL25l
       dHEgY29uZmlnIHJlc3RhcnQgY2xpCiAgICAgICAgICAKCiMgQ1VNVUxVUy1BVVRPUFJPVklTSU9O
       SU5HCgo=
-      
-#autoinstall:
-#  late-commands:
-#    - curtin in-target -- [su, ubuntu, -c, "/usr/bin/bash /home/ubuntu/bcm_install.sh"]
-#    - [ /usr/bin/bash, /root/bcm_install.sh ]
+  - encoding: b64
+    path: /root/bcm_install.sh
+    owner: ubuntu:ubuntu
+    permissions: '0755'
+    content: |
+      IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCnN5c3RlbWN0bCBzdG9wIHVu
+      YXR0ZW5kZWQtdXBncmFkZXMKc3lzdGVtY3RsIGRpc2FibGUgLS1ub3cgdW5hdHRlbmRlZC11cGdy
+      YWRlcwpzZWQgLWkgJ3MvVW5hdHRlbmRlZC1VcGdyYWRlICIxIi9VbmF0dGVuZGVkLVVwZ3JhZGUg
+      IjAiL2cnIC9ldGMvYXB0L2FwdC5jb25mLmQvMjBhdXRvLXVwZ3JhZGVzCgpwaXAgaW5zdGFsbCBQ
+      eU15U1FMIHB5dGhvbi1sZGFwCm15c3FsX3NlY3VyZV9pbnN0YWxsYXRpb24gPDxFT0YKCnkKeQoz
+      dGFuZ28KM3RhbmdvCnkKbgp5CnkKRU9GCgpnaXQgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL2Jl
+      cmtpbmstbnZpZGlhLWNvbS9iY20tYW5zaWJsZS1pbnN0YWxsZXIuZ2l0IC9ob21lL3VidW50dS9i
+      Y20tYW5zaWJsZS1pbnN0YWxsZXIKY2QgL2hvbWUvdWJ1bnR1L2JjbS1hbnNpYmxlLWluc3RhbGxl
+      cgpweXRob24zIC1tIHZlbnYgdmVudgpzb3VyY2UgdmVudi9iaW4vYWN0aXZhdGUKcGlwIGluc3Rh
+      bGwgLXIgcmVxdWlyZW1lbnRzLWNvbnRyb2wtbm9kZS50eHQKYW5zaWJsZS1nYWxheHkgY29sbGVj
+      dGlvbiBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy55bWwKYW5zaWJsZS1wbGF5Ym9vayAtaSBpbnZl
+      bnRvcnkvaG9zdHMgcGxheWJvb2sueW1sCgpzeXN0ZW1jdGwgZW5hYmxlIHRmdHBkLnNvY2tldApz
+      eXN0ZW1jdGwgc3RhcnQgdGZ0cGQuc29ja2V0CmV4cG9ydCBNT0RVTEVTX1VTRV9DT01QQVRfVkVS
+      U0lPTj0xCmV4cG9ydCBNT0RVTEVQQVRIPS9jbS9sb2NhbC9tb2R1bGVmaWxlczovY20vc2hhcmVk
+      L21vZHVsZWZpbGVzCnNvdXJjZSAvY20vbG9jYWwvYXBwcy9lbnZpcm9ubWVudC1tb2R1bGVzL2N1
+      cnJlbnQvaW5pdC9iYXNoCm1vZHVsZSBsb2FkIGNtc2gKbW9kdWxlIGxvYWQgY20taW1hZ2UKbWtk
+      aXIgLXAgL21udC9kdmQKbW91bnQgL2Rldi9jZHJvbSAvbW50L2R2ZC8KY20tbGl0ZS1kYWVtb24t
+      cmVwbyAvbW50L2R2ZAoKIyBBZGQgQ3VtdWx1cyBaVFAgc2NyaXB0IGludG8gQkNNIHp0cCBzY2lw
+      dApzZWQgLWkgJy8jIENVTVVMVVMtQVVUT1BST1ZJU0lPTklORy97CiAgICBzLyMgQ1VNVUxVUy1B
+      VVRPUFJPVklTSU9OSU5HLy9nCiAgICByIC9yb290L3p0cF9nZW5lcmF0ZWQuc2gKfScgL2NtL2xv
+      Y2FsL2FwcHMvY21kL2V0Yy9odGRvY3Mvc3dpdGNoL3RlbXBsYXRlL2N1bXVsdXMtenRwLnNoCgoj
+      IFByZWNvbmZpZ3VyZSBCQ00gd2l0aCB0aGUgaG9zdHMKL2NtL2xvY2FsL2FwcHMvY21kL2Jpbi9j
+      bXNoIC1mIC9yb290L2JjbV9kZXZpY2UuY29uZiAteCA+IC9yb290L2NvbmZpZy5sb2cKCiMgU2V0
+      IEJDTSBHVUkgYW5kIGltYWdlIHJvb3QgcGFzc3dvcmRzCihzbGVlcCAxOyBlY2hvIHk7IHNsZWVw
+      IDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgIGVjaG8geTsg
+      c2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyAgZWNo
+      byB5OyBzbGVlcCAxOyBlY2hvIDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7
+      IGVjaG8gbikgfCAvY20vbG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkCg==
