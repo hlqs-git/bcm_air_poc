@@ -47,3 +47,9 @@ sed -i '/# CUMULUS-AUTOPROVISIONING/{
 
 # Set BCM GUI and image root passwords
 (sleep 1; echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1; echo n) | /cm/local/apps/cmd/sbin/cm-change-passwd
+
+/cm/local/apps/cmd/sbin/cm-manipulate-advanced-config.py -f /etc/bind/named.conf
+/cm/local/apps/cmd/sbin/cm-manipulate-advanced-config.py -f /etc/dhcpd.conf
+/usr/bin/sed -i -e 's/option domain-name-servers    192.168.200.254/option domain-name-servers    192.168.200.1/g' /etc/dhcpd.conf
+/usr/bin/sed -i -e 's/option routers                192.168.200.254/option routers                192.168.200.1/g' /etc/dhcpd.conf
+service dhcpd restart
