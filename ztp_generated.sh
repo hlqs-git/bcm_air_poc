@@ -3,10 +3,18 @@
 #
 # ZTP Script
 function error() {
- echo -e "e[0;33mERROR: The Zero Touch Provisioning script failed while running the command $BASH_COMMAND at line $BASH_LINENO.e[0m" >&2
+  echo -e "\e[0;33mERROR: Provisioning error running $BASH_COMMAND at line $BASH_LINENO of $(basename $0) \e[0m" >&2
 }
-exec >> /var/log/autoprovision 2>&1
+
+function json() {
+  cat "$1" | python -c "import json, sys; print(json.load(sys.stdin).get('$2', $3))"
+}
+
+# Log all output from this script
+exec >/var/log/autoprovision 2>&1
+
 trap error ERR
+
 SSH_URL="http://192.168.200.1/authorized_keys"
 # Uncomment to setup SSH key authentication for Ansible
 mkdir -p /home/cumulus/.ssh
@@ -19,8 +27,8 @@ nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
 MAC_ADDR=$(cat /sys/class/net/eth0/address)
 spine_s00=44:38:39:22:aa:48
 spine_s01=44:38:39:22:aa:49
-spine_s02=44:38:39:22:aa:4A
-spine_s03=44:38:39:22:aa:4B
+spine_s02=44:38:39:22:aa:4a
+spine_s03=44:38:39:22:aa:4b
 leaf_su00_r0=44:38:39:22:aa:40
 leaf_su00_r1=44:38:39:22:aa:41
 leaf_su00_r2=44:38:39:22:aa:42
@@ -91,17 +99,9 @@ cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
 
 # exclude /etc/hosts from nvue
-nv set system config apply ignore /etc/hosts
-nv config apply -y      
+#nv set system config apply ignore /etc/hosts
+#nv config apply -y      
 
-### Netq ###
-# Netq CLI config:
-#/usr/bin/netq config add cli server api.air.netq.nvidia.com access-key f65289a8dbffbf4174659cdbf13c1115558a21f9930ddddabda95bd02e563a56 secret-key gwqDbhcztgTzVPJhkGXx2lbhDAK75EPW5gHeaGe88Cw= prem CITC vrf mgmt port 443
-#/usr/bin/netq config restart cli
-# Netq-agent config:
-#/usr/bin/netq config add agent server 192.168.200.250 port 31980 vrf mgmt
-#/usr/bin/netq config restart agent
-#/usr/bin/netq config restart cli
 
 # CUMULUS-AUTOPROVISIONING
 
