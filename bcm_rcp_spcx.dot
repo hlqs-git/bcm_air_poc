@@ -15,10 +15,10 @@ graph "BCM RCP SPC-X 1.3" {
 "spine-s01" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.29"]
 "spine-s02" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.30"]
 "spine-s03" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.31"]
-"hgx-su00-h00" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.14"]
+"hgx-su00-h00" [function="server" memory="2048" cpu="2" os="pxe" boot="network" cpu_mode="host-model" storage="100" mgmt_ip="192.168.200.14"]
 "hgx-su00-h01" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.15"]
 "hgx-su00-h02" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.16"]
-"hgx-su01-h00" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.17"]
+"hgx-su01-h00" [function="server" memory="2048" cpu="2" os="pxe" boot="network" cpu_mode="host-model"  storage="100" mgmt_ip="192.168.200.17"]
 "hgx-su01-h01" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.18"]
 "hgx-su01-h02" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.19"]
 "run-ai-master" [function="server" memory="65535" os="generic/ubuntu2404" cpu="32" storage="150" mgmt_ip="192.168.200.3"]
@@ -46,8 +46,8 @@ graph "BCM RCP SPC-X 1.3" {
 "leaf-su01-r3":"eth0" -- "oob-mgmt-switch":"swp21" [left_mac="44:38:39:22:aa:47"]
 "spine-s00":"eth0" -- "oob-mgmt-switch":"swp22" [left_mac="44:38:39:22:aa:48"]
 "spine-s01":"eth0" -- "oob-mgmt-switch":"swp23" [left_mac="44:38:39:22:aa:49"]
-"spine-s02":"eth0" -- "oob-mgmt-switch":"swp24" [left_mac="44:38:39:22:aa:4A"]
-"spine-s03":"eth0" -- "oob-mgmt-switch":"swp25" [left_mac="44:38:39:22:aa:4B"]
+"spine-s02":"eth0" -- "oob-mgmt-switch":"swp24" [left_mac="44:38:39:22:aa:4a"]
+"spine-s03":"eth0" -- "oob-mgmt-switch":"swp25" [left_mac="44:38:39:22:aa:4b"]
 
 
 "hgx-su00-h00":"enp26s0f0np0"--"leaf-su00-r0":"swp1s0"

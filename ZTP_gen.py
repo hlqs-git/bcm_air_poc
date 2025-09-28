@@ -87,8 +87,6 @@ SSH_URL="http://192.168.200.1/authorized_keys"
 mkdir -p /home/cumulus/.ssh
 wget -qO /home/cumulus/.ssh/authorized_keys $SSH_URL
 
-#echo "override DNS from BCM"
-#nv set service dns mgmt server 192.168.200.1  
 echo "changing password"
 nv set system aaa user cumulus password 'Cumu1usLinux!'
 nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
@@ -150,6 +148,10 @@ cat <<EOT > /etc/issue
 EOT
 cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
+
+# exclude /etc/hosts from nvue
+nv set system config apply ignore /etc/hosts
+nv config apply -y      
 
 ### Netq ###
 # Netq CLI config:

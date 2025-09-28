@@ -36,10 +36,15 @@ mkdir -p /mnt/dvd
 mount /dev/cdrom /mnt/dvd/
 cm-lite-daemon-repo /mnt/dvd
 
-# Add Cumulus ZTP script into BCM ztp scipt
-sed -i '/# CUMULUS-AUTOPROVISIONING/{
-    s/# CUMULUS-AUTOPROVISIONING//g
-    r /root/ztp_generated.sh
+# Insert Cumulus ZTP scripts into BCM ztp scipt : cumulus-ztp.sh
+sed -i '/echo \"\[ztp:start\]\"/{
+    s/echo \"\[ztp:start\]\"//g
+    r /root/ztp_0_start.sh
+}' /cm/local/apps/cmd/etc/htdocs/switch/template/cumulus-ztp.sh
+
+sed -i '/echo \"\[ztp:end\]\"/{
+    s/echo \"\[ztp:end\]\"//g
+    r /root/ztp_1_end.sh
 }' /cm/local/apps/cmd/etc/htdocs/switch/template/cumulus-ztp.sh
 
 # Preconfigure BCM with the hosts
@@ -50,6 +55,7 @@ sed -i '/# CUMULUS-AUTOPROVISIONING/{
 
 /cm/local/apps/cmd/sbin/cm-manipulate-advanced-config.py -f /etc/bind/named.conf
 /cm/local/apps/cmd/sbin/cm-manipulate-advanced-config.py -f /etc/dhcpd.conf
+service cmd restart
 /usr/bin/sed -i -e 's/option domain-name-servers    192.168.200.254/option domain-name-servers    192.168.200.1/g' /etc/dhcpd.conf
-/usr/bin/sed -i -e 's/option routers                192.168.200.254/option routers                192.168.200.1/g' /etc/dhcpd.conf
 service dhcpd restart
+
