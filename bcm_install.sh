@@ -1,12 +1,13 @@
 #!/usr/bin/env  -S  bash -xuo pipefail
 
-echo 'nameserver 192.168.200.1' | sudo tee /tmp/resolv.conf
-yes | cp /tmp/resolv.conf /etc/resolv.conf
+#echo 'nameserver 192.168.200.1' | sudo tee /tmp/resolv.conf
+#yes | cp /tmp/resolv.conf /etc/resolv.conf
+systemctl disable --now apparmor
 systemctl stop unattended-upgrades
 systemctl disable --now unattended-upgrades
 sed -i 's/Unattended-Upgrade "1"/Unattended-Upgrade "0"/g' /etc/apt/apt.conf.d/20auto-upgrades
 echo 'Acquire::ForceIPv4 "true";' | sudo tee /etc/apt/apt.conf.d/99force-ipv4
-
+export ANSIBLE_LOG_PATH=/root/ansible_log.log
 pip install PyMySQL python-ldap
 mysql_secure_installation <<EOF
 
@@ -26,7 +27,8 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements-control-node.txt
 ansible-galaxy collection install -r requirements.yml
-ansible-playbook -i inventory/hosts playbook.yml
+#ansible-playbook -i inventory/hosts playbook.yml
+ansible-playbook -i inventory/hosts playbook.yml --skip-tags post_install
 
 systemctl enable tftpd.socket
 systemctl start tftpd.socket
