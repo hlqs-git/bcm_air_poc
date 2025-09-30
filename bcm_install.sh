@@ -1,5 +1,7 @@
 #!/usr/bin/env  -S  bash -xuo pipefail
 
+echo 'nameserver 192.168.200.1' | sudo tee /tmp/resolv.conf
+yes | cp /tmp/resolv.conf /etc/resolv.conf
 systemctl stop unattended-upgrades
 systemctl disable --now unattended-upgrades
 sed -i 's/Unattended-Upgrade "1"/Unattended-Upgrade "0"/g' /etc/apt/apt.conf.d/20auto-upgrades
