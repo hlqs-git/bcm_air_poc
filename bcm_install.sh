@@ -27,8 +27,8 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements-control-node.txt
 ansible-galaxy collection install -r requirements.yml
-#ansible-playbook -i inventory/hosts playbook.yml
-ansible-playbook -i inventory/hosts playbook.yml --skip-tags post_install
+ansible-playbook -i inventory/hosts playbook.yml
+#ansible-playbook -i inventory/hosts playbook.yml --skip-tags post_install
 
 systemctl enable tftpd.socket
 systemctl start tftpd.socket
