@@ -68,6 +68,7 @@ def main():
     sim_dict = json.loads(sim_dict)
     netq_username = sim_dict["netq_username"]
     netq_password = sim_dict["netq_password"]
+
     print(netq_username)
     print(netq_password)
 
@@ -85,3 +86,14 @@ if __name__ == '__main__':
 #{"cloned":false,"created":"2025-09-23T14:38:34.559778Z","documentation":null,"expires":true,"expires_at":"2025-10-07T14:38:34.553997Z","id":"c122c5cb-e84a-4e1c-82df-da29bcf4d030","metadata":null,"modified":"2025-09-25T13:50:06.240903Z","node_count":23,"netq_auto_enabled":false,"netq_username":"berkink+c122c5cb@nvidia.com","netq_password":"Ur#2#wto","oob_auto_enabled":true,"organization":"7c8c6acf-dff6-4a8b-aa50-6d85e0abd471","organization_name":"BCM Development","owner":"berkink@nvidia.com","sleep":true,"sleep_at":"2025-09-25T17:29:53.753689Z","state":"LOADED","title":"BCM RCP SPC-X 1.3","write_ok":true}
 
 #curl -X POST "https://192.168.200.250:32708/netq/auth/v1/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"berkink+c122c5cb@nvidia.com\", \"password\": \"Ur#2#wto\"}" --insecure
+
+#curl -X POST "https://192.168.200.250:443/netq/auth/v1/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"berkink+c122c5cb@nvidia.com\", \"password\": \"Ur#2#wto\"}"
+
+  option domain-name-servers    192.168.200.1;
+  option subnet-mask            255.255.255.0;
+  option broadcast-address      192.168.200.255;
+  option routers                192.168.200.1;
+  option reboottime             60;
+#  next-server                   192.168.200.254;
+  option www-server 192.168.200.1;
+  option default-url = "http://192.168.200.1/onie-installer";

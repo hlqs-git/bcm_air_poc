@@ -9,7 +9,7 @@ wget -qO /home/cumulus/.ssh/authorized_keys $SSH_URL
 echo "changing password"
 nv set system aaa user cumulus password 'Cumu1usLinux!'
 nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
-
+            
 MAC_ADDR=$(cat /sys/class/net/eth0/address)
 spine_s00=44:38:39:22:aa:48
 spine_s01=44:38:39:22:aa:49
@@ -60,6 +60,7 @@ elif [[ "$MAC_ADDR" = "$leaf_su01_r3" ]]; then
     nv set system hostname leaf-su01-r3
     echo "leaf-su01-r3"
 fi
+
 nv config apply -y
 
 # Uncomment to make user cumulus passwordless sudo
@@ -73,15 +74,13 @@ echo "cumulus ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/10_cumulus
 
 # Pre-login banner
 cat <<EOT > /etc/issue
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-   Welcome to 
-
-   Login with: cumulus/Cumu1usLinux!
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n
+   Welcome to \n
+   Login with: cumulus/Cumu1usLinux!\n
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n
 
 EOT
 cp /etc/issue /etc/issue.net
 chmod 755 /etc/issue /etc/issue.net
-
-
-
+          
+            
