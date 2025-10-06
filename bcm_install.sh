@@ -68,20 +68,17 @@ then
     fi
 
     # DNSSEC and named corrections
-    cat > /etc/bind/named.conf.global.options.include << 'EOF'
-    dnssec-validation no;
-    EOF
-
-    cat > /etc/bind/named.conf.include << 'EOF'
+    echo 'dnssec-validation no;' > /etc/bind/named.conf.global.options.include
+    
+    echo '
     server 8.8.8.8 {
     edns no;
-    };
-    EOF
+    };' > /etc/bind/named.conf.include
 
     systemctl restart named
 
     # Preconfigure BCM with the hosts
-    /cm/local/apps/cmd/bin/cmsh -f /root/bcm_device.conf -x
+    /cm/local/apps/cmd/bin/cmsh -f /root/bcm_device.conf
 
     # Set BCM GUI and image root passwords
     (sleep 1; echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo     3tango; sleep 1; echo 3tango; sleep 1; echo n) | /cm/local/apps/cmd/sbin/cm-change-passwd
