@@ -1,15 +1,12 @@
 #!/usr/bin/env  -S  bash -xuo pipefail
-#netplan apply
-#dhcpcd
-#ip link set eth0 down
-#ip addr flush dev eth0
-#echo 'nameserver 192.168.200.1' | sudo tee /tmp/resolv.conf
-#yes | cp /tmp/resolv.conf /etc/resolv.conf
+
 systemctl stop unattended-upgrades
 systemctl disable --now unattended-upgrades
 sed -i 's/Unattended-Upgrade "1"/Unattended-Upgrade "0"/g' /etc/apt/apt.conf.d/20auto-upgrades
+
 echo 'Acquire::ForceIPv4 "true";' | sudo tee /etc/apt/apt.conf.d/99force-ipv4
 pip install PyMySQL python-ldap
+
 mysql_secure_installation <<EOF
 
 y
@@ -30,8 +27,6 @@ pip install -r requirements-control-node.txt
 export ANSIBLE_LOG_PATH=/root/ansible_log.log
 ansible-galaxy collection install -r requirements.yml
 ansible-playbook -i inventory/hosts playbook.yml
-#ansible-playbook -i inventory/hosts playbook.yml --skip-tags post_install
-
 
 
 systemctl enable tftpd.socket
@@ -46,11 +41,12 @@ mount /dev/cdrom /mnt/dvd/
 cm-lite-daemon-repo /mnt/dvd
 
 # pgrep -x cmd >/dev/null && echo "Process found" || echo
-
+# grep failed=0 ansible_log.log
+ANSIBLE_LOG="/root/ansible_log.log"
 SERVICE="cmd"
-if pgrep -x "$SERVICE" >/dev/null
+if pgrep -x "$SERVICE" >/dev/null && grep -q "failed=0" $ANSIBLE_LOG;
 then
-    echo "$SERVICE is running, executing commands..."
+    echo "$SERVICE is running and installation finished without errors. Executing commands..."
     # Insert Cumulus ZTP scripts into BCM ztp scipt : cumulus-ztp.sh
     FILE="/cm/local/apps/cmd/etc/htdocs/switch/template/cumulus-ztp.sh"
     if /usr/bin/grep -q "MAC_ADDR1=\$(cat \/sys\/class\/net\/eth0\/address)" "$FILE"; then
@@ -83,13 +79,8 @@ then
     # Set BCM GUI and image root passwords
     (sleep 1; echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo     3tango; sleep 1; echo 3tango; sleep 1; echo n) | /cm/local/apps/cmd/sbin/cm-change-passwd
 
-    #/cm/local/apps/cmd/sbin/cm-manipulate-advanced-config.py -f /etc/bind/named.conf
-    #/cm/local/apps/cmd/sbin/cm-manipulate-advanced-config.py -f /etc/dhcpd.conf
-    #service cmd restart
-    #/usr/bin/sed -i -e 's/option domain-name-servers    192.168.200.254/option domain-name-servers    192.168.200.1/g' /etc/dhcpd.conf
-    #service dhcpd restart
-
 else
-    echo "$SERVICE is not running, exiting here."
+    echo "$SERVICE is not running and/or installation had some errors. Exiting here."
 
 fi
+ 
