@@ -88,12 +88,3 @@ if __name__ == '__main__':
 #curl -X POST "https://192.168.200.250:32708/netq/auth/v1/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"berkink+c122c5cb@nvidia.com\", \"password\": \"Ur#2#wto\"}" --insecure
 
 #curl -X POST "https://192.168.200.250:443/netq/auth/v1/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"berkink+c122c5cb@nvidia.com\", \"password\": \"Ur#2#wto\"}"
-
-  option domain-name-servers    192.168.200.1;
-  option subnet-mask            255.255.255.0;
-  option broadcast-address      192.168.200.255;
-  option routers                192.168.200.1;
-  option reboottime             60;
-#  next-server                   192.168.200.254;
-  option www-server 192.168.200.1;
-  option default-url = "http://192.168.200.1/onie-installer";
