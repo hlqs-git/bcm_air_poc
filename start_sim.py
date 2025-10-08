@@ -6,6 +6,8 @@ import time
 #import yaml
 from air_sdk import AirApi
 from datetime import datetime, timedelta
+import requests
+import ast
 
 
 user_data_filePath = 'user-data.txt'
@@ -144,16 +146,11 @@ def main():
     netq_air_inventory = f"{AIR_NETQ}netq/telemetry/v1/object/inventory"
     netq_key_query = f"{AIR_NETQ}netq/user/v1/access_key"
 
-#    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
-#    air.client.default_read_timeout = 240
-
-
     login_data = {
     "username": f"{USER}",
     "password": f"{API_TOKEN}"
     }
     
-
     header = {'Content-Type': 'application/json; charset=UTF-8'}
     list_header = {"accept" : "application/json"}
     netq_ts_header = {'Accept': 'application/json', 'Content-Type': 'application/json'}
