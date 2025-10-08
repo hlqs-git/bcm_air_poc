@@ -40,6 +40,7 @@ def main():
     air_login = f"{AIR_URL}v1/login/"
     air_sim_list = f"{AIR_URL}v1/simulation/"
     air_sim_details = f"{AIR_URL}v2/simulations/{simulation_id}/"
+    netq_login = f"{AIR_URL}v1/login/"
     netq_key_query = f"{NET_TS}api/netq/user/v1/access_key/"
 
 #    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
@@ -76,9 +77,10 @@ def main():
     "username": f"{netq_username}",
     "password": f"{netq_password}"
     }
-    with requests.Session() as s:  
-        login = s.post(netq_key_query, data=json.dumps(login_data_netq), headers=header, verify=False)
-    print(login)
+    with requests.Session() as s:
+        login = s.post(netq_login, data=json.dumps(login_data_netq), headers=header, verify=False) 
+        data = s.get(netq_key_query, headers=header, verify=False)
+    print(data)
 
 if __name__ == '__main__':
     main()
