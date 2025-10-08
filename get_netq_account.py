@@ -80,7 +80,7 @@ def main():
     "password": f"{netq_password}"
     }
     with requests.Session() as s:
-        login = s.post(netq_login, data=json.dumps(login_data_netq), headers=header, verify=False) 
+        login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=header, verify=False) 
         data = s.get(netq_key_query, headers=header, verify=False)
     print(data)
 
