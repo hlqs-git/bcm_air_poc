@@ -36,11 +36,13 @@ def main():
             org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
             AIR_URL = 'https://air-inside.nvidia.com/api/'
     NET_TS = "https://192.168.200.250:32708/"
+    AIR_NETQ = "https://api.air.netq.nvidia.com/"
 # API Calls  
     air_login = f"{AIR_URL}v1/login/"
     air_sim_list = f"{AIR_URL}v1/simulation/"
     air_sim_details = f"{AIR_URL}v2/simulations/{simulation_id}/"
-    netq_login = f"{AIR_URL}v1/login/"
+    netq_login = f"{NET_TS}v1/login/"
+    netq_air_login = f{AIR_NETQ}netq/auth/v1/login/"
     netq_key_query = f"{NET_TS}api/netq/user/v1/access_key/"
 
 #    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
