@@ -35,8 +35,8 @@ def main():
         if AIR_ENV == "INTERNAL":
             org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
             AIR_URL = 'https://air-inside.nvidia.com/api/'
-#    NET_TS = "https://192.168.200.250:32708/"
-    NET_TS = "http://192.168.200.250:8080/"
+    NET_TS = "https://192.168.200.250:32708/"
+#    NET_TS = "http://192.168.200.250:8080/"
     AIR_NETQ = "https://api.air.netq.nvidia.com/"
 # API Calls  
     air_login = f"{AIR_URL}v1/login/"
@@ -58,6 +58,7 @@ def main():
 
     header = {'Content-Type': 'application/json; charset=UTF-8'}
     list_header = {"accept" : "application/json"}
+    netq_ts_header = {'Accept': 'application/json', 'Content-Type': 'application/json'}
 
     with requests.Session() as s:  
         login = s.post(air_login, data=json.dumps(login_data), headers=header)
@@ -85,8 +86,8 @@ def main():
     "password": "admin"
     }
     with requests.Session() as s:
-        login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=header) 
-        data = s.get(netq_key_query, headers=header)
+        login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=netq_ts_header) 
+        data = s.get(netq_key_query, headers=netq_ts_header)
     print(data)
 
 if __name__ == '__main__':
