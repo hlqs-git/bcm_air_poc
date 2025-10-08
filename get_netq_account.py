@@ -37,7 +37,7 @@ def main():
             AIR_URL = 'https://air-inside.nvidia.com/api/'
     NET_TS = "https://192.168.200.250:32708/"
 #    NET_TS = "http://192.168.200.250:8080/"
-    AIR_NETQ = "https://api.air.netq.nvidia.com/"
+    AIR_NETQ = "https://api.192.168.200.250.netq.nvidia.com:443/"
 # API Calls  
     air_login = f"{AIR_URL}v1/login/"
     air_sim_list = f"{AIR_URL}v1/simulation/"
