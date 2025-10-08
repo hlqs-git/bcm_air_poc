@@ -86,9 +86,10 @@ def main():
     "password": "admin"
     }
     with requests.Session() as s:
-        login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=netq_ts_header, verify=false) 
-        data = s.get(netq_key_query, headers=netq_ts_header, verify=false)
-    print(data)
+        login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=netq_ts_header, verify=False)
+        print(login.__dict__)
+        data = s.get(netq_key_query, headers=netq_ts_header, verify=False)
+        print(data)
 
 if __name__ == '__main__':
     main()
