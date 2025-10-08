@@ -42,8 +42,8 @@ def main():
     air_sim_list = f"{AIR_URL}v1/simulation/"
     air_sim_details = f"{AIR_URL}v2/simulations/{simulation_id}/"
     netq_login = f"{NET_TS}v1/login/"
-    netq_air_login = f{AIR_NETQ}netq/auth/v1/login/"
-    netq_key_query = f"{NET_TS}api/netq/user/v1/access_key/"
+    netq_air_login = f"{AIR_NETQ}netq/auth/v1/login/"
+    netq_key_query = f"{AIR_NETQ}netq/user/v1/access_key/"
 
 #    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
 #    air.client.default_read_timeout = 240
