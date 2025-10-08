@@ -77,7 +77,7 @@ def main():
     "password": f"{netq_password}"
     }
     with requests.Session() as s:  
-        login = s.post(netq_key_query, data=json.dumps(login_data_netq), headers=header)
+        login = s.post(netq_key_query, data=json.dumps(login_data_netq), headers=header, verify=False)
     print(login)
 
 if __name__ == '__main__':
