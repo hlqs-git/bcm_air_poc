@@ -77,14 +77,14 @@ def main():
     print(netq_username)
     print(netq_password)
 
-#    login_data_netq = {
-#    "username": f"{netq_username}",
-#    "password": f"{netq_password}"
-#    }
     login_data_netq = {
-    "username": "admin",
-    "password": "admin"
+    "username": f"{netq_username}",
+    "password": f"{netq_password}"
     }
+#    login_data_netq = {
+#    "username": "admin",
+#    "password": "admin"
+#    }
     with requests.Session() as s:
         login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=netq_ts_header, verify=False)
         print(login.__dict__)
