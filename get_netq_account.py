@@ -7,6 +7,7 @@ from air_sdk.v2 import AirApi  # Imports the V2 SDK
 import requests
 import argparse
 import json
+import ast
 
 
 
@@ -37,14 +38,15 @@ def main():
             AIR_URL = 'https://air-inside.nvidia.com/api/'
     NET_TS = "https://192.168.200.250:32708/"
 #    NET_TS = "http://192.168.200.250:8080/"
-    AIR_NETQ = "https://api.192.168.200.250.netq.nvidia.com:443/"
+    AIR_NETQ = "https://api.air.netq.nvidia.com/"
 # API Calls  
     air_login = f"{AIR_URL}v1/login/"
     air_sim_list = f"{AIR_URL}v1/simulation/"
     air_sim_details = f"{AIR_URL}v2/simulations/{simulation_id}/"
     netq_login = f"{NET_TS}v1/login/"
-    netq_air_login = f"{AIR_NETQ}netq/auth/v1/login/"
-    netq_key_query = f"{AIR_NETQ}netq/user/v1/access_key/"
+    netq_air_login = f"{AIR_NETQ}netq/auth/v1/login"
+    netq_air_inventory = f"{AIR_NETQ}netq/telemetry/v1/object/inventory"
+    netq_key_query = f"{AIR_NETQ}netq/user/v1/access_key"
 
 #    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
 #    air.client.default_read_timeout = 240
@@ -76,6 +78,8 @@ def main():
 
     print(netq_username)
     print(netq_password)
+    netq_username = "berkink+f05bda15@nvidia.com"
+    netq_password = "Nvidia123!"
 
     login_data_netq = {
     "username": f"{netq_username}",
@@ -85,17 +89,28 @@ def main():
 #    "username": "admin",
 #    "password": "admin"
 #    }
-    with requests.Session() as s:
-        login = s.post(netq_air_login, data=json.dumps(login_data_netq), headers=netq_ts_header, verify=False)
-        print(login.__dict__)
-        data = s.get(netq_key_query, headers=netq_ts_header, verify=False)
-        print(data)
+    with requests.Session() as ses_sion:
+        login = ses_sion.post(netq_air_login, data=json.dumps(login_data_netq), headers=netq_ts_header)
+#        print(login.__dict__)
+        login_dict = login.__dict__['_content'].decode('UTF-8')
+        login_dict_parsed = json.loads(login_dict)
+        session_token = login_dict_parsed["access_token"]
+        print(session_token)
+        netq_ts_header['Authorization'] = session_token
+
+        
+#        data = ses_sion.get(netq_air_inventory, headers=netq_ts_header)
+        data = ses_sion.post(netq_key_query, headers=netq_ts_header)
+        key_dict = data.__dict__['_content'].decode('UTF-8')
+#        print(key_dict)
+#        key_dict_parsed = json.loads(key_dict)
+        netq_keys = ast.literal_eval(key_dict)
+        print(netq_keys)
+#        session_token['access_key'] = key_dict_parsed["access_key"]
+#        session_token['secret_key'] = key_dict_parsed["secret_key"]
+#        print(session_token)
+#       {'access_key': '3357e69b18bb8cd7686fe521da5b84b09b827e545053c1509061f4ce2ab0f3a4', 'secret_key': 'nXR9KM58zFUIMCtefqnBjHzVmSw53pBusLhDBMdQpso='}
 
 if __name__ == '__main__':
     main()
 
-#{"cloned":false,"created":"2025-09-23T14:38:34.559778Z","documentation":null,"expires":true,"expires_at":"2025-10-07T14:38:34.553997Z","id":"c122c5cb-e84a-4e1c-82df-da29bcf4d030","metadata":null,"modified":"2025-09-25T13:50:06.240903Z","node_count":23,"netq_auto_enabled":false,"netq_username":"berkink+c122c5cb@nvidia.com","netq_password":"Ur#2#wto","oob_auto_enabled":true,"organization":"7c8c6acf-dff6-4a8b-aa50-6d85e0abd471","organization_name":"BCM Development","owner":"berkink@nvidia.com","sleep":true,"sleep_at":"2025-09-25T17:29:53.753689Z","state":"LOADED","title":"BCM RCP SPC-X 1.3","write_ok":true}
-
-#curl -X POST "https://192.168.200.250:32708/netq/auth/v1/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"berkink+c122c5cb@nvidia.com\", \"password\": \"Ur#2#wto\"}" --insecure
-
-#curl -X POST "https://192.168.200.250:443/netq/auth/v1/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"berkink+c122c5cb@nvidia.com\", \"password\": \"Ur#2#wto\"}"

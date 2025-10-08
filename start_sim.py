@@ -69,85 +69,106 @@ def get_simulation_node(air, sim_id, nodestr):
 
 def main():
 
-  parser = argparse.ArgumentParser()
-  parser.add_argument('--username', type=str, help='Enter username')
-  parser.add_argument('--api_key', type=str, help="Enter API key")
-  parser.add_argument('--air_env', type=str, help="INTERNAL or EXTERNAL AIR environment")
-  parser.add_argument('--dot_file', type=str, help="dot file to create the topology")
-  args = parser.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--username', type=str, help='Enter username')
+    parser.add_argument('--api_key', type=str, help="Enter API key")
+    parser.add_argument('--air_env', type=str, help="INTERNAL or EXTERNAL AIR environment")
+    parser.add_argument('--dot_file', type=str, help="dot file to create the topology")
+    args = parser.parse_args()
+    if args.username:
+          USER = args.username
+    if args.api_key:
+          API_TOKEN = args.api_key
+    if args.air_env:
+          AIR_ENV = args.air_env
+    if args.dot_file:
+          dot_file_path = args.dot_file
+    if (AIR_ENV == "EXTERNAL") or (AIR_ENV == "INTERNAL"):
+        if AIR_ENV == "EXTERNAL":
+            org_id = '1846b260-0612-4f58-a64e-3bc519b11866'
+            AIR_URL = 'https://air.nvidia.com/api/'
+        if AIR_ENV == "INTERNAL":
+            org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
+            AIR_URL = 'https://air-inside.nvidia.com/api/'
+    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
+    air.client.default_read_timeout = 240
+    with open(ZTP_FILE, "r+") as file:
+      ztp_contents = file.read()
+    try:
+      #simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
+      simulation = air.simulations.create(topology_data=dot_file_path, name=name_simulation, start=False, sleep=sleep, expires=expires, title=name_simulation, organization=org_id, ztp_script=ztp_contents,)
+      simulation.topology.update(diagram_url=DIAGRAM_URL, documentation=DOC_URL)
+      simulation.topology.refresh()
+      simulation_id = simulation.id
+    except:
+      print("Unexpected response trying to create a new simulation from the topology object")
+      raise
+    bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
+    OOB_NODE = get_simulation_node(air, simulation_id, "oob-mgmt-server")
+    #with open(cloud_init_filePath, "r+") as file:
+    #    file_contents = file.read()
+    ##    dict = yaml.load_all(file_contents)
+    #    dict = yaml.safe_load(file_contents)
+    # Detele org user/meta-data objects
+    for config in air.user_configs.list():
+        if config.organization.id == org_id:
+    #        print(config)
+            config.delete()
+    with open(user_data_filePath, "r+") as yaml_file1:
+        file_contents1 = yaml_file1.read()
+    #    print(file_contents1)
+        sim_node_shared_userdata = air.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
+    with open(meta_data_filePath, "r+") as yaml_file2:
+        file_contents2 = yaml_file2.read()
+    #    print(file_contents2)
+        sim_node_metadata = air.user_configs.create(name='cl-init-metadata', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+    #with open(network_config_filePath, "r+") as yaml_file2:
+    #    file_contents2 = yaml_file2.read()
+    ##    print(file_contents2)
+    #    sim_node_netconf = air.user_configs.create(name='cl-init-netconf', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+    #print(sim_node_shared_userdata)
+    #print(sim_node_metadata)
+    bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'meta_data': sim_node_metadata})
+    #bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'network_config': sim_node_netconf})
+    simulation.start()
+    print(f'Simulation ID : {simulation_id}')
+    drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
 
-  if args.username:
-        USER = args.username
-  if args.api_key:
-        API_TOKEN = args.api_key
-  if args.air_env:
-        AIR_ENV = args.air_env
-  if args.dot_file:
-        dot_file_path = args.dot_file
+    NET_TS = "https://192.168.200.250:32708/"
+    AIR_NETQ = "https://api.air.netq.nvidia.com/"
+    air_login = f"{AIR_URL}v1/login/"
+    air_sim_list = f"{AIR_URL}v1/simulation/"
+    air_sim_details = f"{AIR_URL}v2/simulations/{simulation_id}/"
+    netq_login = f"{NET_TS}v1/login/"
+    netq_air_login = f"{AIR_NETQ}netq/auth/v1/login"
+    netq_air_inventory = f"{AIR_NETQ}netq/telemetry/v1/object/inventory"
+    netq_key_query = f"{AIR_NETQ}netq/user/v1/access_key"
 
-  if (AIR_ENV == "EXTERNAL") or (AIR_ENV == "INTERNAL"):
-      if AIR_ENV == "EXTERNAL":
-          org_id = '1846b260-0612-4f58-a64e-3bc519b11866'
-          AIR_URL_PATH = 'https://air.nvidia.com/api/'
-      if AIR_ENV == "INTERNAL":
-          org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
-          AIR_URL_PATH = 'https://air-inside.nvidia.com/api/'
-
-  air = AirApi(api_url=AIR_URL_PATH, username=USER, password=API_TOKEN,)
-  air.client.default_read_timeout = 240
+#    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
+#    air.client.default_read_timeout = 240
 
 
-  with open(ZTP_FILE, "r+") as file:
-    ztp_contents = file.read()
+    login_data = {
+    "username": f"{USER}",
+    "password": f"{API_TOKEN}"
+    }
+    
 
-  try:
-    #simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
-    simulation = air.simulations.create(topology_data=dot_file_path, name=name_simulation, start=False, sleep=sleep, expires=expires, title=name_simulation, organization=org_id, ztp_script=ztp_contents,)
-    simulation.topology.update(diagram_url=DIAGRAM_URL, documentation=DOC_URL)
-    simulation.topology.refresh()
+    header = {'Content-Type': 'application/json; charset=UTF-8'}
+    list_header = {"accept" : "application/json"}
+    netq_ts_header = {'Accept': 'application/json', 'Content-Type': 'application/json'}
 
-  except:
-    print("Unexpected response trying to create a new simulation from the topology object")
-    raise
+    with requests.Session() as s:  
+        login = s.post(air_login, data=json.dumps(login_data), headers=header)
+        sim_details = s.get(air_sim_details, headers=list_header)
 
-  bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation).pop()
+    sim_dict = sim_details.__dict__['_content'].decode('UTF-8')
+    sim_dict = json.loads(sim_dict)
+    netq_username = sim_dict["netq_username"]
+    netq_password = sim_dict["netq_password"]
 
-  OOB_NODE = get_simulation_node(air, simulation.id, "oob-mgmt-server")
-
-  #with open(cloud_init_filePath, "r+") as file:
-  #    file_contents = file.read()
-  ##    dict = yaml.load_all(file_contents)
-  #    dict = yaml.safe_load(file_contents)
-
-  # Detele org user/meta-data objects
-  for config in air.user_configs.list():
-      if config.organization.id == org_id:
-  #        print(config)
-          config.delete()
-
-  with open(user_data_filePath, "r+") as yaml_file1:
-      file_contents1 = yaml_file1.read()
-  #    print(file_contents1)
-      sim_node_shared_userdata = air.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
-
-  with open(meta_data_filePath, "r+") as yaml_file2:
-      file_contents2 = yaml_file2.read()
-  #    print(file_contents2)
-      sim_node_metadata = air.user_configs.create(name='cl-init-metadata', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
-
-  #with open(network_config_filePath, "r+") as yaml_file2:
-  #    file_contents2 = yaml_file2.read()
-  ##    print(file_contents2)
-  #    sim_node_netconf = air.user_configs.create(name='cl-init-netconf', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
-
-  #print(sim_node_shared_userdata)
-  #print(sim_node_metadata)
-  bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'meta_data': sim_node_metadata})
-  #bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'network_config': sim_node_netconf})
-
-  simulation.start()
-  print(f'Simulation.id : {simulation.id}')
-  drop_file_with_file_executor(OOB_NODE, "oob-mgmt-server-script.sh", "/home/ubuntu/oob-mgmt-server-script.sh", ["bash /home/ubuntu/oob-mgmt-server-script.sh"])
+    print(netq_username)
+    print(netq_password)
 
 
 if __name__ == '__main__':
