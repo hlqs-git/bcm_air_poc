@@ -223,13 +223,13 @@ write_files:
       Z287IHNsZWVwIDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyAgZWNobyB5OyBzbGVlcCAxOyBlY2hv
       IDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7ICBlY2hvIHk7IHNsZWVwIDE7
       IGVjaG8gICAgIDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7IGVjaG8gbikg
-      fCAvY20vbG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkCiAgICBlY2hvIioqKiIK
-      ICAgIGVjaG8iKioqIgogICAgZWNobyIqKioiCiAgICBlY2hvICJCQ00xMSBhbnNpYmxlIGluc3Rh
-      bGxhdGlvbiBpcyBzdWNjZXNzZnVsIgogICAgZWNobyIqKioiCiAgICBlY2hvIioqKiIKZWxzZQog
-      ICAgZWNobyAiJFNFUlZJQ0UgaXMgbm90IHJ1bm5pbmcgYW5kL29yIGluc3RhbGxhdGlvbiBoYWQg
-      c29tZSBlcnJvcnMuIEV4aXRpbmcgaGVyZS4iCiAgICBlY2hvICJCQ00xMSBhbnNpYmxlIGluc3Rh
-      bGxhdGlvbiBpcyB1bnN1Y2Nlc3NmdWwuIFBsZWFzZSBmaXggdGhlIHByb2JsZW0gYW5kIHRyeSBh
-      Z2Fpbi4iCgpmaQog
+      fCAvY20vbG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkCiAgICBlY2hvICIqKioi
+      CiAgICBlY2hvICIqKioiCiAgICBlY2hvICIqKioiCiAgICBlY2hvICJCQ00xMSBhbnNpYmxlIGlu
+      c3RhbGxhdGlvbiBpcyBzdWNjZXNzZnVsIgogICAgZWNobyAiKioqIgogICAgZWNobyAiKioqIgpl
+      bHNlCiAgICBlY2hvICIkU0VSVklDRSBpcyBub3QgcnVubmluZyBhbmQvb3IgaW5zdGFsbGF0aW9u
+      IGhhZCBzb21lIGVycm9ycy4gRXhpdGluZyBoZXJlLiIKICAgIGVjaG8gIkJDTTExIGFuc2libGUg
+      aW5zdGFsbGF0aW9uIGlzIHVuc3VjY2Vzc2Z1bC4gUGxlYXNlIGZpeCB0aGUgcHJvYmxlbSBhbmQg
+      dHJ5IGFnYWluLiIKCmZpCiA=
 
   - path: /etc/cloud/cloud.cfg.d/99-custom-networking.cfg
     permissions: '0644'

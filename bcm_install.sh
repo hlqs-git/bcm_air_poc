@@ -78,12 +78,12 @@ then
 
     # Set BCM GUI and image root passwords
     (sleep 1; echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo     3tango; sleep 1; echo 3tango; sleep 1; echo n) | /cm/local/apps/cmd/sbin/cm-change-passwd
-    echo"***"
-    echo"***"
-    echo"***"
+    echo "***"
+    echo "***"
+    echo "***"
     echo "BCM11 ansible installation is successful"
-    echo"***"
-    echo"***"
+    echo "***"
+    echo "***"
 else
     echo "$SERVICE is not running and/or installation had some errors. Exiting here."
     echo "BCM11 ansible installation is unsuccessful. Please fix the problem and try again."
