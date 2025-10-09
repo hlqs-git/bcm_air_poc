@@ -62,6 +62,7 @@ The lab is based on the following topology:
 | run-ai-master   | ubuntu    | nvidia            |
 | netq-ts         | nvidia    | nvidia            |
 
+## Installation procedure
 
 In order to start and pre-configure the lab first we need to clone this repository:
 ```
@@ -133,65 +134,55 @@ Execute bcm installer from the same folder while logged in as `root` user:
 ```
 root@bcm-headnode0:~# ./bcm_install.sh
 ```
-It will take roughly 30-40 minutes for the script to complete installation.
+It will take roughly 30-40 minutes for the script to complete installation. At the end of the installation, you should see a text indicating installation is successful:
+"BCM11 ansible installation is successful"
+
+If there was a problem during installation, you will see:
+"BCM11 ansible installation is unsuccessful. Please fix the problem and try again."
+
+In such case, please review the ansible log file : `/root/ansible_log.log`
+Succesull installation should show something like this at the end of this file:
+```
+2025-10-08 18:38:30,666 p=29950 u=root n=ansible | localhost                  : ok=198  changed=99   unreachable=0    failed=0    skipped=51   rescued=0    ignored=0 
+```
+Please look for the failed ansible tasks and investigate how to fix them.
 
 
-```
-python3 air_node_reset.py --username <air_username> --api_key <air_api_key> --air_env [INTERNAL] --simulation_id <simulation_id> --node [all|node_name](except oob-mgmt-server|oob-mgmt-switch|bcm-headnode0)
-```
+## BCM CLI and devices in BCM inventory:
+At the end of `bcm_install.sh` script, there is a section to import a list of devices in this simulation into BCM.
+`/cm/local/apps/cmd/bin/cmsh -f /root/bcm_device.conf` will configure BCM with all the devices in the AIR simulation.
+### NOTE :  to bring up all these nodes in BCM requires them to receive an IP address from BCM dhcp server and go through a `PXE boot` or `ZTP` process. This might take significant amount of time, especially for PXE nodes, a reboot is mandatory. To solve this issue, there is a script in the same repository that would send `RESET` command to AIR for a particular list of nodes: ``` python3 air_node_reset.py --username <air_username> --api_key <air_api_key> --air_env [INTERNAL] --simulation_id <simulation_id> --node [all|node_name](except oob-mgmt-server|oob-mgmt-switch|bcm-headnode0) ``` 
+This will reset a given node or all nodes that are in BCM inventory, so that they can start communicating with BCM. Run this from your local PC, where gitlab repository has been pulled.
 
+Then you can login to BCM CLI shell. For this you need to use `cmsh` command.
+```
+root@bcm-headnode0:~# cmsh
+[bcm-headnode0]% device list
+Type             Hostname (key)   MAC                Category         IP               Network          Status
+---------------- ---------------- ------------------ ---------------- ---------------- ---------------- ----------------
+GenericDevice    hgx-su00-h01     44:38:39:22:AA:21                   192.168.200.15   internalnet      [   UP   ]
+GenericDevice    hgx-su00-h02     44:38:39:22:AA:22                   192.168.200.16   internalnet      [   UP   ]
+GenericDevice    hgx-su01-h01     44:38:39:22:AA:24                   192.168.200.18   internalnet      [   UP   ]
+GenericDevice    hgx-su01-h02     44:38:39:22:AA:25                   192.168.200.19   internalnet      [   UP   ]
+GenericDevice    netq-ts          44:38:39:22:AA:11                   192.168.200.250  internalnet      [   UP   ]
+GenericDevice    run-ai-master    44:38:39:22:AA:26                   192.168.200.3    internalnet      [   UP   ]
+HeadNode         bcm-headnode0    48:B0:2D:B4:5A:7E                   192.168.200.254  internalnet      [   UP   ]
+PhysicalNode     hgx-su00-h00     44:38:39:22:AA:20  default          192.168.200.14   internalnet      [   UP   ]
+PhysicalNode     hgx-su01-h00     44:38:39:22:AA:23  default          192.168.200.17   internalnet      [   UP   ]
+Switch           leaf-su00-r0     44:38:39:22:AA:40                   192.168.200.20   internalnet      [   UP   ]
+Switch           leaf-su00-r1     44:38:39:22:AA:41                   192.168.200.21   internalnet      [   UP   ]
+Switch           leaf-su00-r2     44:38:39:22:AA:42                   192.168.200.22   internalnet      [   UP   ]
+Switch           leaf-su00-r3     44:38:39:22:AA:43                   192.168.200.23   internalnet      [   UP   ]
+Switch           leaf-su01-r0     44:38:39:22:AA:44                   192.168.200.24   internalnet      [   UP   ]
+Switch           leaf-su01-r1     44:38:39:22:AA:45                   192.168.200.25   internalnet      [   UP   ]
+Switch           leaf-su01-r2     44:38:39:22:AA:46                   192.168.200.26   internalnet      [   UP   ]
+Switch           leaf-su01-r3     44:38:39:22:AA:47                   192.168.200.27   internalnet      [   UP   ]
+Switch           spine-s00        44:38:39:22:AA:48                   192.168.200.28   internalnet      [   UP   ]
+Switch           spine-s01        44:38:39:22:AA:49                   192.168.200.29   internalnet      [   UP   ]
+Switch           spine-s02        44:38:39:22:AA:4A                   192.168.200.30   internalnet      [   UP   ]
+Switch           spine-s03        44:38:39:22:AA:4B                   192.168.200.31   internalnet      [   UP   ]
+[bcm-headnode0]%
 
-
-
-
-`cmsh` command line arguments to configure the nodes above. This step has already been performed.
-
-```
-device
-list
-device add switch leaf01 192.168.200.12
-set mac 44:38:39:22:AA:02
-set disablesnmp yes
-set hasclientdaemon yes
-ztpsettings 
-set enableapi yes
-commit
-```
-
-```
-device
-list
-device add switch leaf02 192.168.200.13
-set mac 44:38:39:22:AA:03
-set disablesnmp yes
-set hasclientdaemon yes
-ztpsettings 
-set enableapi yes
-commit
-```
-
-```
-device add PhysicalNode compute0 192.168.200.14
-set mac 44:38:39:22:AA:04
-commit
-```
-
-```
-device add PhysicalNode compute1 192.168.200.15
-set mac 44:38:39:22:AA:05
-commit
-```
-
-```
-device add PhysicalNode compute2 192.168.200.16
-set mac 44:38:39:22:AA:06
-commit
-```
-
-```
-add genericdevice ubuntu0 192.168.200.10
-set mac 44:38:39:22:AA:01
-commit
 ```
 
 ### NOTE : After starting lab simulation, if compute nodes do not come up, please RESET compute node VMs from AIR interface, under "Actions" dropdown.
