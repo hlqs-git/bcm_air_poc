@@ -290,5 +290,59 @@ root@bcm-headnode0:~# bcm-spectrum-x --is_simulation
  ✔  Choose the desired flow. switch
 lib.host.configuration.host_configurator: MESSAGE  Host Configuration - skipping host clean.
 lib.host.configuration.host_configurator: MESSAGE  Host Configuration - skipping host configuration and nic configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - download lite daemon on the cluster passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - Starting switches configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su01-r3 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Direct access to the `_available_variables` internal attribute is deprecated. This feature will be removed from ansible-core version 2.23. Use `available_variables` instead.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - spine-s01 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su01-r0 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su00-r2 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - spine-s02 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - spine-s03 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - spine-s00 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su00-r0 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su00-r1 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su00-r3 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su01-r1 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - leaf-su01-r2 - starting configuration.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - lite daemon installation passed successfully.
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - generating startup.yaml file.
+lib.utils.node_utils: MESSAGE  Nodes Reboot - Going to reboot 12 nodes
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su01-r3 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - spine-s01 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su01-r0 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su00-r2 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - spine-s02 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - spine-s03 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - spine-s00 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su00-r0 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su00-r1 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su00-r3 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su01-r1 is up
+lib.utils.node_utils: MESSAGE  Nodes Reboot - leaf-su01-r2 is up
+lib.switch.switch_configurator: MESSAGE  Switch Configuration - Configured 12 of 12 switches.
 ```
 <!-- AIR:page -->
