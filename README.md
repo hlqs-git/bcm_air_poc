@@ -196,6 +196,13 @@ BCM web console serves from default TCP port 8081 via https. However in AIR envi
 ```
 https://<worker_url>:<tcp_port>/userportal  
 https://<worker_url>:<tcp_port>/base-view  
+
+Login using the following GUI credentials:
+
+| Node name       | username  | Password          |
+| --------------- | --------- |------------------ |
+| bcm-headnode0   | root      | 3tango            |
+
 ```
 <!-- AIR:page -->
 
