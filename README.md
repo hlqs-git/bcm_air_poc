@@ -1,37 +1,147 @@
 <!-- AIR:tour -->
 
-# BCM 10.24.03 Best Practices Lab
+# BCM 11.25.05 Unified AIR lab on SPC-X 2-Tier topology with RCP plugin
 
-The purpose of this AIR lab is to provide a BCM environment with cumulus switches and compute nodes attached to them and demonstrate powerful features of BCM. Therefore it is a self education enviroment as well as a demo enviroment. 
+The purpose of this AIR lab is to provide a BCM managed environment with SPC-X 2-Tier topology, built with 2 Scalable Units.
+Therefore, there are 4 spine and 8 leaf switches as SPC-X reference architecture (1.3) and 6 compute nodes attached to them and demonstrate powerful features of BCM and RCP plugin. Additonally we have another VM that would make the run.ai K8S cluster.
 
 The lab is based on the following topology:
-![bcm-air-poc](bcm-air-poc.svg)  
+![bcm-air-poc](BCM_RCP_SPC-X_1.3.png)  
 
- 
+## List of Nodes
+
+| Node name       | interface | IP address        |  MAC address        |
+| --------------- | --------- |------------------ |-------------------- |
+| oob-mgmt-server | eth1      |  192.168.200.1    | random              |
+| bcm-headnode0   | eth0      |  192.168.200.254  | 44:38:39:22:aa:10   |
+| leaf-su00-r0    | eth0      |  192.168.200.20   | 44:38:39:22:aa:40   |
+| leaf-su00-r1    | eth0      |  192.168.200.21   | 44:38:39:22:aa:41   |
+| leaf-su00-r2    | eth0      |  192.168.200.22   | 44:38:39:22:aa:42   |
+| leaf-su00-r3    | eth0      |  192.168.200.23   | 44:38:39:22:aa:43   |
+| leaf-su01-r0    | eth0      |  192.168.200.24   | 44:38:39:22:aa:44   |
+| leaf-su01-r1    | eth0      |  192.168.200.25   | 44:38:39:22:aa:45   |
+| leaf-su01-r2    | eth0      |  192.168.200.26   | 44:38:39:22:aa:46   |
+| leaf-su01-r3    | eth0      |  192.168.200.27   | 44:38:39:22:aa:47   |
+| spine-s00       | eth0      |  192.168.200.28   | 44:38:39:22:aa:48   |
+| spine-s01       | eth0      |  192.168.200.29   | 44:38:39:22:aa:49   |
+| spine-s02       | eth0      |  192.168.200.30   | 44:38:39:22:aa:4a   |
+| spine-s03       | eth0      |  192.168.200.31   | 44:38:39:22:aa:4b   |
+| hgx-su00-h00    | eth0      |  192.168.200.14   | 44:38:39:22:aa:20   |
+| hgx-su00-h01    | eth0      |  192.168.200.15   | 44:38:39:22:aa:21   |
+| hgx-su00-h02    | eth0      |  192.168.200.16   | 44:38:39:22:aa:22   |
+| hgx-su01-h00    | eth0      |  192.168.200.17   | 44:38:39:22:aa:23   |
+| hgx-su01-h01    | eth0      |  192.168.200.18   | 44:38:39:22:aa:24   |
+| hgx-su01-h02    | eth0      |  192.168.200.19   | 44:38:39:22:aa:25   |
+| run-ai-master   | eth0      |  192.168.200.3    | 44:38:39:22:aa:26   |
+| netq-ts         | eth0      |  192.168.200.250  | 44:38:39:22:aa:11   |
+
 ## Access credentials for nodes
 
 | Node name       | username  | Password          |
 | --------------- | --------- |------------------ |
-| oob-mgmt-server | ubuntu    |  bcm-air-poc      |
-| leaf01          | cumulus   |  CumulusLinux!    |
-| leaf02          | cumulus   |  CumulusLinux!    |
-| compute0        | root      |  bcm-air-poc      |
-| compute1        | root      |  bcm-air-poc      |
-| compute2        | root      |  bcm-air-poc      |
-| ubuntu0         | ubuntu    |  nvidia           |
-| bcm-headnode0   | root      |  bcm-air-poc      |  
+| oob-mgmt-server | ubuntu    | nvidia            |
+| bcm-headnode0   | ubuntu    | nvidia            |
+| leaf-su00-r0    | cumulus   | Cumu1usLinux!     |
+| leaf-su00-r1    | cumulus   | Cumu1usLinux!     |
+| leaf-su00-r2    | cumulus   | Cumu1usLinux!     |
+| leaf-su00-r3    | cumulus   | Cumu1usLinux!     |
+| leaf-su01-r0    | cumulus   | Cumu1usLinux!     |
+| leaf-su01-r1    | cumulus   | Cumu1usLinux!     |
+| leaf-su01-r2    | cumulus   | Cumu1usLinux!     |
+| leaf-su01-r3    | cumulus   | Cumu1usLinux!     |
+| spine-s00       | cumulus   | Cumu1usLinux!     |
+| spine-s01       | cumulus   | Cumu1usLinux!     |
+| spine-s02       | cumulus   | Cumu1usLinux!     |
+| spine-s03       | cumulus   | Cumu1usLinux!     |
+| hgx-su00-h00    | root      | 3tango            |
+| hgx-su00-h01    | ubuntu    | nvidia            |
+| hgx-su00-h02    | ubuntu    | nvidia            |
+| hgx-su01-h00    | root      | 3tango            |
+| hgx-su01-h01    | ubuntu    | nvidia            |
+| hgx-su01-h02    | ubuntu    | nvidia            |
+| run-ai-master   | ubuntu    | nvidia            |
+| netq-ts         | nvidia    | nvidia            |
 
-## List of Nodes
 
-| Node name     | interface | IP address        |  MAC address        |
-| ------------- | --------- |------------------ |-------------------- |
-| ubuntu0       | eth0      |  192.168.200.10   | 44:38:39:22:AA:01   |
-| leaf01        | eth0      |  192.168.200.12   | 44:38:39:22:AA:02   |
-| leaf02        | eth0      |  192.168.200.13   | 44:38:39:22:AA:03   |
-| compute0      | eth0      |  192.168.200.14   | 44:38:39:22:AA:04   |
-| compute1      | eth0      |  192.168.200.15   | 44:38:39:22:AA:05   |
-| compute2      | eth0      |  192.168.200.16   | 44:38:39:22:AA:06   |
-| bcm-headnode0 | eth0      |  192.168.200.254  | random              |
+In order to start and pre-configure the lab first we need to clone this repository:
+```
+git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc.git
+```
+
+Enter the folder containing the repository and switch to `cloud-init` branch:
+
+```
+cd bcm_air_poc
+git checkout cloud-init
+```
+
+Before proceeding with the lab, please bear in mind that this lab (due to licensing availablility) can only run on INTERNAL AIR environment.  
+Please make sure that you have an active API key for `air-inside.nvidia.com`.
+
+If you need to make any modifications in the ZTP routine, please edit `ZTP_gen.py` to reflect the changes. And run the script as:  
+`python3 ZTP_gen.py --dot_file bcm_rcp_spcx.dot`
+
+This will output two ZTP files `ztp_0_start.sh` and `ztp_1_end.sh` which will be amended to BCM ZTP file later on during BCM installation.
+
+In order to configure and start the AIR lab, we need to create a python virtual envrionment and install air_sdk module on it.  
+Under the repository folder:
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install air-sdk
+```
+Detailed information can be found : [AIR SDK documentation](https://docs.nvidia.com/networking-ethernet-software/nvidia-air/Air-Python-SDK/)
+
+After that we are ready to execute python scripts that will interact with AIR environment and create the topology:
+```
+python3 start_sim.py --username <air_username> --api_key <air_api_key> --air_env [INTERNAL] --dot_file bcm_rcp_spcx.dot
+```
+This will configure and start the AIR lab. The script will output some important information that will come in handy later during the lab:
+
+- Simulation ID
+- Netq AIR username
+- Netq AIR password
+
+When the lab is provisioned on AIR and it's in LOADED state, please enable SSH service for oob-mgmt-server and HTTPS service (on port 8081) for bcm-headnode.
+At this stage you will be able to login to oob-mgmt-server using SSH public key authentication. Your public key must be added in AIR and your local SSH client application (e.g. PuTTY) must have your private key. At first login oob-mgmt-server will ask your to change default `nvidia` password and will disconnect. Second time you start a session using public key authentication, you will be able to login.
+However, due to some challenges we had with BCM ansible-installer playbook, we had to disable `eth0` local interface on `bcm-headnode0`. This interface and IP address on this interface will be configured during installation.
+Therefore to start BCM11 installation, you must login to `bcm-headnode0` via console.  
+Start a console connection to `bcm-headnode0` and login with the credentials given above.
+After logging in, become `root` and check if `cloud-init` successfully created the following 4 files:  
+
+```
+root@bcm-headnode0:~# ls -al
+total 176
+drwx------  8 root root   4096 Oct  8 18:39 .
+drwxr-xr-x 25 root root   4096 Oct  8 18:39 ..
+drwxr-xr-x  5 root root   4096 Oct  8 18:20 .ansible
+-rw-------  1 root root     82 Oct  8 18:39 .bash_history
+-rw-r--r--  1 root root   3508 Oct  8 18:25 .bashrc
+drwxr-xr-x  3 root root   4096 Oct  8 18:27 .cache
+drwxr-xr-x  3 root root   4096 Oct  9 09:02 .cm
+-rw-r--r--  1 root root    327 Nov 17  2024 .emacs
+-rw-r--r--  1 root root    103 Nov 17  2024 .ldaprc
+-rw-r--r--  1 root root   2276 Nov 17  2024 .nag.sh
+-rw-r--r--  1 root root    161 Apr 22  2024 .profile
+drwx------  2 root root   4096 Oct  8 18:34 .ssh
+-rw-r--r--  1 root root   2727 Oct  8 18:16 bcm_device.conf <==== 1. bcm device config file
+-rwxr-xr-x  1 root root   2762 Oct  8 18:16 bcm_install.sh  <==== 2. bcm installer shell script
+-rw-r--r--  1 root root   2733 Oct  8 18:16 ztp_0_start.sh  <==== 3. ztp script file1
+-rw-r--r--  1 root root    137 Oct  8 18:16 ztp_1_end.sh    <==== 4. ztp script file2
+```
+Execute bcm installer from the same folder while logged in as `root` user:  
+```
+root@bcm-headnode0:~# ./bcm_install.sh
+```
+It will take roughly 30-40 minutes for the script to complete installation.
+
+
+```
+python3 air_node_reset.py --username <air_username> --api_key <air_api_key> --air_env [INTERNAL] --simulation_id <simulation_id> --node [all|node_name](except oob-mgmt-server|oob-mgmt-switch|bcm-headnode0)
+```
+
+
+
 
 
 `cmsh` command line arguments to configure the nodes above. This step has already been performed.
