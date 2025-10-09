@@ -137,6 +137,8 @@ root@bcm-headnode0:~# ./bcm_install.sh
 It will take roughly 30-40 minutes for the script to complete installation. At the end of the installation, you should see a text indicating installation is successful:
 "BCM11 ansible installation is successful"
 
+- Reboot bcm-headnode0 after successful installation.
+
 If there was a problem during installation, you will see:
 "BCM11 ansible installation is unsuccessful. Please fix the problem and try again."
 
@@ -185,8 +187,6 @@ Switch           spine-s03        44:38:39:22:AA:4B                   192.168.20
 
 ```
 
-### NOTE : After starting lab simulation, if compute nodes do not come up, please RESET compute node VMs from AIR interface, under "Actions" dropdown.
-
 
 <!-- AIR:page -->
 
@@ -202,25 +202,53 @@ https://<worker_url>:<tcp_port>/base-view
 ```
 <!-- AIR:page -->
 
-### ANSIBLE based cdrom installation
-For ansible based cdrom installation of BCM headnode on Ubuntu2204, please follow the guideline from below link:
+### Installing RCP plugin for BCM
+
+Take the latest version of RCP plugin for BCM, `bcm-spectrum-x_latest.deb`. Upload the file on BCM headnode using SCP. First copy the file to `oob-mgmt-server`, then copy it to `bcm-headnode0`.
+
+According to RCP plugin installation instructions, before the installation the following folders must be created manually:
+- sudo mkdir -p /var/spectrumx/files 
+- sudo mkdir -p /var/spectrumx/inventory
+- sudo mkdir -p /var/spectrumx/images
+- sudo mkdir -p /var/spectrumx/config
+- sudo vi /var/spectrumx/inventory/inventory.yaml
 ```
-https://gitlab-master.nvidia.com/moshele/bcm-air-installer/-/tree/main/playbooks/non-cloud?ref_type=heads
+hosts:
+  - hgx-su00-h00
+  - hgx-su00-h01
+  - hgx-su00-h02
+  - hgx-su01-h00
+  - hgx-su01-h01
+  - hgx-su01-h02
+ 
+leafs:
+  - leaf-su00-r0
+  - leaf-su00-r1
+  - leaf-su00-r2
+  - leaf-su00-r3
+  - leaf-su01-r0
+  - leaf-su01-r1
+  - leaf-su01-r2
+  - leaf-su01-r3
+ 
+spines:
+  - spine-s00
+  - spine-s01
+  - spine-s02
+  - spine-s03
 
 ```
 
-### air gapped installation
-By default BCM provides a public (on internet) repository via the ZTP script it distributes to Cumulus Switches. Therefore the switch must have internet access from its out-of-band management network (mgmt VRF) in order to install cm-lite-daemon during ZTP based onboarding process.
-In order to have an air gapped environment and use BCM headnode as package repository for cm-lite-daemon without internet access, following commands must be run on BCM headnode.
-
+Download DOCA fw images for hardware installation
 ```
-. /etc/profile.d/modules.sh
-module load cm-image
-mkdir -p /mnt/dvd
-mount /dev/sr1 /mnt/dvd                 # /mnt/dvd is where BCM installation iso image (cdrom) is mounted
-cm-lite-daemon-repo /mnt/dvd
+wget http://nbu-nfs.mellanox.com/auto/sw/release/doca/doca-host-repo/doca-repo-3.1.0_gb300/doca-repo-3.1.0-091516/artifacts-do_not_copy/ubuntu22.04-x86_64/doca-spcx-cc_3.1.0105-1_amd64.deb
+wget http://nbu-nfs.mellanox.com/auto/sw/release/doca/doca-host-repo/doca-repo-3.1.0_gb300/doca-repo-3.1.0-091513/doca-host_3.1.0-091513-25.07-ubuntu2204_amd64.deb
 ```
 
-# Cloud-init branch, execute start_lab script:
-
-python3 start_sim.py --username <AIR_user_name> --api_key <AIR_API_KEY> --air_env INTERNAL --dot_file <DOTFILE_NAME>
+Download cumulus image file for BCM from:
+```
+wget http://tetrabuild-1.mvlab.labs.mlnx/CumulusLinux-5.14.0_release/latest-vx-qa-amd64/images/cumulus-linux-vx-amd64.bin
+```
+sudo dpkg -i bcm-spectrum-x_latest.deb
+module load bcm-spectrum-x 
+bcm-spectrum-x
