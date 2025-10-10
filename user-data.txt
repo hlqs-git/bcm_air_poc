@@ -244,20 +244,14 @@ write_files:
             dhcp4: true
   - source:
       uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/bcm-spectrum-x_latest.deb?ref_type=heads&inline=false
-      headers:
-        User-Agent: cloud-init on BCM AIR lab
     path: /root/bcm-spectrum-x_latest.deb
     permissions: '0755'
   - source:
       uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/bcm_install.sh?ref_type=heads&inline=false
-      headers:
-        User-Agent: cloud-init on BCM AIR lab
     path: /root/bcm_install2.sh
     permissions: '0755'
   - source:
-    headers:
       uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/bcm_device.conf?ref_type=heads&inline=false
-        User-Agent: cloud-init on BCM AIR lab
     path: /root/bcm_device2.conf
     permissions: '0644'
 
