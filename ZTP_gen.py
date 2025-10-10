@@ -92,9 +92,10 @@ nv set service ntp mgmt server 4.cumulusnetworks.pool.ntp.org iburst on
             ''')    
     
 
-            search_str = "role=\"spine\""
-            find_hostname_from_role(arg_dot_file, search_str)
-            search_str = "role=\"leaf\""
+#            search_str = "role=\"spine\""
+#            find_hostname_from_role(arg_dot_file, search_str)
+#            search_str = "role=\"leaf\""
+            search_str = "os=\"cumulus-vx-"
             find_hostname_from_role(arg_dot_file, search_str)
             for hostname in HOST_MAC:
                 find_MAC_from_hostname(arg_dot_file, hostname)

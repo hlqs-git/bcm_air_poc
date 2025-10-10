@@ -3,29 +3,13 @@ import sys
 import json
 import argparse
 import time
-#import yaml
-from air_sdk import AirApi
+from air_sdk import AirApi as AirApiV1
+#from air_sdk.v2 import AirApi  # Imports the V2 SDK
 from datetime import datetime, timedelta
 import requests
 import ast
+import re
 
-
-user_data_filePath = 'user-data.txt'
-meta_data_filePath = 'meta-data.txt'
-name_simulation = f"BCM RCP SPC-X 1.3"
-expires = "false"
-sleep = "false"
-#expires_at = get_time_delta(48)
-ZTP_FILE = "ztp_generated.sh"
-#network_config_filePath = 'network-config.txt'
-#dot_file_path = 'test-bcm.dot'
-
-
-
-
-#air = AirApi(api_url=AIR_EXT_URL_PATH, username=USER, password=API_TOKEN_EXT,)
-DIAGRAM_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/bcm-air-poc.svg?token=GHSAT0AAAAAADCAII5PIM6ZB55GIJKZLFGWZ7YX2KQ"
-DOC_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/README_AIR_LAB.md?token=GHSAT0AAAAAADCAII5PRSMBVQOXL3WUZJI4Z7YXZKQ"
 
 def drop_file_with_file_executor(node, src_filename, target_filename, post_cmd):
     data = {}
@@ -67,6 +51,18 @@ def get_simulation_node(air, sim_id, nodestr):
 
     return simulation_node
 
+user_data_filePath = 'user-data.txt'
+meta_data_filePath = 'meta-data.txt'
+name_simulation = f"BCM RCP SPC-X 1.3"
+expires = "true"
+sleep = "false"
+#expires_at = get_time_delta(48)
+ZTP_FILE = "ztp_generated.sh"
+#network_config_filePath = 'network-config.txt'
+#dot_file_path = 'test-bcm.dot'
+#air = AirApi(api_url=AIR_EXT_URL_PATH, username=USER, password=API_TOKEN_EXT,)
+DIAGRAM_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/bcm-air-poc.svg?token=GHSAT0AAAAAADCAII5PIM6ZB55GIJKZLFGWZ7YX2KQ"
+DOC_URL = f"https://raw.githubusercontent.com/berkink-nvidia-com/bcm-ansible-installer/refs/heads/main/README_AIR_LAB.md?token=GHSAT0AAAAAADCAII5PRSMBVQOXL3WUZJI4Z7YXZKQ"
 
 
 def main():
@@ -92,19 +88,54 @@ def main():
         if AIR_ENV == "INTERNAL":
             org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
             AIR_URL = 'https://air-inside.nvidia.com/api/'
-    air = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
+
+    air = AirApiV1(api_url=AIR_URL, username=USER, password=API_TOKEN,)
     air.client.default_read_timeout = 240
+    
     with open(ZTP_FILE, "r+") as file:
       ztp_contents = file.read()
+
+    extension = dot_file_path.split(".")
+    extension = extension[1]
+
     try:
       #simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
-      simulation = air.simulations.create(topology_data=dot_file_path, name=name_simulation, start=False, sleep=sleep, expires=expires, title=name_simulation, organization=org_id, ztp_script=ztp_contents,)
-      simulation.topology.update(diagram_url=DIAGRAM_URL, documentation=DOC_URL)
-      simulation.topology.refresh()
-      simulation_id = simulation.id
+        if extension == "dot":
+            simulation = air.simulations.create(
+                topology_data=dot_file_path, 
+                name=name_simulation, 
+                start=False, 
+                sleep=sleep, 
+                expires=expires, 
+                title=name_simulation, 
+                organization=org_id, 
+                ztp_script=ztp_contents,
+                )
+            simulation.topology.update(
+                diagram_url=DIAGRAM_URL, 
+                documentation=DOC_URL
+                )
+            simulation.topology.refresh()
+        elif extension == "json":
+            manifest_path = dot_file_path
+            with open(manifest_path, "r") as manifest_file:
+                manifest_data = json.load(manifest_file)
+            simulation = air.simulations.create_from(
+                title=name_simulation,
+                format=manifest_data.get("format"),
+                ztp=ztp_contents,
+                organization=org_id,
+                content=manifest_data.get("content")
+                )
+            simulation.update(
+                documentation=DOC_URL,
+                )
+        else:
+            print("This is not a dot file")
     except:
-      print("Unexpected response trying to create a new simulation from the topology object")
-      raise
+        print("Unexpected response trying to create a new simulation from the topology object")
+        raise
+    simulation_id = simulation.id
     bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
     OOB_NODE = get_simulation_node(air, simulation_id, "oob-mgmt-server")
     #with open(cloud_init_filePath, "r+") as file:

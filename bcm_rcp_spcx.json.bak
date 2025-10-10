@@ -1,0 +1,488 @@
+"bcm-headnode0" [function="server" cdrom="bcm-11.0-ubuntu2404.iso" os="generic/ubuntu2404" memory="16384" cpu="4" cpu_mode="host-model" storage="250" mgmt_ip="192.168.200.254"]
+"leaf-su00-r0" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.20"]
+"leaf-su00-r1" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.21"]
+"leaf-su00-r2" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.22"]
+"leaf-su00-r3" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.23"]
+"leaf-su01-r0" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.24"]
+"leaf-su01-r1" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.25"]
+"leaf-su01-r2" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.26"]
+"leaf-su01-r3" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="leaf" mgmt_ip="192.168.200.27"]
+"spine-s00" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.28"]
+"spine-s01" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.29"]
+"spine-s02" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.30"]
+"spine-s03" [os="cumulus-vx-5.14.0" memory="2048" cpu="2" model="SN5600" role="spine" mgmt_ip="192.168.200.31"]
+"hgx-su00-h00" [function="server" memory="2048" cpu="2" os="pxe" boot="network" cpu_mode="host-model" storage="100" mgmt_ip="192.168.200.14"]
+"hgx-su00-h01" [function="server" memory="2048" os="generic/ubuntu2404" storage="100" mgmt_ip="192.168.200.15"]
+{
+  "nodes": {
+    "bcm-headnode0": {
+                "nic_model": "virtio",
+                "cpu": 4,
+                "memory": 16384,
+                "storage": 250,
+                "os": "generic/ubuntu2404",
+                "cdrom": "bcm-11.0-ubuntu2404.iso",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.254",
+                "management_mac": "44:38:39:22:aa:10",
+                "cpu_options": [],
+                "storage_pci": {}
+            },
+    "run-ai-master": {
+                "nic_model": "virtio",
+                "cpu": 4,
+                "memory": 16384,
+                "storage": 250,
+                "os": "generic/ubuntu2404",
+                "cdrom": "bcm-11.0-ubuntu2404.iso",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.3",
+                "management_mac": "44:38:39:22:aa:26",
+                "cpu_options": [],
+                "storage_pci": {}
+            },
+    "leaf-su00-r0": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.20",
+                "management_mac": "44:38:39:22:aa:40",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su00-r1": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.21",
+                "management_mac": "44:38:39:22:aa:41",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su00-r2": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.22",
+                "management_mac": "44:38:39:22:aa:42",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su00-r3": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.23",
+                "management_mac": "44:38:39:22:aa:43",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su01-r0": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.24",
+                "management_mac": "44:38:39:22:aa:44",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su01-r1": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.25",
+                "management_mac": "44:38:39:22:aa:45",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su01-r2": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.26",
+                "management_mac": "44:38:39:22:aa:46",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "leaf-su01-r3": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.27",
+                "management_mac": "44:38:39:22:aa:47",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "spine-s00": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.28",
+                "management_mac": "44:38:39:22:aa:48",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "spine-s01": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.29",
+                "management_mac": "44:38:39:22:aa:49",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "spine-s02": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.30",
+                "management_mac": "44:38:39:22:aa:4a",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "spine-s03": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 4096,
+                "storage": 10,
+                "os": "cumulus-vx-5.14.0",
+                "role": "leaf",
+                "model": "SN5600",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.31",
+                "management_mac": "44:38:39:22:aa:4b",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "hgx-su00-h00": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 2048,
+                "storage": 100,
+                "os": "pxe",
+                "boot": "network",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": true,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.14",
+                "management_mac": "44:38:39:22:aa:20",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "hgx-su00-h01": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 2048,
+                "storage": 100,
+                "os": "generic/ubuntu2404",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.15",
+                "management_mac": "44:38:39:22:aa:21",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "hgx-su00-h02": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 2048,
+                "storage": 100,
+                "os": "generic/ubuntu2404",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.16",
+                "management_mac": "44:38:39:22:aa:22",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "hgx-su01-h00": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 2048,
+                "storage": 100,
+                "os": "pxe",
+                "boot": "network",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": true,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.17",
+                "management_mac": "44:38:39:22:aa:23",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "hgx-su01-h01": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 2048,
+                "storage": 100,
+                "os": "generic/ubuntu2404",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.18",
+                "management_mac": "44:38:39:22:aa:24",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+    "hgx-su01-h02": {
+                "nic_model": "virtio",
+                "cpu": 2,
+                "memory": 2048,
+                "storage": 100,
+                "os": "generic/ubuntu2404",
+                "role": "server",
+                "features": {
+                    "uefi": false,
+                    "tpm": false
+                },
+                "pxehost": false,
+                "secureboot": false,
+                "oob": false,
+                "emulation_type": null,
+                "network_pci": {},
+                "management_ip": "192.168.200.19",
+                "management_mac": "44:38:39:22:aa:25",
+                "cpu_options": [],
+                "storage_pci": {}
+    },
+  },
+  "links": [
+            [
+                {
+                    "interface": "swp51",
+                    "node": "leaf01",
+                    "mac": "48:b0:2d:86:bf:72",
+                    "network_pci": null
+                },
+                {
+                    "interface": "swp1",
+                    "node": "spine01",
+                    "mac": "48:b0:2d:18:85:87",
+                    "network_pci": null,
+                    "interface_role": null,
+                    "scalable_unit": null
+                }
+            ]
+  ],
+  "oob": {
+            "nodes": {
+                "oob-mgmt-server": {
+                    "cpu": 2,
+                    "memory": 2048,
+                    "storage": 10,
+                },
+                "oob-mgmt-switch": {
+                    "cpu": 1,
+                    "memory": 2048,
+                    "storage": 10,
+                }
+            },
+            "enable_dhcp": true
+  }
+}
