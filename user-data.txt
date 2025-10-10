@@ -58,178 +58,6 @@ mounts:
 - [ /dev/sr0, /mnt/dvd, auto, "defaults,nofail", "0", "0" ]
 
 write_files:
-  - encoding: b64
-    path: /root/bcm_device.conf
-    owner: root:root
-    permissions: '0644'
-    content: |
-      cGFydGl0aW9uCnVzZSBiYXNlCnNldCB0aW1lc2VydmVycyAwLmN1bXVsdXNuZXR3b3Jrcy5wb29s
-      Lm50cC5vcmcKY29tbWl0CmV4aXQKZGV2aWNlCnVzZSBub2RlMDAxCnJlbW92ZQpjb21taXQKZGV2
-      aWNlIGFkZCBzd2l0Y2ggbGVhZi1zdTAwLXIwIDE5Mi4xNjguMjAwLjIwCnNldCBtYWMgNDQ6Mzg6
-      Mzk6MjI6QUE6NDAKc2V0IGRpc2FibGVzbm1wIHllcwpzZXQgaGFzY2xpZW50ZGFlbW9uIHllcwp6
-      dHBzZXR0aW5ncwpzZXQgZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRj
-      aCBsZWFmLXN1MDAtcjEgMTkyLjE2OC4yMDAuMjEKc2V0IG1hYyA0NDozODozOToyMjpBQTo0MQpz
-      ZXQgZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApz
-      ZXQgZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBsZWFmLXN1MDAt
-      cjIgMTkyLjE2OC4yMDAuMjIKc2V0IG1hYyA0NDozODozOToyMjpBQTo0MgpzZXQgZGlzYWJsZXNu
-      bXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBp
-      IHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBsZWFmLXN1MDAtcjMgMTkyLjE2OC4y
-      MDAuMjMKc2V0IG1hYyA0NDozODozOToyMjpBQTo0MwpzZXQgZGlzYWJsZXNubXAgeWVzCnNldCBo
-      YXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpjb21taXQK
-      ZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBsZWFmLXN1MDEtcjAgMTkyLjE2OC4yMDAuMjQKc2V0IG1h
-      YyA0NDozODozOToyMjpBQTo0NApzZXQgZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVt
-      b24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2Ug
-      YWRkIHN3aXRjaCBsZWFmLXN1MDEtcjEgMTkyLjE2OC4yMDAuMjUKc2V0IG1hYyA0NDozODozOToy
-      MjpBQTo0NQpzZXQgZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNl
-      dHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBs
-      ZWFmLXN1MDEtcjIgMTkyLjE2OC4yMDAuMjYKc2V0IG1hYyA0NDozODozOToyMjpBQTo0NgpzZXQg
-      ZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQg
-      ZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBsZWFmLXN1MDEtcjMg
-      MTkyLjE2OC4yMDAuMjcKc2V0IG1hYyA0NDozODozOToyMjpBQTo0NwpzZXQgZGlzYWJsZXNubXAg
-      eWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHll
-      cwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBzcGluZS1zMDAgMTkyLjE2OC4yMDAuMjgK
-      c2V0IG1hYyA0NDozODozOToyMjpBQTo0OApzZXQgZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGll
-      bnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApk
-      ZXZpY2UgYWRkIHN3aXRjaCBzcGluZS1zMDEgMTkyLjE2OC4yMDAuMjkKc2V0IG1hYyA0NDozODoz
-      OToyMjpBQTo0OQpzZXQgZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0
-      cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRj
-      aCBzcGluZS1zMDIgMTkyLjE2OC4yMDAuMzAKc2V0IG1hYyA0NDozODozOToyMjpBQTo0QQpzZXQg
-      ZGlzYWJsZXNubXAgeWVzCnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQg
-      ZW5hYmxlYXBpIHllcwpjb21taXQKZXhpdApkZXZpY2UgYWRkIHN3aXRjaCBzcGluZS1zMDMgMTky
-      LjE2OC4yMDAuMzEKc2V0IG1hYyA0NDozODozOToyMjpBQTo0QgpzZXQgZGlzYWJsZXNubXAgeWVz
-      CnNldCBoYXNjbGllbnRkYWVtb24geWVzCnp0cHNldHRpbmdzIApzZXQgZW5hYmxlYXBpIHllcwpj
-      b21taXQKZXhpdApkZXZpY2UgYWRkIFBoeXNpY2FsTm9kZSBoZ3gtc3UwMC1oMDAgMTkyLjE2OC4y
-      MDAuMTQKc2V0IG1hYyA0NDozODozOToyMjpBQToyMApjb21taXQKZXhpdApkZXZpY2UgYWRkIGdl
-      bmVyaWNkZXZpY2UgaGd4LXN1MDAtaDAxIDE5Mi4xNjguMjAwLjE1CnNldCBtYWMgNDQ6Mzg6Mzk6
-      MjI6QUE6MjEKY29tbWl0CmV4aXQKZGV2aWNlIGFkZCBnZW5lcmljZGV2aWNlIGhneC1zdTAwLWgw
-      MiAxOTIuMTY4LjIwMC4xNgpzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjIyCmNvbW1pdApleGl0CmRl
-      dmljZSBhZGQgUGh5c2ljYWxOb2RlIGhneC1zdTAxLWgwMCAxOTIuMTY4LjIwMC4xNwpzZXQgbWFj
-      IDQ0OjM4OjM5OjIyOkFBOjIzCmNvbW1pdApleGl0CmRldmljZSBhZGQgZ2VuZXJpY2RldmljZSBo
-      Z3gtc3UwMS1oMDEgMTkyLjE2OC4yMDAuMTgKc2V0IG1hYyA0NDozODozOToyMjpBQToyNApjb21t
-      aXQKZXhpdApkZXZpY2UgYWRkIGdlbmVyaWNkZXZpY2UgaGd4LXN1MDEtaDAyIDE5Mi4xNjguMjAw
-      LjE5CnNldCBtYWMgNDQ6Mzg6Mzk6MjI6QUE6MjUKY29tbWl0CmV4aXQKZGV2aWNlIGFkZCBnZW5l
-      cmljZGV2aWNlIHJ1bi1haS1tYXN0ZXIgMTkyLjE2OC4yMDAuMwpzZXQgbWFjIDQ0OjM4OjM5OjIy
-      OkFBOjI2CmNvbW1pdApleGl0CmRldmljZSBhZGQgZ2VuZXJpY2RldmljZSBuZXRxLXRzIDE5Mi4x
-      NjguMjAwLjI1MApzZXQgbWFjIDQ0OjM4OjM5OjIyOkFBOjExCmNvbW1pdApleGl0
-  - encoding: b64
-    path: /root/ztp_0_start.sh
-    owner: root:root
-    permissions: '0644'
-    content: |
-      CmVjaG8gIlt6dHA6c3RhcnRdIgoKU1NIX1VSTD0iaHR0cDovLzE5Mi4xNjguMjAwLjEvYXV0aG9y
-      aXplZF9rZXlzIgojIFVuY29tbWVudCB0byBzZXR1cCBTU0gga2V5IGF1dGhlbnRpY2F0aW9uIGZv
-      ciBBbnNpYmxlCm1rZGlyIC1wIC9ob21lL2N1bXVsdXMvLnNzaAp3Z2V0IC1xTyAvaG9tZS9jdW11
-      bHVzLy5zc2gvYXV0aG9yaXplZF9rZXlzICRTU0hfVVJMCgplY2hvICJjaGFuZ2luZyBwYXNzd29y
-      ZCIKbnYgc2V0IHN5c3RlbSBhYWEgdXNlciBjdW11bHVzIHBhc3N3b3JkICdDdW11MXVzTGludXgh
-      JwpudiBzZXQgc2VydmljZSBudHAgbWdtdCBzZXJ2ZXIgNC5jdW11bHVzbmV0d29ya3MucG9vbC5u
-      dHAub3JnIGlidXJzdCBvbgogICAgICAgICAgICAKTUFDX0FERFI9JChjYXQgL3N5cy9jbGFzcy9u
-      ZXQvZXRoMC9hZGRyZXNzKQpzcGluZV9zMDA9NDQ6Mzg6Mzk6MjI6YWE6NDgKc3BpbmVfczAxPTQ0
-      OjM4OjM5OjIyOmFhOjQ5CnNwaW5lX3MwMj00NDozODozOToyMjphYTo0YQpzcGluZV9zMDM9NDQ6
-      Mzg6Mzk6MjI6YWE6NGIKbGVhZl9zdTAwX3IwPTQ0OjM4OjM5OjIyOmFhOjQwCmxlYWZfc3UwMF9y
-      MT00NDozODozOToyMjphYTo0MQpsZWFmX3N1MDBfcjI9NDQ6Mzg6Mzk6MjI6YWE6NDIKbGVhZl9z
-      dTAwX3IzPTQ0OjM4OjM5OjIyOmFhOjQzCmxlYWZfc3UwMV9yMD00NDozODozOToyMjphYTo0NAps
-      ZWFmX3N1MDFfcjE9NDQ6Mzg6Mzk6MjI6YWE6NDUKbGVhZl9zdTAxX3IyPTQ0OjM4OjM5OjIyOmFh
-      OjQ2CmxlYWZfc3UwMV9yMz00NDozODozOToyMjphYTo0NwppZiBbWyAiJE1BQ19BRERSIiA9ICIk
-      c3BpbmVfczAwIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBzcGluZS1zMDAK
-      ICAgIGVjaG8gInNwaW5lLXMwMCIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIkc3BpbmVfczAxIiBd
-      XTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBzcGluZS1zMDEKICAgIGVjaG8gInNw
-      aW5lLXMwMSIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIkc3BpbmVfczAyIiBdXTsgdGhlbgogICAg
-      bnYgc2V0IHN5c3RlbSBob3N0bmFtZSBzcGluZS1zMDIKICAgIGVjaG8gInNwaW5lLXMwMiIKZWxp
-      ZiBbWyAiJE1BQ19BRERSIiA9ICIkc3BpbmVfczAzIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3Rl
-      bSBob3N0bmFtZSBzcGluZS1zMDMKICAgIGVjaG8gInNwaW5lLXMwMyIKZWxpZiBbWyAiJE1BQ19B
-      RERSIiA9ICIkbGVhZl9zdTAwX3IwIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFt
-      ZSBsZWFmLXN1MDAtcjAKICAgIGVjaG8gImxlYWYtc3UwMC1yMCIKZWxpZiBbWyAiJE1BQ19BRERS
-      IiA9ICIkbGVhZl9zdTAwX3IxIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBs
-      ZWFmLXN1MDAtcjEKICAgIGVjaG8gImxlYWYtc3UwMC1yMSIKZWxpZiBbWyAiJE1BQ19BRERSIiA9
-      ICIkbGVhZl9zdTAwX3IyIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBsZWFm
-      LXN1MDAtcjIKICAgIGVjaG8gImxlYWYtc3UwMC1yMiIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIk
-      bGVhZl9zdTAwX3IzIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBsZWFmLXN1
-      MDAtcjMKICAgIGVjaG8gImxlYWYtc3UwMC1yMyIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIkbGVh
-      Zl9zdTAxX3IwIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBsZWFmLXN1MDEt
-      cjAKICAgIGVjaG8gImxlYWYtc3UwMS1yMCIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIkbGVhZl9z
-      dTAxX3IxIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBsZWFmLXN1MDEtcjEK
-      ICAgIGVjaG8gImxlYWYtc3UwMS1yMSIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIkbGVhZl9zdTAx
-      X3IyIiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBsZWFmLXN1MDEtcjIKICAg
-      IGVjaG8gImxlYWYtc3UwMS1yMiIKZWxpZiBbWyAiJE1BQ19BRERSIiA9ICIkbGVhZl9zdTAxX3Iz
-      IiBdXTsgdGhlbgogICAgbnYgc2V0IHN5c3RlbSBob3N0bmFtZSBsZWFmLXN1MDEtcjMKICAgIGVj
-      aG8gImxlYWYtc3UwMS1yMyIKZmkKCm52IGNvbmZpZyBhcHBseSAteQoKIyBVbmNvbW1lbnQgdG8g
-      bWFrZSB1c2VyIGN1bXVsdXMgcGFzc3dvcmRsZXNzIHN1ZG8KZWNobyAiY3VtdWx1cyBBTEw9KEFM
-      TCkgTk9QQVNTV0Q6QUxMIiA+IC9ldGMvc3Vkb2Vycy5kLzEwX2N1bXVsdXMKCiMgVW5jb21tZW50
-      IHRvIGVuYWJsZSBhbGwgZGViaWFuIHNvdXJjZXMgJiBuZXRxIGFwcHMzIHJlcG8KI3NlZCAtaSAn
-      cy8jZGViL2RlYi9nJyAvZXRjL2FwdC9zb3VyY2VzLmxpc3QKI3dnZXQgLXFPIHB1YmtleSBodHRw
-      czovL2FwcHMzLmN1bXVsdXNuZXR3b3Jrcy5jb20vc2V0dXAvY3VtdWx1cy1hcHBzLWRlYi5wdWJr
-      ZXkKI2FwdC1rZXkgYWRkIHB1YmtleQojcm0gcHVia2V5CgojIFByZS1sb2dpbiBiYW5uZXIKY2F0
-      IDw8RU9UID4gL2V0Yy9pc3N1ZQohISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEh
-      ISEhISEhISEhISEhISEhIVxuCiAgIFdlbGNvbWUgdG8gXG4KICAgTG9naW4gd2l0aDogY3VtdWx1
-      cy9DdW11MXVzTGludXghXG4KISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEh
-      ISEhISEhISEhISEhISFcbgoKRU9UCmNwIC9ldGMvaXNzdWUgL2V0Yy9pc3N1ZS5uZXQKY2htb2Qg
-      NzU1IC9ldGMvaXNzdWUgL2V0Yy9pc3N1ZS5uZXQKICAgICAgICAgIAogICAgICAgICAgICAK
-  - encoding: b64
-    path: /root/ztp_1_end.sh
-    owner: root:root
-    permissions: '0644'
-    content: |
-      CgojIGV4Y2x1ZGUgL2V0Yy9ob3N0cyBmcm9tIG52dWUKI252IHNldCBzeXN0ZW0gY29uZmlnIGFw
-      cGx5IGlnbm9yZSAvZXRjL2hvc3RzCiNudiBjb25maWcgYXBwbHkgLXkgICAgICAKCmVjaG8gIlt6
-      dHA6ZW5kXSIKCiAgICAgICAgICAgIAo=
-  - encoding: b64
-    path: /root/bcm_install.sh
-    owner: root:root
-    permissions: '0755'
-    content: |
-      IyEvdXNyL2Jpbi9lbnYgIC1TICBiYXNoIC14dW8gcGlwZWZhaWwKCnN5c3RlbWN0bCBzdG9wIHVu
-      YXR0ZW5kZWQtdXBncmFkZXMKc3lzdGVtY3RsIGRpc2FibGUgLS1ub3cgdW5hdHRlbmRlZC11cGdy
-      YWRlcwpzZWQgLWkgJ3MvVW5hdHRlbmRlZC1VcGdyYWRlICIxIi9VbmF0dGVuZGVkLVVwZ3JhZGUg
-      IjAiL2cnIC9ldGMvYXB0L2FwdC5jb25mLmQvMjBhdXRvLXVwZ3JhZGVzCgplY2hvICdBY3F1aXJl
-      OjpGb3JjZUlQdjQgInRydWUiOycgfCBzdWRvIHRlZSAvZXRjL2FwdC9hcHQuY29uZi5kLzk5Zm9y
-      Y2UtaXB2NApwaXAgaW5zdGFsbCBQeU15U1FMIHB5dGhvbi1sZGFwCgpteXNxbF9zZWN1cmVfaW5z
-      dGFsbGF0aW9uIDw8RU9GCgp5CnkKM3RhbmdvCjN0YW5nbwp5Cm4KeQp5CkVPRgoKZ2l0IGNsb25l
-      IGh0dHBzOi8vZ2l0aHViLmNvbS9iZXJraW5rLW52aWRpYS1jb20vYmNtLWFuc2libGUtaW5zdGFs
-      bGVyLmdpdCAvaG9tZS91YnVudHUvYmNtLWFuc2libGUtaW5zdGFsbGVyCmNkIC9ob21lL3VidW50
-      dS9iY20tYW5zaWJsZS1pbnN0YWxsZXIKcHl0aG9uMyAtbSB2ZW52IHZlbnYKc291cmNlIHZlbnYv
-      YmluL2FjdGl2YXRlCnBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy1jb250cm9sLW5vZGUudHh0
-      CmV4cG9ydCBBTlNJQkxFX0xPR19QQVRIPS9yb290L2Fuc2libGVfbG9nLmxvZwphbnNpYmxlLWdh
-      bGF4eSBjb2xsZWN0aW9uIGluc3RhbGwgLXIgcmVxdWlyZW1lbnRzLnltbAphbnNpYmxlLXBsYXli
-      b29rIC1pIGludmVudG9yeS9ob3N0cyBwbGF5Ym9vay55bWwKCgpzeXN0ZW1jdGwgZW5hYmxlIHRm
-      dHBkLnNvY2tldApzeXN0ZW1jdGwgc3RhcnQgdGZ0cGQuc29ja2V0CmV4cG9ydCBNT0RVTEVTX1VT
-      RV9DT01QQVRfVkVSU0lPTj0xCmV4cG9ydCBNT0RVTEVQQVRIPS9jbS9sb2NhbC9tb2R1bGVmaWxl
-      czovY20vc2hhcmVkL21vZHVsZWZpbGVzCnNvdXJjZSAvY20vbG9jYWwvYXBwcy9lbnZpcm9ubWVu
-      dC1tb2R1bGVzL2N1cnJlbnQvaW5pdC9iYXNoCm1vZHVsZSBsb2FkIGNtc2gKbW9kdWxlIGxvYWQg
-      Y20taW1hZ2UKbWtkaXIgLXAgL21udC9kdmQKbW91bnQgL2Rldi9jZHJvbSAvbW50L2R2ZC8KY20t
-      bGl0ZS1kYWVtb24tcmVwbyAvbW50L2R2ZAoKIyBwZ3JlcCAteCBjbWQgPi9kZXYvbnVsbCAmJiBl
-      Y2hvICJQcm9jZXNzIGZvdW5kIiB8fCBlY2hvCiMgZ3JlcCBmYWlsZWQ9MCBhbnNpYmxlX2xvZy5s
-      b2cKQU5TSUJMRV9MT0c9Ii9yb290L2Fuc2libGVfbG9nLmxvZyIKU0VSVklDRT0iY21kIgppZiBw
-      Z3JlcCAteCAiJFNFUlZJQ0UiID4vZGV2L251bGwgJiYgZ3JlcCAtcSAiZmFpbGVkPTAiICRBTlNJ
-      QkxFX0xPRzsKdGhlbgogICAgZWNobyAiJFNFUlZJQ0UgaXMgcnVubmluZyBhbmQgaW5zdGFsbGF0
-      aW9uIGZpbmlzaGVkIHdpdGhvdXQgZXJyb3JzLiBFeGVjdXRpbmcgY29tbWFuZHMuLi4iCiAgICAj
-      IEluc2VydCBDdW11bHVzIFpUUCBzY3JpcHRzIGludG8gQkNNIHp0cCBzY2lwdCA6IGN1bXVsdXMt
-      enRwLnNoCiAgICBGSUxFPSIvY20vbG9jYWwvYXBwcy9jbWQvZXRjL2h0ZG9jcy9zd2l0Y2gvdGVt
-      cGxhdGUvY3VtdWx1cy16dHAuc2giCiAgICBpZiAvdXNyL2Jpbi9ncmVwIC1xICJNQUNfQUREUjE9
-      XCQoY2F0IFwvc3lzXC9jbGFzc1wvbmV0XC9ldGgwXC9hZGRyZXNzKSIgIiRGSUxFIjsgdGhlbgog
-      ICAgICAgIGVjaG8gIlpUUCBzY3JpcHQgaGFzIGFscmVhZHkgYmVlbiBtb2RpZmllZCIgIyAgd2Fz
-      IGZvdW5kLCBza2lwcGluZwogICAgZWxzZSAjICB3YXMgTk9UIGZvdW5kLCBleGVjdXRpbmcKICAg
-      ICAgICBzZWQgLWkgJy9lY2hvIFwiXFt6dHA6c3RhcnRcXVwiL3sKICAgICAgICAgICAgcy9lY2hv
-      IFwiXFt6dHA6c3RhcnRcXVwiLy9nCiAgICAgICAgICAgIHIgL3Jvb3QvenRwXzBfc3RhcnQuc2gK
-      ICAgICAgICB9JyAiJEZJTEUiCgogICAgICAgIHNlZCAtaSAnL2VjaG8gXCJcW3p0cDplbmRcXVwi
-      L3sKICAgICAgICAgICAgcy9lY2hvIFwiXFt6dHA6ZW5kXF1cIi8vZwogICAgICAgICAgICByIC9y
-      b290L3p0cF8xX2VuZC5zaAogICAgICAgIH0nICIkRklMRSIKICAgIGZpCgogICAgIyBETlNTRUMg
-      YW5kIG5hbWVkIGNvcnJlY3Rpb25zCiAgICBlY2hvICdkbnNzZWMtdmFsaWRhdGlvbiBubzsnID4g
-      L2V0Yy9iaW5kL25hbWVkLmNvbmYuZ2xvYmFsLm9wdGlvbnMuaW5jbHVkZQogICAgCiAgICBlY2hv
-      ICcKICAgIHNlcnZlciA4LjguOC44IHsKICAgIGVkbnMgbm87CiAgICB9OycgPiAvZXRjL2JpbmQv
-      bmFtZWQuY29uZi5pbmNsdWRlCgogICAgc3lzdGVtY3RsIHJlc3RhcnQgbmFtZWQKCiAgICAjIFBy
-      ZWNvbmZpZ3VyZSBCQ00gd2l0aCB0aGUgaG9zdHMKICAgIC9jbS9sb2NhbC9hcHBzL2NtZC9iaW4v
-      Y21zaCAtZiAvcm9vdC9iY21fZGV2aWNlLmNvbmYKCiAgICAjIFNldCBCQ00gR1VJIGFuZCBpbWFn
-      ZSByb290IHBhc3N3b3JkcwogICAgKHNsZWVwIDE7IGVjaG8geTsgc2xlZXAgMTsgZWNobyAzdGFu
-      Z287IHNsZWVwIDE7IGVjaG8gM3RhbmdvOyBzbGVlcCAxOyAgZWNobyB5OyBzbGVlcCAxOyBlY2hv
-      IDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7ICBlY2hvIHk7IHNsZWVwIDE7
-      IGVjaG8gICAgIDN0YW5nbzsgc2xlZXAgMTsgZWNobyAzdGFuZ287IHNsZWVwIDE7IGVjaG8gbikg
-      fCAvY20vbG9jYWwvYXBwcy9jbWQvc2Jpbi9jbS1jaGFuZ2UtcGFzc3dkCiAgICBlY2hvICIqKioi
-      CiAgICBlY2hvICIqKioiCiAgICBlY2hvICIqKioiCiAgICBlY2hvICJCQ00xMSBhbnNpYmxlIGlu
-      c3RhbGxhdGlvbiBpcyBzdWNjZXNzZnVsIgogICAgZWNobyAiKioqIgogICAgZWNobyAiKioqIgpl
-      bHNlCiAgICBlY2hvICIkU0VSVklDRSBpcyBub3QgcnVubmluZyBhbmQvb3IgaW5zdGFsbGF0aW9u
-      IGhhZCBzb21lIGVycm9ycy4gRXhpdGluZyBoZXJlLiIKICAgIGVjaG8gIkJDTTExIGFuc2libGUg
-      aW5zdGFsbGF0aW9uIGlzIHVuc3VjY2Vzc2Z1bC4gUGxlYXNlIGZpeCB0aGUgcHJvYmxlbSBhbmQg
-      dHJ5IGFnYWluLiIKCmZpCiA=
   - path: /etc/cloud/cloud.cfg.d/99-custom-networking.cfg
     permissions: '0644'
     content: |
@@ -248,11 +76,19 @@ write_files:
     permissions: '0755'
   - source:
       uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/bcm_install.sh?ref_type=heads&inline=false
-    path: /root/bcm_install2.sh
+    path: /root/bcm_install.sh
     permissions: '0755'
   - source:
       uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/bcm_device.conf?ref_type=heads&inline=false
-    path: /root/bcm_device2.conf
+    path: /root/bcm_device.conf
+    permissions: '0644'
+  - source:
+      uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/ztp_0_start.sh?ref_type=heads&inline=false
+    path: /root/ztp_0_start.sh
+    permissions: '0644'
+  - source:
+      uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/ztp_1_end.sh?ref_type=heads&inline=false
+    path: /root/ztp_1_end.sh
     permissions: '0644'
 
 runcmd:
