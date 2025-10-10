@@ -78,7 +78,38 @@ then
 
     # Set BCM GUI and image root passwords
     (sleep 1; echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo 3tango; sleep 1; echo 3tango; sleep 1;  echo y; sleep 1; echo     3tango; sleep 1; echo 3tango; sleep 1; echo n) | /cm/local/apps/cmd/sbin/cm-change-passwd
-    echo "***"
+    echo "***RCP Plugin installation"
+    mkdir -p /var/spectrumx/files
+    mkdir -p /var/spectrumx/inventory
+    mkdir -p /var/spectrumx/images
+    mkdir -p /var/spectrumx/config
+    echo '
+hosts:
+  - hgx-su00-h00
+  - hgx-su00-h01
+  - hgx-su00-h02
+  - hgx-su01-h00
+  - hgx-su01-h01
+  - hgx-su01-h02
+ 
+leafs:
+  - leaf-su00-r0
+  - leaf-su00-r1
+  - leaf-su00-r2
+  - leaf-su00-r3
+  - leaf-su01-r0
+  - leaf-su01-r1
+  - leaf-su01-r2
+  - leaf-su01-r3
+ 
+spines:
+  - spine-s00
+  - spine-s01
+  - spine-s02
+  - spine-s03
+    ' > /var/spectrumx/inventory/inventory.yaml
+    dpkg -i /root/bcm-spectrum-x_latest.deb
+    echo 'module load bcm-spectrum-x ' >> /root/.bashrc
     echo "***"
     echo "***"
     echo "BCM11 ansible installation is successful"
