@@ -154,8 +154,8 @@ def main():
     parser.add_argument('--dot_file', type=str, help="dot file to create the topology")
     args = parser.parse_args()
 
-    ztp_start_file = "ztp_0_start.dot.sh"
-    ztp_end_file = "ztp_1_end.dot.sh"
+    ztp_start_file = "ztp_0_start.sh"
+    ztp_end_file = "ztp_1_end.sh"
     bcm_config_file = "bcm_device.conf"
     
 

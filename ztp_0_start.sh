@@ -21,8 +21,8 @@ leaf_su01_r2=44:38:39:22:aa:46
 leaf_su01_r3=44:38:39:22:aa:47
 spine_s00=44:38:39:22:aa:48
 spine_s01=44:38:39:22:aa:49
-spine_s02=44:38:39:22:aa:4a
-spine_s03=44:38:39:22:aa:4b
+spine_s02=44:38:39:22:aa:50
+spine_s03=44:38:39:22:aa:51
 if [[ "$MAC_ADDR" = "$leaf_su00_r0" ]]; then
     nv set system hostname leaf-su00-r0
     echo "leaf-su00-r0"
