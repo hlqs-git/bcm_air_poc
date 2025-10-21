@@ -141,6 +141,17 @@ def find_IP_from_hostname(arg_file, hostname, extension, flags=0):
                     #print(f"{hostname} {line}")
                     HOST_IP[hostname] = line
 
+    if extension == "json":
+        with open(arg_file, "r") as manifest_file:
+            manifest_data = json.load(manifest_file)
+            a = manifest_data.get("content")
+#            print(a["nodes"]["bcm-headnode0"]["management_mac"])
+            b = a.get("nodes")
+            search_str = "management_ip"
+            #for hostname in HOST_MAC:
+#                print(a["nodes"][hostname][search_str])
+            HOST_IP[hostname] = a["nodes"][hostname][search_str]
+
     return HOST_IP
 
 
