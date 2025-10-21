@@ -3,8 +3,8 @@ import sys
 import json
 import argparse
 import time
-from air_sdk import AirApi as AirApiV1
-#from air_sdk.v2 import AirApi  # Imports the V2 SDK
+from air_sdk import AirApi as AirApi
+from air_sdk.v2 import AirApi as AirApiV2
 from datetime import datetime, timedelta
 import requests
 import ast
@@ -89,19 +89,22 @@ def main():
             org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
             AIR_URL = 'https://air-inside.nvidia.com/api/'
 
-    air = AirApiV1(api_url=AIR_URL, username=USER, password=API_TOKEN,)
-    air.client.default_read_timeout = 240
+    air_v1 = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
+    air_v2 = AirApiV2(api_url=AIR_URL, username=USER, password=API_TOKEN,)
+    air_v1.client.default_read_timeout = 240
+    air_v2.client.default_read_timeout = 240
     
     with open(ZTP_FILE, "r+") as file:
       ztp_contents = file.read()
 
     extension = dot_file_path.split(".")
     extension = extension[1]
+    print(extension)
 
     try:
       #simulation = air.simulations.create(topology_data=dot_file_path, organization=org_id, ztp_script=ztp_contents, start=False)
         if extension == "dot":
-            simulation = air.simulations.create(
+            simulation = air_v1.simulations.create(
                 topology_data=dot_file_path, 
                 name=name_simulation, 
                 start=False, 
@@ -116,11 +119,28 @@ def main():
                 documentation=DOC_URL
                 )
             simulation.topology.refresh()
+            simulation_id = simulation.id
+            bcm_headnode0 = air_v1.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
+            OOB_NODE = get_simulation_node(air_v1, simulation_id, "oob-mgmt-server")
+
+            for config in air_v1.user_configs.list():
+                if config.organization.id == org_id:
+    #        print(config)
+                    config.delete()
+            with open(user_data_filePath, "r+") as yaml_file1:
+                file_contents1 = yaml_file1.read()
+    #    print(file_contents1)
+            sim_node_shared_userdata = air_v1.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
+            with open(meta_data_filePath, "r+") as yaml_file2:
+                file_contents2 = yaml_file2.read()
+    #    print(file_contents2)
+            sim_node_metadata = air_v1.user_configs.create(name='cl-init-metadata', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+
         elif extension == "json":
             manifest_path = dot_file_path
             with open(manifest_path, "r") as manifest_file:
                 manifest_data = json.load(manifest_file)
-            simulation = air.simulations.create_from(
+            simulation = air_v2.simulations.create_from(
                 title=name_simulation,
                 format=manifest_data.get("format"),
                 ztp=ztp_contents,
@@ -130,35 +150,45 @@ def main():
             simulation.update(
                 documentation=DOC_URL,
                 )
+            simulation_id = simulation.id
+            bcm_headnode0 = air_v1.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
+            OOB_NODE = get_simulation_node(air_v1, simulation_id, "oob-mgmt-server")
+#            bcm_headnode0 = air_v2.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
+#            bcm_headnode0 = air_v2.nodes.list(name='bcm-headnode0', simulation=simulation_id)
+#            OOB_NODE = get_simulation_node(air_v2, simulation_id, "oob-mgmt-server")
+            for config in air_v1.user_configs.list():
+                if config.organization.id == org_id:
+    #        print(config)
+                    config.delete()
+            with open(user_data_filePath, "r+") as yaml_file1:
+                file_contents1 = yaml_file1.read()
+    #    print(file_contents1)
+            sim_node_shared_userdata = air_v1.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
+            with open(meta_data_filePath, "r+") as yaml_file2:
+                file_contents2 = yaml_file2.read()
+    #    print(file_contents2)
+            sim_node_metadata = air_v1.user_configs.create(name='cl-init-metadata', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+
+
         else:
             print("This is not a dot file")
+            raise
     except:
         print("Unexpected response trying to create a new simulation from the topology object")
         raise
-    simulation_id = simulation.id
-    bcm_headnode0 = air.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
-    OOB_NODE = get_simulation_node(air, simulation_id, "oob-mgmt-server")
+#    simulation_id = simulation.id
+#    bcm_headnode0 = air_v1.simulation_nodes.list(name='bcm-headnode0', simulation=simulation_id).pop()
+#    OOB_NODE = get_simulation_node(air, simulation_id, "oob-mgmt-server")
     #with open(cloud_init_filePath, "r+") as file:
     #    file_contents = file.read()
     ##    dict = yaml.load_all(file_contents)
     #    dict = yaml.safe_load(file_contents)
     # Detele org user/meta-data objects
-    for config in air.user_configs.list():
-        if config.organization.id == org_id:
-    #        print(config)
-            config.delete()
-    with open(user_data_filePath, "r+") as yaml_file1:
-        file_contents1 = yaml_file1.read()
-    #    print(file_contents1)
-        sim_node_shared_userdata = air.user_configs.create(name='cl-init-userdata', kind='cloud-init-user-data', organization=org_id, content=file_contents1)
-    with open(meta_data_filePath, "r+") as yaml_file2:
-        file_contents2 = yaml_file2.read()
-    #    print(file_contents2)
-        sim_node_metadata = air.user_configs.create(name='cl-init-metadata', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+
     #with open(network_config_filePath, "r+") as yaml_file2:
     #    file_contents2 = yaml_file2.read()
     ##    print(file_contents2)
-    #    sim_node_netconf = air.user_configs.create(name='cl-init-netconf', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
+    #    sim_node_netconf = air_v1.user_configs.create(name='cl-init-netconf', kind='cloud-init-meta-data', organization=org_id, content=file_contents2)
     #print(sim_node_shared_userdata)
     #print(sim_node_metadata)
     bcm_headnode0.set_cloud_init_assignment({'user_data': sim_node_shared_userdata, 'meta_data': sim_node_metadata})
