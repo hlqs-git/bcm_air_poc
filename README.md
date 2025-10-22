@@ -98,7 +98,7 @@ This will output two ZTP files `ztp_0_start.sh` and `ztp_1_end.sh` which will be
 Additionally a `bcm_device.conf` for BCM configuration. These files will be copied onto bcm-headnode0 VM using cloud-init and will be used by the installation script `bcm_install.sh` (explained further below).
 
 If you would like to login to `bcm-headnode0` using SSH from public internet, you can create an SSH service mapped to `bcm-headnode:eth1` interface on AIR.
-For security reasons, during simulation start cloud-init disables ssh PasswordAuthentication on `bcm-headnode0`. This is common practice and it's strongly suggested. Exposing `bcm-headnode0` with the default password creates a security hole and must be avoided. Therefore public-key ssh authentication is the only allowed ssh authentication method. In order to add your public-ssh key to `bcm-headnode0' before simulation creation, open `user-data.txt` file on a text editor and find the following section and add your ssh key to this file:
+For security reasons, during simulation start cloud-init disables ssh PasswordAuthentication on `bcm-headnode0`. This is common practice and it's strongly suggested. Exposing `bcm-headnode0` with the default password creates a security hole and must be avoided. Therefore public-key ssh authentication is the only allowed ssh authentication method. In order to add your public-ssh key to `bcm-headnode0` before simulation creation, open `user-data.txt` file on a text editor and find the following section and add your ssh key to this file:
 
 ```
 ssh_authorized_keys:
