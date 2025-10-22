@@ -1,6 +1,6 @@
 <!-- AIR:tour -->
 
-# BCM 11.25.05 Unified AIR lab on SPC-X 2-Tier topology with RCP plugin
+# BCM 11.25.08 Unified AIR lab on SPC-X 2-Tier topology with RCP plugin
 
 The purpose of this AIR lab is to provide a BCM managed environment with SPC-X 2-Tier topology, built with 2 Scalable Units.
 Therefore, there are 4 spine and 8 leaf switches as SPC-X reference architecture (1.3) and 6 compute nodes attached to them and demonstrate powerful features of BCM and RCP plugin. Additonally we have another VM that would make the run.ai K8S cluster.
