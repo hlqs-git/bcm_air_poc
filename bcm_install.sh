@@ -19,8 +19,8 @@ y
 y
 EOF
 
-git clone https://github.com/berkink-nvidia-com/bcm-ansible-installer.git /home/ubuntu/bcm-ansible-installer
-cd /home/ubuntu/bcm-ansible-installer
+git clone https://github.com/berkink-nvidia-com/bcm-ansible-installer.git /root/bcm-ansible-installer
+cd /root/bcm-ansible-installer
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements-control-node.txt
