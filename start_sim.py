@@ -86,7 +86,7 @@ def main():
             org_id = '1846b260-0612-4f58-a64e-3bc519b11866'
             AIR_URL = 'https://air.nvidia.com/api/'
         if AIR_ENV == "INTERNAL":
-            org_id = '7c8c6acf-dff6-4a8b-aa50-6d85e0abd471'
+            org_id = 'bc624f8f-6960-46bf-ac57-46397a56ec9f'
             AIR_URL = 'https://air-inside.nvidia.com/api/'
 
     air_v1 = AirApi(api_url=AIR_URL, username=USER, password=API_TOKEN,)
