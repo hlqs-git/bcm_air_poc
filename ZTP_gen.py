@@ -328,7 +328,9 @@ exit            ''')
 
 ### Ubuntu HOSTS
             search_os_1 = "generic/ubuntu2404"
+            search_os_2 = "generic/ubuntu2204"
             find_hostname_from_os(arg_dot_file, search_os_1, extension)
+            find_hostname_from_os(arg_dot_file, search_os_2, extension)
             find_MAC_from_hostname(arg_dot_file, extension)
             #print(HOST_MAC)
             for hostname in HOST_MAC:
