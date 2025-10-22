@@ -13,27 +13,32 @@ The lab is based on the following topology:
 | Node name       | interface | IP address        |  MAC address        |
 | --------------- | --------- |------------------ |-------------------- |
 | oob-mgmt-server | eth1      |  192.168.200.1    | random              |
-| bcm-headnode0   | eth0      |  192.168.200.254  | 44:38:39:22:aa:10   |
-| leaf-su00-r0    | eth0      |  192.168.200.20   | 44:38:39:22:aa:40   |
-| leaf-su00-r1    | eth0      |  192.168.200.21   | 44:38:39:22:aa:41   |
-| leaf-su00-r2    | eth0      |  192.168.200.22   | 44:38:39:22:aa:42   |
-| leaf-su00-r3    | eth0      |  192.168.200.23   | 44:38:39:22:aa:43   |
-| leaf-su01-r0    | eth0      |  192.168.200.24   | 44:38:39:22:aa:44   |
-| leaf-su01-r1    | eth0      |  192.168.200.25   | 44:38:39:22:aa:45   |
-| leaf-su01-r2    | eth0      |  192.168.200.26   | 44:38:39:22:aa:46   |
-| leaf-su01-r3    | eth0      |  192.168.200.27   | 44:38:39:22:aa:47   |
-| spine-s00       | eth0      |  192.168.200.28   | 44:38:39:22:aa:48   |
-| spine-s01       | eth0      |  192.168.200.29   | 44:38:39:22:aa:49   |
-| spine-s02       | eth0      |  192.168.200.30   | 44:38:39:22:aa:4a   |
-| spine-s03       | eth0      |  192.168.200.31   | 44:38:39:22:aa:4b   |
-| hgx-su00-h00    | eth0      |  192.168.200.14   | 44:38:39:22:aa:20   |
-| hgx-su00-h01    | eth0      |  192.168.200.15   | 44:38:39:22:aa:21   |
-| hgx-su00-h02    | eth0      |  192.168.200.16   | 44:38:39:22:aa:22   |
-| hgx-su01-h00    | eth0      |  192.168.200.17   | 44:38:39:22:aa:23   |
-| hgx-su01-h01    | eth0      |  192.168.200.18   | 44:38:39:22:aa:24   |
-| hgx-su01-h02    | eth0      |  192.168.200.19   | 44:38:39:22:aa:25   |
-| run-ai-master   | eth0      |  192.168.200.3    | 44:38:39:22:aa:26   |
-| netq-ts         | eth0      |  192.168.200.250  | 44:38:39:22:aa:11   |
+| bcm-headnode0   | eth0      |  192.168.200.254  | 44:38:39:22:a2:54   |
+| leaf-su00-r0    | eth0      |  192.168.200.40   | 44:38:39:22:aa:40   |
+| leaf-su00-r1    | eth0      |  192.168.200.41   | 44:38:39:22:aa:41   |
+| leaf-su00-r2    | eth0      |  192.168.200.42   | 44:38:39:22:aa:42   |
+| leaf-su00-r3    | eth0      |  192.168.200.43   | 44:38:39:22:aa:43   |
+| leaf-su01-r0    | eth0      |  192.168.200.44   | 44:38:39:22:aa:44   |
+| leaf-su01-r1    | eth0      |  192.168.200.45   | 44:38:39:22:aa:45   |
+| leaf-su01-r2    | eth0      |  192.168.200.46   | 44:38:39:22:aa:46   |
+| leaf-su01-r3    | eth0      |  192.168.200.47   | 44:38:39:22:aa:47   |
+| spine-s00       | eth0      |  192.168.200.48   | 44:38:39:22:aa:48   |
+| spine-s01       | eth0      |  192.168.200.49   | 44:38:39:22:aa:49   |
+| spine-s02       | eth0      |  192.168.200.50   | 44:38:39:22:aa:50   |
+| spine-s03       | eth0      |  192.168.200.51   | 44:38:39:22:aa:51   |
+| hgx-su00-h00    | eth0      |  192.168.200.14   | 44:38:39:22:aa:14   |
+| hgx-su00-h01    | eth0      |  192.168.200.15   | 44:38:39:22:aa:15   |
+| hgx-su00-h02    | eth0      |  192.168.200.16   | 44:38:39:22:aa:16   |
+| hgx-su00-h03    | eth0      |  192.168.200.17   | 44:38:39:22:aa:17   |
+| hgx-su00-h04    | eth0      |  192.168.200.18   | 44:38:39:22:aa:18   |
+| hgx-su01-h00    | eth0      |  192.168.200.19   | 44:38:39:22:aa:19   |
+| hgx-su01-h01    | eth0      |  192.168.200.20   | 44:38:39:22:aa:20   |
+| hgx-su01-h02    | eth0      |  192.168.200.21   | 44:38:39:22:aa:21   |
+| hgx-su01-h03    | eth0      |  192.168.200.22   | 44:38:39:22:aa:22   |
+| hgx-su01-h04    | eth0      |  192.168.200.23   | 44:38:39:22:aa:23   |
+| run-ai-master   | eth0      |  192.168.200.3    | 44:38:39:22:aa:03   |
+| aarna           | eth0      |  192.168.200.4    | 44:38:39:22:aa:04   |
+| netq-ts         | eth0      |  192.168.200.250  | 44:38:39:22:a2:50   |
 
 ## Access credentials for nodes
 
@@ -56,10 +61,15 @@ The lab is based on the following topology:
 | hgx-su00-h00    | root      | 3tango            |
 | hgx-su00-h01    | ubuntu    | nvidia            |
 | hgx-su00-h02    | ubuntu    | nvidia            |
+| hgx-su00-h03    | root      | 3tango            |
+| hgx-su00-h04    | root      | 3tango            |
 | hgx-su01-h00    | root      | 3tango            |
 | hgx-su01-h01    | ubuntu    | nvidia            |
 | hgx-su01-h02    | ubuntu    | nvidia            |
+| hgx-su01-h03    | root      | 3tango            |
+| hgx-su01-h04    | root      | 3tango            |
 | run-ai-master   | ubuntu    | nvidia            |
+| aarna           | ubuntu    | nvidia            |
 | netq-ts         | nvidia    | nvidia            |
 
 ## Installation procedure
@@ -79,10 +89,23 @@ git checkout cloud-init
 Before proceeding with the lab, please bear in mind that this lab (due to licensing availablility) can only run on INTERNAL AIR environment.  
 Please make sure that you have an active API key for `air-inside.nvidia.com`.
 
-If you need to make any modifications in the ZTP routine, please edit `ZTP_gen.py` to reflect the changes. And run the script as:  
+ZTP configuration for Cumulus switches and BCM configuration for all nodes are generated by a script called `ZTP_gen.py`.
+This script reads topology data from a dot file or a json file and based on static IP/MAC mappings, it generated proper ZTP script, so that each switch can set its own hostname correctly based on the corresponding MAC entry from the dot/json file. Additionally a BCM configuration file `bcm_device.conf` is generated with the entire BCM configuration again with the corresponding IP/MAC mappings from the dot/json file(s).  
+Run the script as:  
 `python3 ZTP_gen.py --dot_file bcm_rcp_spcx.dot`
 
 This will output two ZTP files `ztp_0_start.sh` and `ztp_1_end.sh` which will be amended to BCM ZTP file later on during BCM installation.
+Additionally a `bcm_device.conf` for BCM configuration. These files will be copied onto bcm-headnode0 VM using cloud-init and will be used by the installation script `bcm_install.sh` (explained further below).
+
+If you would like to login to `bcm-headnode0` using SSH from public internet, you can create an SSH service mapped to `bcm-headnode:eth1` interface on AIR.
+For security reasons, during simulation start cloud-init disables ssh PasswordAuthentication on `bcm-headnode0`. This is common practice and it's strongly suggested. Exposing `bcm-headnode0` with the default password creates a security hole and must be avoided. Therefore public-key ssh authentication is the only allowed ssh authentication method. In order to add your public-ssh key to `bcm-headnode0' before simulation creation, open `user-data.txt` file on a text editor and find the following section and add your ssh key to this file:
+
+```
+ssh_authorized_keys:
+    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAk4wDOnY3FRPMsau9rXJZmL2cUDika7PquixS40QQHb eddsa-key-20250923
+    - <your-ssh-key>...
+
+```
 
 In order to configure and start the AIR lab, we need to create a python virtual envrionment and install air_sdk module on it.  
 Under the repository folder:
@@ -108,7 +131,7 @@ At this stage you will be able to login to oob-mgmt-server using SSH public key 
 However, due to some challenges we had with BCM ansible-installer playbook, we had to disable `eth0` local interface on `bcm-headnode0`. This interface and IP address on this interface will be configured during installation.
 Therefore to start BCM11 installation, you must login to `bcm-headnode0` via console.  
 Start a console connection to `bcm-headnode0` and login with the credentials given above.
-After logging in, become `root` and check if `cloud-init` successfully created the following 4 files:  
+After logging in, become `root` and check if `cloud-init` successfully created the following 5 files:  
 
 ```
 root@bcm-headnode0:~# ls -al
@@ -125,10 +148,11 @@ drwxr-xr-x  3 root root   4096 Oct  9 09:02 .cm
 -rw-r--r--  1 root root   2276 Nov 17  2024 .nag.sh
 -rw-r--r--  1 root root    161 Apr 22  2024 .profile
 drwx------  2 root root   4096 Oct  8 18:34 .ssh
--rw-r--r--  1 root root   2727 Oct  8 18:16 bcm_device.conf <==== 1. bcm device config file
--rwxr-xr-x  1 root root   2762 Oct  8 18:16 bcm_install.sh  <==== 2. bcm installer shell script
--rw-r--r--  1 root root   2733 Oct  8 18:16 ztp_0_start.sh  <==== 3. ztp script file1
--rw-r--r--  1 root root    137 Oct  8 18:16 ztp_1_end.sh    <==== 4. ztp script file2
+-rw-r--r--  1 root root   2727 Oct  8 18:16 bcm_device.conf            <==== 1. bcm device config file
+-rwxr-xr-x  1 root root   2762 Oct  8 18:16 bcm_install.sh             <==== 2. bcm installer shell script
+-rw-r--r--  1 root root   2733 Oct  8 18:16 ztp_0_start.sh             <==== 3. ztp script file1
+-rw-r--r--  1 root root    137 Oct  8 18:16 ztp_1_end.sh               <==== 4. ztp script file2
+-rwxr-xr-x  1 root root 90034322 Oct 8 18:16 bcm-spectrum-x_latest.deb <==== 5. RCP BCM Plugin installation package
 ```
 Execute bcm installer from the same folder while logged in as `root` user:  
 ```
@@ -228,9 +252,13 @@ hosts:
   - hgx-su00-h00
   - hgx-su00-h01
   - hgx-su00-h02
+  - hgx-su00-h03
+  - hgx-su00-h04
   - hgx-su01-h00
   - hgx-su01-h01
   - hgx-su01-h02
+  - hgx-su01-h03
+  - hgx-su01-h04
  
 leafs:
   - leaf-su00-r0
