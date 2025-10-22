@@ -336,10 +336,11 @@ exit            ''')
                 find_IP_from_hostname(arg_dot_file, hostname, extension, flags=0)
             #print(HOST_IP)
             for hostname in HOST_MAC:
-                print(f"device add GenericDevice {hostname} {HOST_IP[hostname]}")
-                print(f"set mac {HOST_MAC[hostname]}")
-                print(f"commit")
-                print(f"exit")
+                if hostname != "bcm-headnode0":
+                    print(f"device add GenericDevice {hostname} {HOST_IP[hostname]}")
+                    print(f"set mac {HOST_MAC[hostname]}")
+                    print(f"commit")
+                    print(f"exit")
 
             ### RESET ### 
             HOST_MAC.clear()
