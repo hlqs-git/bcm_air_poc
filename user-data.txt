@@ -97,6 +97,10 @@ write_files:
       uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/ztp_1_end.sh?ref_type=heads&inline=false
     path: /root/ztp_1_end.sh
     permissions: '0644'
+  - source:
+      uri: https://gitlab.com/cumulus-consulting/goldenturtle/cumulus-linux-workshop/bcm_air_poc/-/raw/cloud-init/disable_v6.sh?ref_type=heads&inline=false
+    path: /root/disable_v6.sh
+    permissions: '0755'
 
 runcmd:
  - rm /etc/netplan/50-cloud-init.yaml
