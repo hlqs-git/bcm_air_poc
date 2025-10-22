@@ -39,6 +39,8 @@ packages:
   - libatlas-base-dev
   - mariadb-server
 
+ssh_authorized_keys:
+    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAk4wDOnY3FRPMsau9rXJZmL2cUDika7PquixS40QQHb eddsa-key-20250923
 
 users:
   - default
@@ -49,15 +51,11 @@ users:
     shell: /bin/bash
     lock_passwd: false
     passwd: $6$xkTvfngAA73POwwQ$04SHizc9ksz01adGPCbXlL0kHBiYBjyqb5F/UMW0EiDTf9WKGwFms/Q0MpUxfOo5.qkfsdjqweXWxUPhbXRyP0 # 'nvidia'
-    ssh_authorized_keys:
-    - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAk4wDOnY3FRPMsau9rXJZmL2cUDika7PquixS40QQHb eddsa-key-20250923'
   - name: ansible
     gecos: Ansible User
     shell: /bin/bash
     groups: users,admin,lxd
     sudo: ALL=(ALL) NOPASSWD:ALL
-
-ssh_deletekeys: false
 
 runcmd:
   - mkdir -p /mnt/dvd

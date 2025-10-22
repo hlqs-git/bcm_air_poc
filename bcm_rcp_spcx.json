@@ -13,7 +13,7 @@
                     "x": 275,
                     "y": 275
                 },
-                "os": "generic/ubuntu2404",
+                "os": "generic/ubuntu2204",
                 "features": {
                     "uefi": false,
                     "tpm": false
