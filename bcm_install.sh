@@ -88,9 +88,13 @@ hosts:
   - hgx-su00-h00
   - hgx-su00-h01
   - hgx-su00-h02
+  - hgx-su00-h03
+  - hgx-su00-h04
   - hgx-su01-h00
   - hgx-su01-h01
   - hgx-su01-h02
+  - hgx-su01-h03
+  - hgx-su01-h04
  
 leafs:
   - leaf-su00-r0
